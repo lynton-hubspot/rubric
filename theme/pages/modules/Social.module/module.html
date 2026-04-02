@@ -1,0 +1,102 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/styles.html' as styles %}
+{% import '../../macros/fields.html' as fields %}
+
+{# --- STYLES --- #}
+{% call styles.block() %}
+  .lwt-social .lwt-social-media {
+    {{ styles.typography(module.styles.label_font, 'social-label') }}
+    {{ styles.icon_styles(module.styles.icons) }}
+    {{ styles.variable(module.layout.desktop.icon_spacing, module.layout.desktop.icon_spacing~'px', 'icon-spacing')}}
+  }
+
+  {% if module.layout.tablet.icon_spacing %}
+    @media (max-width: 1024px) {
+      {{ styles.variable(module.layout.tablet.icon_spacing, module.layout.tablet.icon_spacing~'px', 'icon-spacing')}}
+    }
+  {% endif %}
+
+  {% if module.layout.mobile.icon_spacing %}
+    @media (max-width: 768px) {
+      {{ styles.variable(module.layout.mobile.icon_spacing, module.layout.mobile.icon_spacing~'px', 'icon-spacing')}}
+    }
+  {% endif %}
+{% endcall %}
+
+{# --- CLASSES --- #}
+{% set classes = [
+  'lwt-social',
+  'lwt-social--'~module.social_type
+] %}
+
+{% for breakpoint in styles.breakpoints %}
+  {% if module.styles.alignment[breakpoint].horizontal_align %}
+    {% do classes.append('lwt-align__'~breakpoint~'--'~module.styles.alignment[breakpoint].horizontal_align|lower) %}
+  {% endif %}
+  {% if module.layout[breakpoint].label_position %}
+    {% do classes.append('lwt-social--label-'~breakpoint~'-'~module.layout[breakpoint].label_position) %}
+  {% endif %}
+  {% if module.layout[breakpoint].orientation %}
+    {% do classes.append('lwt-social--orientation-'~breakpoint~'-'~module.layout[breakpoint].orientation) %}
+  {% endif %}
+{% endfor %}
+
+{% call modules.module_wrapper(module, classes|join(' ')) %}
+  {% if module.social_label %}
+    <span class="lwt-social__label">{{ module.social_label }}</span>
+  {% endif %}
+
+  <div class="lwt-social-media">
+    {% set socials = module.social_media %}
+    {% if module.social_type == "share" %}
+      {% set socials = module.social_share %}
+    {% endif %}
+
+    {% for social in socials %}
+      {% set service = social.service %}
+      {% set social_content %}
+        <span class="screen-reader-text">{{ social.aria_text }}</span>
+        {{ components.inline_svg(service) }}
+      {% endset %}
+
+      {% set classes = ["lwt-icon"] %}
+
+      {% do classes.append("lwt-icon--"~service) %}
+
+      {% set social_link = social.link %}
+
+      {% if module.social_type == "share" %}
+        {% set href_content = social.link|urlencode || content.absolute_url|urlencode %}
+        {% set title_content = social.title|urlencode || page_meta.html_title|urlencode %}
+        {% set text_content = social.text|urlencode || page_meta.meta_description|urlencode %}
+        {% set image_content = social.image.src|urlencode || content.featured_image|urlencode %}
+
+        {% if service == "download" %}
+          {% set social_link = social.file %}
+        {% else %}
+          {% if service == "twitter" %}
+            {% set href = 'https://twitter.com/intent/tweet?text='~text_content~'&url='~href_content %}
+          {% elif service == "facebook" %}
+            {% set href = 'http://www.facebook.com/sharer.php?u='~href_content %}
+          {% elif service == "linkedin" %}
+            {% set href = 'http://www.linkedin.com/shareArticle?url='~href_content %}
+          {% elif service == "pinterest" %}
+            {% set href = 'http://pinterest.com/pin/create/button/?url='~href_content~'&media='~image_content %}
+          {% elif service == "email" %}
+            {% set href = 'mailto: ?subject='~title_content|replace('+', '%20')~'&body='~href_content|replace('+', '%20')~'%0A'~text_content|replace('+', '%20') %}
+          {% endif %}
+
+          {% set social_link = {
+            url: {
+              href: href
+            },
+            open_in_new_tab: true
+          } %}
+        {% endif %}
+      {% endif %}
+
+      {{ fields.link_field(social_link, social_content, classes|join(' ')) }}
+    {% endfor %}
+  </div>
+{% endcall %}

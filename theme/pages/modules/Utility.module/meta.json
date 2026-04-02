@@ -1,0 +1,15 @@
+{
+  "label": "Utility",
+  "icon": "../../../assets/icons/button.svg",
+  "inline_help_text": "Add buttons, search, language switcher, link lists, and/or skip links to the page.",
+  "help_text": "",
+  "css_assets": [],
+  "js_assets": [],
+  "other_assets": [],
+  "host_template_types": ["PAGE","BLOG_POST","BLOG_LISTING"],
+  "categories": ["text","body_content","functionality"],
+  "tags": ["buttons","lists","search"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": true
+}

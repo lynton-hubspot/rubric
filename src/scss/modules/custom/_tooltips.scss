@@ -1,0 +1,61 @@
+.lwt-tooltip {
+  $block: &;
+
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+
+  &__text {
+    @include font-styles('tooltip', 'base', false);
+
+    font-size: var(--tooltip-size, var(--tiny-font-size));
+    margin: 0;
+    min-width: 200px;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translate(-50%, 0);
+    padding: 10px 20px;
+    background-color: var(--tooltip-background, var(--bg-base));
+    border: var(--tooltip-border, var(--global-border));
+    border-radius: var(--tooltip-radius, var(--global-radius));
+    box-shadow: var(--tooltip-shadow, var(--global-shadow));
+    z-index: layer(top);
+    opacity: 0;
+    pointer-events: none;
+
+    @include hover-state {
+      opacity: 100;
+      pointer-events: all;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 7px;
+      border-style: solid;
+      border-color: transparent transparent var(--tooltip-background, var(--bg-base)) transparent;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: calc(8px + var(--tooltip-border-width, 1px));
+      border-style: solid;
+      border-color: transparent transparent var(--tooltip-border-color, var(--global-border-color)) transparent;
+    }
+  }
+
+  @include hover-state('&:focus-within') {
+    #{$block}__text {
+      opacity: 100;
+      pointer-events: all;
+    }
+  }
+}

@@ -1,0 +1,177 @@
+@import "src/scss/mixins/utility";
+@import "src/scss/mixins/fonts";
+
+.lwt-system {
+  &--subscription-confirmation,
+  &--subscription-preferences {
+    .page-header {
+      display: none;
+    }
+  }
+
+  &--subscription-preferences {
+    .item {
+      margin-top: var(--space-row);
+
+      &-inner {
+        p {
+          display: none;
+        }
+      }
+    }
+
+    .subscribe-options {
+      margin-top: var(--space-row);
+
+      .header {
+        display: none;
+      }
+    }
+
+    .hs-button {
+      margin-top: var(--space-section);
+    }
+  }
+
+  &--subscription-confirmation {
+    #content {
+      @include font-styles('confirmation');
+
+      text-align: var(--confirmation-alignment);
+    }
+  }
+
+  &--membership-login {
+    .lwt-media--form {
+      --legal-size: 14px;
+      --legal-mobile-size: 14px;
+    }
+
+    #hs_login_reset {
+      float: right;
+    }
+
+    .hs-error-msgs {
+      margin-top: 7px;
+
+      .hs-error-msg {
+        justify-content: center;
+      }
+    }
+
+    .lwt-membership-social-sign-in {
+      --base-size: var(--medium-font-size);
+
+      margin-top: var(--space-row);
+      text-align: center;
+
+      .lwt-text {
+        margin-bottom: 20px;
+      }
+    }
+
+    .lwt-membership-social {
+      &-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .lwt-membership-social__button {
+        position: relative;
+        width: 20px;
+        height: 20px;
+
+        &-icon {
+          position: absolute;
+          top: 0;
+          left: 0;
+          z-index: 1;
+          width: 100%;
+          height: 100%;
+        }
+
+        .g_id_signin,
+        .fb-login-button {
+          position: relative;
+          z-index: 2;
+          opacity: 0;
+        }
+      }
+    }
+  }
+
+  &--site-search-results {
+    .search-result {
+      list-style-type: none;
+
+      &__body {
+        padding-bottom: var(--result-padding-bottom, var(--space-section));
+        padding-left: var(--result-padding-left, 0);
+        padding-right: var(--result-padding-right, 0);
+      }
+
+      &__title {
+        @include font-styles('result-title','h3');
+      }
+
+      &__description {
+        @include font-styles('result-description','base');
+      }
+
+      &__link {
+        display: inline-block;
+        margin-top: calc(var(--space-section) / 2);
+
+        @include font-styles('result-link','hyperlink');
+
+        @include hover-state {
+          @include font-styles-min('result-link-hover','hyperlink-hover');
+        }
+      }
+
+      .lwt-tags {
+        margin-top: var(--tag-margin-top, var(--space-row));
+        margin-bottom: var(--tag-margin-bottom, 0);
+        display: flex;
+
+        &__tag {
+          min-width: var(--tag-width, 'fit-content');
+        }
+      }
+
+      &:not(:last-child) {
+        margin-bottom: var(--result-padding-top, var(--space-section));
+
+        &::after {
+          content: '';
+          display: block;
+          width: 100%;
+          border-top: var(--result-divider-border, var(--global-border));
+        }
+      }
+    }
+
+    &.lwt-system--button-position {
+      &-center {
+        .lwt-page-status--more {
+          margin-left: auto;
+          margin-right: auto;
+        }
+      }
+
+      &-right {
+        .lwt-page-status--more {
+          margin-left: auto;
+          margin-right: 0;
+        }
+      }
+    }
+
+    .lwt-loading {
+      height: auto;
+      visibility: visible;
+    }
+  }
+}

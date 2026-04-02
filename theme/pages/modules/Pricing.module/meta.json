@@ -1,0 +1,15 @@
+{
+  "label": "Pricing",
+  "icon": "../../../assets/icons/pricing.svg",
+  "inline_help_text": "Display prices and information for services, products packages, etc.",
+  "help_text": "",
+  "css_assets": [],
+  "external_js": [],
+  "other_assets": [],
+  "host_template_types": ["PAGE","BLOG_POST","BLOG_LISTING"],
+  "categories": ["text","body_content"],
+  "tags": ["text","lists","buttons","conversion"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": true
+}

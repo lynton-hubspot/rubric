@@ -1,0 +1,58 @@
+.system-page {
+  &--subscription,
+  &--membership,
+  &--password {
+    background-color: var(--bg-light);
+  }
+
+  &--membership {
+    .hs-membership-global-error {
+      display: none;
+    }
+
+    .hs-form-field {
+      + .hs-form-field:not(.form-input-validation-message) {
+        margin-top: var(--space-row);
+      }
+
+      > label {
+        float: left;
+      }
+
+      a {
+        float: right;
+        font-size: var(--small-font-size);
+        text-decoration: none;
+      }
+    }
+
+    .form-input-validation-message {
+      + .hs-form-field {
+        margin-top: var(--space-row);
+      }
+
+      .hs-error-msgs {
+        text-align: center;
+
+        label {
+          &::before {
+            display: none;
+          }
+        }
+      }
+    }
+
+    .lwt-media--form:not(.lwt-media--form--single-line) {
+      .hs-button {
+        margin-top: var(--space-section);
+      }
+    }
+
+    #hs-login-self-registration-link {
+      display: none;
+    }
+    #hs-register-widget-checkbox-consent {
+      margin-top: var(--base-margin-top);
+    }
+  }
+}

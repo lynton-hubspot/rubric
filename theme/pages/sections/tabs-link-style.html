@@ -1,0 +1,163 @@
+<!--
+  templateType: section
+  label: Tabs - Link Style
+  description: "Tabbed section with link style tabs."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/tabs-link-style.png'
+-->
+
+
+{% dnd_section %}
+  {% dnd_module
+    path="../modules/Tabs",
+    tabs=[
+      {
+        "title": "About",
+        "columns": [
+          {
+            "column_label": "Course Description",
+            "width":7,
+            "rows": [
+              {
+                "row_label": "Text",
+                "content_type": "text",
+                "visible_elements": ['heading','body-text'],
+                "heading": "Course Description",
+                "semantic_heading_level": 3,
+                "style_heading_level": 4,
+                "text": "<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>",
+                "text_size": "medium"
+              },
+              {
+                "row_label": "Text",
+                "content_type": "text",
+                "visible_elements": ['heading','body-text'],
+                "heading": "What To Expect",
+                "semantic_heading_level": 4,
+                "style_heading_level": 5,
+                "text": "<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr.</p>",
+                "text_size": "medium"
+              },
+              {
+                "row_label": "Text",
+                "content_type": "text",
+                "visible_elements": ['heading','body-text'],
+                "heading": "What You'll Learn",
+                "semantic_heading_level": 3,
+                "style_heading_level": 4,
+                "text": "<ul><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit amet conse sadipscing</li></ul>",
+                "text_size": "medium",
+                "lists_columns": true,
+                "lists_icon": true,
+                "lists_column_count_desktop": 2
+              }
+            ]
+          },
+          {
+            "column_label": "Image",
+            "width": 5,
+            "rows": [
+              {
+                "row_label": "Image",
+                "content_type": "image",
+                "image": {
+                  "src": "https://via.placeholder.com/768x1100"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Requirements",
+        "columns": [
+          {
+            "column_label": "Requirements",
+            "width": 12,
+            "rows": [
+              {
+                "row_label": "Text",
+                "content_type": "text",
+                "visible_elements": ['heading','body-text'],
+                "heading": "Requirements",
+                "semantic_heading_level": 3,
+                "style_heading_level": 4,
+                "text": "<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>",
+                "text_size": "medium"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Career Potential",
+        "columns": [
+          {
+            "column_label": "Career Potential",
+            "width": 12,
+            "rows": [
+              {
+                "row_label": "Text",
+                "content_type": "text",
+                "visible_elements": ['heading','body-text'],
+                "heading": "Career Potential",
+                "semantic_heading_level": 3,
+                "style_heading_level": 4,
+                "text": "<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>",
+                "text_size": "medium"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Another Tab",
+        "columns": [
+          {
+            "column_label": "Another Tab",
+            "width": 12,
+            "rows": [
+              {
+                "row_label": "Text",
+                "content_type": "text",
+                "visible_elements": ['heading','body-text'],
+                "heading": "Another Tab",
+                "semantic_heading_level": 3,
+                "style_heading_level": 4,
+                "text": "<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>",
+                "text_size": "medium"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Another Tab",
+        "columns": [
+          {
+            "column_label": "Another Tab",
+            "width": 12,
+            "rows": [
+              {
+                "row_label": "Text",
+                "content_type": "text",
+                "visible_elements": ['heading','body-text'],
+                "heading": "Another Tab",
+                "semantic_heading_level": 3,
+                "style_heading_level": 4,
+                "text": "<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>",
+                "text_size": "medium"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    styles={
+      "tabs": {
+        "navigation_style": "link"
+      }
+    }
+  %}
+  {% end_dnd_module %}
+{% end_dnd_section %}

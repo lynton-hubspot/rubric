@@ -1,0 +1,202 @@
+.link-card {
+  $block: &;
+
+  position: relative;
+
+  @include hover-state {
+    #{$block}__image {
+      img {
+        transform: scale(1.1);
+      }
+    }
+  }
+
+  &__image {
+    height: 250px;
+    background-color: var(--text-light-color);
+    overflow: hidden;
+
+    @supports (aspect-ratio: 1 / 1) {
+      aspect-ratio: var(--link-card-aspect-ratio, 370 / 250);
+      height: auto;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.3s transform;
+    }
+  }
+
+  &__body {
+    padding-top: 30px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__category {
+    margin: 0;
+    order: -1;
+    margin-bottom: 1em;
+  }
+
+  &__more {
+    margin-top: 30px;
+  }
+
+  &__title {
+    a {
+      /**
+        Make the whole card clickable without the whole thing being a link
+        (which would be bad for accessibility)
+      **/
+      &::before {
+        @include stick;
+
+        content: "";
+      }
+    }
+  }
+
+  &--style-boxed-in {
+    border: 1px solid var(--borders-lines-color);
+    background-color: var(--background-color);
+
+    #{$block}__body {
+      @include responsive-padding(40px, all);
+    }
+  }
+
+  &--style-simple {
+    display: flex;
+
+    @include bp(tablet-portrait, true) {
+      align-items: center;
+    }
+
+    #{$block}__image {
+      width: 100px;
+      height: 100px;
+      margin-right: 30px;
+      flex-shrink: 0;
+    }
+
+    #{$block}__body {
+      padding-top: 0;
+    }
+  }
+
+  &--style-feature {
+    @include bp(tablet-portrait) {
+      display: flex;
+
+      #{$block}__image {
+        height: 300px;
+        width: 37.5%;
+        flex-shrink: 0;
+        margin-right: 60px;
+      }
+
+      #{$block}__body {
+        padding-top: 0;
+      }
+    }
+  }
+}
+
+.link-cards-wrapper {
+  $block: &;
+
+  --gutter: 44px;
+  --row-spacing: 60px;
+  --cards-per-row: 2;
+  --card-width: calc((100% - (var(--gutter) * (var(--cards-per-row)))) / var(--cards-per-row));
+
+  @include bp(tablet-landscape) {
+    --cards-per-row: 3;
+  }
+
+  &--style-simple {
+    --row-spacing: 40px;
+
+    .link-card {
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  &__header {
+    margin-bottom: 30px;
+
+    @include bp(tablet-portrait) {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__items {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+
+    .link-card {
+      margin-bottom: var(--row-spacing);
+    }
+
+    #{$block}--style-boxed-in &,
+    #{$block}--style-normal & {
+      @include bp(tablet-portrait) {
+        display: flex;
+        flex-wrap: wrap;
+        margin-right: calc(-3rem - var(--gutter));
+        padding: 0;
+        padding-right: 3rem;
+        position: relative;
+        z-index: layer(middle);
+
+        .link-card {
+          width: var(--card-width);
+          flex-shrink: 0;
+          flex-grow: 0;
+          margin-top: 0;
+          margin-right: var(--gutter);
+        }
+      }
+    }
+
+    #{$block}--style-feature & {
+      .link-card {
+        &:not(:last-child) {
+          padding-bottom: var(--row-spacing);
+          border-bottom: 1px solid var(--borders-lines-color);
+
+          .link-card__title {
+            a {
+              &::before {
+                bottom: var(--row-spacing);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &__error {
+    text-align: center;
+    font-size: 1.1em;
+    margin: 3rem 0;
+
+    .button {
+      font-size: 1em;
+      padding: 0.5em;
+    }
+  }
+
+  &__footer {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+  }
+}

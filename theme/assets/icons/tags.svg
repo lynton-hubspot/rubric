@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="tags" transform="translate(-775 -229)">
+    <g id="Group_88" data-name="Group 88" transform="translate(-10 12)">
+      <rect id="Rectangle_105" data-name="Rectangle 105" width="40" height="40" transform="translate(785 217)" fill="none"/>
+      <g id="Group_269" data-name="Group 269" transform="translate(0 -9)">
+        <g id="Group_267" data-name="Group 267" transform="translate(0 -5)">
+          <g id="Rectangle_106" data-name="Rectangle 106" transform="translate(787 238)" fill="none" stroke="#383e47" stroke-width="1.5">
+            <rect width="11" height="5" rx="2.5" stroke="none"/>
+            <rect x="0.75" y="0.75" width="9.5" height="3.5" rx="1.75" fill="none"/>
+          </g>
+          <g id="Rectangle_106-2" data-name="Rectangle 106" transform="translate(800 238)" fill="none" stroke="#383e47" stroke-width="1.5">
+            <rect width="11" height="5" rx="2.5" stroke="none"/>
+            <rect x="0.75" y="0.75" width="9.5" height="3.5" rx="1.75" fill="none"/>
+          </g>
+          <g id="Rectangle_106-3" data-name="Rectangle 106" transform="translate(813 238)" fill="none" stroke="#383e47" stroke-width="1.5">
+            <rect width="11" height="5" rx="2.5" stroke="none"/>
+            <rect x="0.75" y="0.75" width="9.5" height="3.5" rx="1.75" fill="none"/>
+          </g>
+        </g>
+        <g id="Group_268" data-name="Group 268" transform="translate(554 65.629)">
+          <rect id="Rectangle_6" data-name="Rectangle 6" width="36" height="2" rx="1" transform="translate(233 180.371)" fill="#383e47"/>
+          <rect id="Rectangle_8" data-name="Rectangle 8" width="36" height="2" rx="1" transform="translate(233 185.371)" fill="#383e47"/>
+          <g id="Group_26" data-name="Group 26" transform="translate(233 190.371)">
+            <rect id="Rectangle_6-2" data-name="Rectangle 6" width="18" height="2" rx="1" transform="translate(0 0)" fill="#383e47"/>
+          </g>
+          <rect id="Rectangle_53" data-name="Rectangle 53" width="36" height="2" rx="1" transform="translate(233 175.371)" fill="#383e47"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

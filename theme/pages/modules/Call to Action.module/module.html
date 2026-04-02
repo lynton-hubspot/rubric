@@ -1,0 +1,29 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/styles.html' as styles %}
+
+{# --- CLASSES --- #}
+{% set classes = ['lwt-cta'] %}
+
+{% for breakpoint in styles.breakpoints %}
+  {% if module.layout[breakpoint].button_position %}
+    {% do classes.append('lwt-cta__button-position__'~breakpoint~'-'~module.layout[breakpoint].button_position) %}
+  {% endif %}
+{% endfor %}
+
+{# --- ATTRIBUTES --- #}
+{% set variables = [] %}
+
+{% for breakpoint in styles.breakpoints %}
+  {% if module.layout[breakpoint].spacing %}
+    {% do variables.append('--gap-'~breakpoint~':'~module.layout[breakpoint].spacing~'px') %}
+  {% endif %}
+{% endfor %}
+
+{% set attrs = {
+  "style": variables|join(';')
+} %}
+
+{% call modules.module_wrapper(module, classes|join(' '), attrs) %}
+  {{ modules.theme_text(module, {styles: module.styles}) }}
+  {{ modules.buttons_wrapper(module.buttons) }}
+{% endcall %}

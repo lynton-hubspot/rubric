@@ -1,0 +1,102 @@
+@use "sass:map";
+@use "sass:meta";
+@import "responsive";
+@import "utility";
+
+@mixin font-styles($slug, $fallback: false, $margin: true) {
+  @if $fallback {
+    font-family: var(--#{$slug}-family, var(--#{$fallback}-family));
+    font-size: var(--#{$slug}-size, var(--#{$fallback}-size));
+    font-style: var(--#{$slug}-style, var(--#{$fallback}-style));
+    font-weight: var(--#{$slug}-variant, var(--#{$fallback}-variant));
+    text-transform: var(--#{$slug}-transform, var(--#{$fallback}-transform));
+    line-height: var(--#{$slug}-line-height, var(--#{$fallback}-line-height));
+    letter-spacing: var(--#{$slug}-letter-spacing, var(--#{$fallback}-letter-spacing));
+    color: var(--#{$slug}-color, var(--#{$fallback}-color));
+    text-decoration:  var(--#{$slug}-underline, var(--#{$fallback}-underline));
+
+    @if $margin {
+      &:not(:first-child) {
+        margin-top: var(--#{$slug}-margin-top, var(--#{$fallback}-margin-top, 0));
+      }
+      &:not(:last-child) {
+        margin-bottom: var(--#{$slug}-margin-bottom, var(--#{$fallback}-margin-bottom, 0));
+      }
+    }
+
+    @include bp(tablet, true) {
+      font-size: var(--#{$slug}-mobile-size, var(--#{$fallback}-mobile-size));
+      line-height: var(--#{$slug}-mobile-line-height, var(--#{$fallback}-mobile-line-height));
+    }
+  } @else {
+    font-family: var(--#{$slug}-family);
+    font-size: var(--#{$slug}-size);
+    font-style: var(--#{$slug}-style);
+    font-weight: var(--#{$slug}-variant);
+    text-transform: var(--#{$slug}-transform);
+    line-height: var(--#{$slug}-line-height);
+    letter-spacing: var(--#{$slug}-letter-spacing);
+    color: var(--#{$slug}-color);
+    text-decoration:  var(--#{$slug}-underline);
+
+    @if $margin {
+      &:not(:first-child) {
+        margin-top: var(--#{$slug}-margin-top, 0);
+      }
+      &:not(:last-child) {
+        margin-bottom: var(--#{$slug}-margin-bottom, 0);
+      }
+    }
+
+    @include bp(tablet, true) {
+      font-size: var(--#{$slug}-mobile-size);
+      line-height: var(--#{$slug}-mobile-line-height);
+    }
+  }
+}
+
+@mixin font-styles-min($slug, $fallback-slug: false, $fallback-value: false) {
+  @if $fallback-slug and $fallback-value {
+    font-weight: var(--#{$slug}-variant, var(--#{$fallback-slug}-variant, $fallback-value));
+    font-style: var(--#{$slug}-font-style, var(--#{$fallback-slug}-font-style, $fallback-value));
+    color: var(--#{$slug}-color, var(--#{$fallback-slug}-color, $fallback-value));
+    text-decoration:  var(--#{$slug}-underline, var(--#{$fallback-slug}-underline, $fallback-value));
+  } @else if $fallback-slug {
+    font-weight: var(--#{$slug}-variant, var(--#{$fallback-slug}-variant));
+    font-style: var(--#{$slug}-font-style, var(--#{$fallback-slug}-font-style));
+    color: var(--#{$slug}-color, var(--#{$fallback-slug}-color));
+    text-decoration:  var(--#{$slug}-underline, var(--#{$fallback-slug}-underline));
+  } @else if $fallback-value {
+    font-weight: var(--#{$slug}-variant, $fallback-value);
+    font-style: var(--#{$slug}-font-style, $fallback-value);
+    color: var(--#{$slug}-color, $fallback-value);
+    text-decoration:  var(--#{$slug}-underline, $fallback-value);
+  } @else {
+    font-weight: var(--#{$slug}-variant);
+    font-style: var(--#{$slug}-font-style);
+    color: var(--#{$slug}-color);
+    text-decoration:  var(--#{$slug}-underline);
+  }
+}
+
+@mixin font-styles-hover($slug, $fallback: false) {
+  font-weight: var(--#{$slug}-hover-variant, var(--#{$slug}-variant, inherit));
+  font-style: var(--#{$slug}-hover-style, var(--#{$slug}-style, inherit));
+  color: var(--#{$slug}-hover-color, var(--#{$slug}-color, inherit));
+  text-decoration:  var(--#{$slug}-hover-underline, var(--#{$slug}-underline, inherit));
+}
+
+@mixin font-styles-active($slug) {
+  font-weight: var(--#{$slug}-active-variant, var(--#{$slug}-variant));
+  font-style: var(--#{$slug}-active-style, var(--#{$slug}-style));
+  color: var(--#{$slug}-active-color, var(--#{$slug}-color));
+  text-decoration:  var(--#{$slug}-active-underline, var(--#{$slug}-underline));
+}
+
+/// Generate a selector that targets all heading elements.
+///
+/// @param {string} $additional-selectors [''] - Additional selectors to append.
+@mixin heading-elements($additional-selectors: '') {
+  $selector: 'h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6, ' + $additional-selectors;
+  #{$selector} { @content; }
+}

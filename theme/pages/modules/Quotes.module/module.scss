@@ -1,0 +1,42 @@
+@use "sass:map";
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/fonts";
+
+.lwt-quote {
+  $block: &;
+
+  &-slider {
+    container: quoteSlider / inline-size;
+  }
+
+  display: flex;
+  align-items: center;
+  gap: var(--slider-gutter, clamp(25px, 10%, 130px));
+  min-height: var(--slide-height);
+
+  @container quoteSlider (width < 768px) {
+    flex-direction: column;
+  }
+
+  @include bp(tablet, true) {
+    flex-direction: column;
+  }
+
+  &__source {
+    @include font-styles('source','base',false);
+
+    margin-top: var(--source-margin-top, 50px);
+    margin-bottom: var(--source-margin-bottom, 0);
+    color: var(--source-color, var(--blockquote-color));
+  }
+
+  &__portrait {
+    @container quoteSlider (width > 768px) {
+      max-width: 50%;
+    }
+
+    @include bp(tablet) {
+      max-width: 50%;
+    }
+  }
+}

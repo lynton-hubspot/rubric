@@ -1,0 +1,116 @@
+<!--
+  templateType: section
+  label: Breadcrumbs
+  description: "A link list, with caret separator between links, and a decorative horizontal rule to the right of the list."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/breadcrumbs.png'
+-->
+
+{% dnd_section
+  max_width="{{ context.max_width }}",
+  padding={
+    'top': context.padding.top || theme.globals.spacing.section / 2,
+    'bottom': context.padding.bottom || theme.globals.spacing.section / 2
+  },
+  background_color="{{ context.background_color }}",
+  vertical_alignment="MIDDLE"
+%}
+  {% dnd_column width=1 %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Settings",
+        section_options=['custom-columns'],
+        custom_columns=[
+          {
+            "number": 1,
+            "width": {
+              "desktop": {
+                "fit_content": true
+              },
+              "mobile": {
+                "unit": "%",
+                "width": 100
+              }
+            }
+          },
+          {
+            "number": 2,
+            "margin": {
+              "desktop": {
+                "left": 25
+              },
+              "mobile": {
+                "top": 0,
+                "left": 0
+              }
+            }
+          }
+        ]
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Utility",
+        utility_items=[
+          {
+            "utility_type":"link-list",
+            "links":[
+              {
+                "icon": {
+                  "icon_type": "fontawesome",
+                  "fontawesome_icon": {
+                    name: "home",
+                    type: "SOLID",
+                    unicode: "f015"
+                  },
+                  "icon_color": {
+                    "color": "#ffffff"
+                  },
+                  "icon_size": 12
+                },
+                "text": "Home",
+                "link": {
+                  "type": "EXTERNAL",
+                  "url": {
+                    "href": "/"
+                  }
+                }
+              },
+              {
+                "text": "{{ content.name }}"
+              }
+            ]
+          }
+        ],
+        layout={
+          "divider": "caret",
+          "spacing": 8
+        },
+        styles={
+          "dark_mode": context.dark_mode || false,
+          "links": {
+            "font": {
+              "size": theme.typography.body_text_tiny.font.size,
+              "color": context.link_color || theme.typography.body_text.color
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+
+  {% dnd_column width=11, offset=1 %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Decoration",
+        styles={
+          "dark_mode": context.dark_mode || false
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

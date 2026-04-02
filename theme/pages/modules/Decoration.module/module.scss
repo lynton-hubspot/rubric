@@ -1,0 +1,23 @@
+.lwt-decoration {
+  &--horizontal {
+    width: var(--divider-width, 100%);
+
+    hr {
+      border-color: var(--divider-color, var(--global-border-color));
+      border-style: var(--divider-style, var(--global-border-style));
+      border-width: var(--divider-height, var(--global-border-width));
+      border-top: none;
+      width: 100%;
+    }
+  }
+
+  &--vertical {
+    width: var(--divider-width, var(--global-border-width));
+    height: var(--divider-height, 100px);
+
+    hr {
+      border-left: var(--divider-width, var(--global-border-width)) var(--divider-style, var(--global-border-style)) var(--divider-color, var(--global-border-color));
+      height: 100%;
+    }
+  }
+}

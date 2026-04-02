@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+.lwt-settings__stick-column__section>.row-fluid{align-items:stretch}.lwt-settings__stick-column-wrapper{position:sticky;top:var(--sticky-offset,0)}.dnd-section{max-width:var(--section-max-width);margin:0 auto}.dnd-section[class*=lwt-settings]{border:var(--section-border);border-radius:var(--section-radius);border-radius:var(--section-radius);box-shadow:var(--section-box-shadow)}.dnd-section.lwt-settings__max-width{width:90%}.dnd-section.lwt-settings__overlay{position:relative;border-radius:var(--section-radius,0)}.dnd-section.lwt-settings__overlay::before{content:"";display:block;position:absolute;top:0;left:0;width:100%;height:100%;background-color:var(--background-overlay);z-index:1}.dnd-section.lwt-settings__overlay .row-fluid{position:relative;z-index:2}.dnd-section.lwt-settings__overlap{margin-left:auto;margin-right:auto;position:relative;z-index:2}

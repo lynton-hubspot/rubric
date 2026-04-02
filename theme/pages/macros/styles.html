@@ -1,0 +1,355 @@
+{#
+  These macros should generate reusable CSS properties
+  or other components for rendering internal styles
+#}
+
+{%- import './fields.html' as fields -%}
+
+{#
+  Array of breakpoints to use for responsive fields
+#}
+{%- set breakpoints = ['desktop','tablet','mobile'] -%}
+
+{#
+  Scoped style block that renders in the header
+#}
+{%- macro block() -%}
+  {%- require_css -%}
+    <style>
+      {%- scope_css -%}
+        {{ caller() }}
+      {%- end_scope_css -%}
+    </style>
+  {%- end_require_css -%}
+{%- endmacro -%}
+
+{#
+  Convert field value to a css property
+  render: a true/false statement to determine if the variable should be added to the page
+  style: the variable value
+  variable: the variable name
+#}
+{%- macro variable(render, style, variable) -%}
+  {%- if render -%}
+    --{{ variable }}: {{ style }};
+  {%- endif -%}
+{%- endmacro -%}
+
+{#
+  Convert a series of background colors into css properties
+  Fields include: background color, background color hover, background color focus, background color error
+#}
+{%- macro background_color(group, variable) -%}
+  {{ styles.variable(group.background_color.color, group.background_color.css, variable~'-background') }}
+  {{ styles.variable(group.background_color_hover.color, group.background_color_hover.css, variable~'-background-hover') }}
+  {{ styles.variable(group.background_color_focus.color, group.background_color_focus.css, variable~'-background-focus') }}
+  {{ styles.variable(group.background_color_error.color, group.background_color_error.css, variable~'-background-error') }}
+{%- endmacro -%}
+
+{#
+  Convert a border field into css properties
+  group: reference to the border field
+  variable: the variable name
+#}
+{%- macro borders(group, variable) -%}
+  {%- for side in ['top','right','bottom','left'] -%}
+    {%- set style = group[side].width.value~group[side].width.units~' '~group[side].style~' '~fields.color_field(group[side]) -%}
+
+    {% if group[side].style == "none" %}
+      {{ variable(group[side].style, "none", variable~'-border-'~side) }}
+    {% else %}
+      {{ variable(group[side].style, style, variable~'-border-'~side) }}
+    {% endif %}
+
+    {#
+      Render separate variables for the style, width, and color
+    #}
+    {%- if side == 'top' -%}
+      {%- unless group.custom_sides -%}
+        {% if group[side].style == "none" %}
+          {{ variable(group[side].style, "none", variable~'-border') }}
+        {% else %}
+          {{ variable(group[side].style, style, variable~'-border') }}
+          {{ variable(group[side].width.value, group[side].width.value~"px", variable~'-border-width') }}
+          {{ variable(group[side].color, fields.color_field(group[side]), variable~'-border-color') }}
+        {% endif %}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endmacro -%}
+
+{#
+  Convert border radius to a css property
+  radius: reference to the radius field
+  slug: variable name
+#}
+{%- macro radius(radius, variable) -%}
+  {{ variable(radius, radius~'px', variable~'-radius') }}
+{%- endmacro -%}
+
+{#
+  Convert multiple border styles into css properties (border, hover border, focus border, error border, radius)
+  group: reference to the group the fields are in
+  variable: variable name to use
+#}
+{%- macro borders_group(group, variable) -%}
+  {{ styles.borders(group.border_style, variable) }}
+  {{ styles.variable(group.border_color_hover.color, group.border_color_hover.css, variable~'-border-hover') }}
+  {{ styles.variable(group.border_color_focus.color, group.border_color_focus.css, variable~'-border-focus') }}
+  {{ styles.variable(group.border_color_error.color, group.border_color_error.css, variable~'-border-error') }}
+  {{ styles.radius(group.radius, variable) }}
+{%- endmacro -%}
+
+{#
+  Convert a box-shadow field into a css property
+  group: reference to the box-shadow field
+  variable: variable name to use
+  animated: if the box-shadow is used in a hover animation or not
+#}
+{%- macro box_shadow(group, variable, animated = false) -%}
+  {%- set values = [] -%}
+
+  {%- for value in [group.offset_x, group.offset_y, group.blur, group.spread] -%}
+    {%- if value -%}
+      {%- do values.append(value~"px") -%}
+    {%- else -%}
+      {%- do values.append("0px") -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {% if group.color.css %}
+    {%- set shadow = values|join(' ')~" "~group.color.css -%}
+  {% endif %}
+
+  {%- if animated -%}
+    {{ variable(group.color.color, shadow, "shadow") }}
+  {%- else -%}
+    {{ variable(group.color.color, shadow, variable~"-shadow") }}
+  {%- endif -%}
+{%- endmacro -%}
+
+{#
+  Convert a padding field into a series of custom properties, which may allow
+  you more flexibility than using the .css property.
+#}
+{%- macro padding(group, slug) -%}
+  {%- if group.css is string_containing "padding" -%}
+    {%- set full = [] -%}
+    {%- set render = {boolean: false} -%}
+
+    {%- for side in ['top', 'right', 'bottom', 'left'] -%}
+      {%- if group.padding[side].value -%}
+        --{{ slug }}-padding-{{ side }}: {{ group.padding[side].value + group.padding[side].units }};
+      {%- endif -%}
+
+      {%- do full.append((group.padding[side].value or 0) ~ group.padding[side].units) -%}
+
+      {%- if group.padding[side].value -%}
+        {%- do render.update({boolean: true}) -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if render.boolean -%}
+      --{{ slug }}-padding: {{ full|join(' ') }};
+    {%- endif -%}
+  {%- endif -%}
+{%- endmacro -%}
+
+{#
+  Convert a margin field into a series of custom properties
+#}
+{%- macro margin(group, slug) -%}
+  {%- if group.css -%}
+    {%- for side in ['top', 'bottom'] -%}
+      {%- unless group.margin[side].value is undefined -%}
+        --{{ slug }}-margin-{{ side }}: {{ group.margin[side].value + group.margin[side].units }};
+      {%- endunless -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endmacro -%}
+
+{#
+  Convert a spacing field into a series of custom properties
+#}
+{%- macro spacing(group, slug) -%}
+  {{ padding(group, slug) }}
+  {{ margin(group, slug) }}
+{%- endmacro -%}
+
+{#
+  Convert a group of box style fields into css properties
+  Groups/fields include: background color, borders, box-shadow, spacing
+#}
+{%- macro box_style(group, slug, animated = false) -%}
+  {{ background_color(group.background, slug, true) }}
+  {{ borders_group(group.borders, slug) }}
+  {{ box_shadow(group.box_shadow, slug, animated) }}
+  {{ spacing(group.spacing, slug) }}
+{%- endmacro -%}
+
+{#
+  Create font family stack from a font field
+#}
+{%- macro font_stack(primary, type) -%}
+  {%- set fallback = "Helvetica Neue, Helvetica, Arial, sans-serif" -%}
+  {%- if type == 'serif' -%}
+    {%- set fallback = "Georgia, Times, Times New Roman, serif" -%}
+  {%- endif -%}
+
+  {%- if primary is string_containing "," -%}
+    {{ primary }}
+  {%- else -%}
+    '{{ primary }}', {{ fallback }}
+  {%- endif -%}
+{%- endmacro -%}
+
+{#
+  Convert a group of font style fields into css properties
+  Fields include: font, mobile font size, mobile line height, letter spacing, text transform, font hover, font active, margin
+#}
+{%- macro typography(group, slug) -%}
+  {{ variable(group.font.font, font_stack(group.font.font, group.font.fallback), slug~'-family') }}
+  {{ variable(group.font.size, group.font.size~"px", slug~'-size') }}
+  {{ variable(group.line_height, group.line_height, slug~'-line-height') }}
+  {{ variable(group.font.styles|attr('font-style'), group.font.styles|attr('font-style'), slug~'-style') }}
+  {{ variable(group.font.styles|attr('font-weight'), group.font.styles|attr('font-weight'), slug~'-variant') }}
+  {{ variable(group.mobile_font_size, group.mobile_font_size~"px", slug~'-mobile-size') }}
+  {{ variable(group.mobile_line_height, group.nobile_line_height, slug~'-mobile-line-height') }}
+  {{ variable(group.letter_spacing, group.letter_spacing~'em', slug~'-letter-spacing') }}
+  {{ variable(group.text_transform, group.text_transform, slug~'-transform') }}
+  {{ variable(group.font.color, group.font.color, slug~'-color') }}
+  {% if group.font.css is string_containing 'underline' %}
+    --{{ slug }}-underline: underline;
+  {% else %}
+    --{{ slug }}-underline: none;
+  {% endif %}
+  {{ variable(group.font_hover.color, group.font_hover.color, slug~'-hover-color') }}
+  {{ variable(group.font_hover.styles|attr('font-style') == "italic", "italic", slug~'-hover-style') }}
+  {{ variable(group.font_hover.styles|attr('font-weight') == "bold", 700, slug~'-hover-variant') }}
+  {% if group.font_hover.css is string_containing 'underline' %}
+    --{{ slug }}-hover-underline: underline;
+  {% else %}
+    --{{ slug }}-hover-underline: none;
+  {% endif %}
+  {{ variable(group.font_active.color, group.font_active.color, slug~'-active-color') }}
+  {{ variable(group.font_active.styles|attr('font-style') == "italic", "italic", slug~'-active-style') }}
+  {{ variable(group.font_active.styles|attr('font-weight') == "bold", 700, slug~'-active-variant') }}
+  {{ variable((group.font_active.css is string_containing 'underline'), "underline", slug~'-active-underline') }}
+  {{ margin(group.margin, slug) }}
+{%- endmacro -%}
+
+{#
+  Convert a group of toggle style fields into css properties
+  Fields include: font, icon width, icon height, icon color, background color, background hover, border, border hover, spacing
+#}
+{%- macro toggle(group, slug) -%}
+  {{ typography(group.font, slug~'-label') }}
+  {{ variable(group.icon.width, group.icon.width~"px", slug~'-width') }}
+  {{ variable(group.icon.height, group.icon.height~"px", slug~'-height') }}
+  {{ variable(group.icon.thickness, group.icon.thickness~"px", slug~'-line-width') }}
+  {{ variable(group.icon.color.color, group.icon.color.color, slug~'-color') }}
+  {{ variable(group.icon.color_hover.color, group.icon.color_hover.color, slug~'-hover-color') }}
+  {{ variable(group.background.color.color, fields.color_field(group.background.color), slug~'-background') }}
+  {{ variable(group.background.color_hover.color, fields.color_field(group.background.color_hover), slug~'-background-hover') }}
+  {{ radius(group.borders.radius, slug) }}
+  {{ borders(group.borders.border_style, slug) }}
+  {{ borders(group.borders.border_style_hover, slug~'-hover') }}
+  {{ spacing(group.spacing, slug) }}
+{%- endmacro -%}
+
+{# Convert a border group into css properties #}
+{%- macro borders_content(group, variable) -%}
+  {%- set sides = [] -%}
+
+  {%- if group.custom_sides -%}
+    {%- for side in group.sides -%}
+      {%- do sides.append(side|lower) -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- set sides = ['top','right','bottom','left'] -%}
+  {%- endif -%}
+
+  {%- for side in sides -%}
+    {%- set style = group.width~'px '~group.style~' '~fields.color_field(group.color) -%}
+
+    {{ variable((group.style and group.style != "none"), style, variable~'-border-'~side) }}
+  {%- endfor -%}
+{%- endmacro -%}
+
+{%- macro spacing_content(group, slug) -%}
+  {%- set sides = [
+    {'side': 'top', 'field': group.padding_top},
+    {'side': 'right', 'field': group.padding_right},
+    {'side': 'bottom', 'field': group.padding_bottom},
+    {'side': 'left', 'field': group.padding_left}
+  ] -%}
+
+  {%- set full = [] -%}
+  {%- for side in sides -%}
+    {%- if side.field && side.field > 0 -%}
+      --{{ slug }}-padding-{{ side.side }}: {{ side.field~"px" }};
+    {%- endif -%}
+
+    {%- do full.append((side.field or 0)~"px") -%}
+  {%- endfor -%}
+
+  {%- if full|count > 0 -%}
+    --{{ slug }}-padding: {{ full|join(' ') }};
+  {%- endif -%}
+
+  {%- if group.margin_top -%}
+    --{{ slug }}-margin-top: {{ group.margin_top }}px;
+  {%- endif -%}
+  {%- if group.margin_bottom -%}
+    --{{ slug }}-margin-bottom: {{ group.margin_bottom }}px;
+  {%- endif -%}
+{%- endmacro -%}
+
+{%- macro box_style_content(group, slug) -%}
+  {{ variable(group.background.color.color, fields.color_field(group.background.color), slug~'-background') }}
+  {{ borders_content(group.borders, slug) }}
+  {{ radius(group.borders.radius, slug) }}
+  {{ box_shadow(group.box_shadow, slug) }}
+  {{ spacing_content(group.spacing, slug) }}
+{%- endmacro -%}
+
+{#
+  Convert a group of list styles to css properties
+#}
+{%- macro list_styles(group, list_type = 'bullet') -%}
+  {{ styles.typography(group, 'lists') }}
+
+  {%- if list_type == 'icon' -%}
+    {%- if group.custom_icon.src -%}
+      --list-icon-content: '';
+      {{ variable(group.custom_icon.src, 'url('~group.custom_icon.src~')', 'list-icon-custom') }}
+      {{ variable(group.custom_icon.width, group.custom_icon.width~'px', 'list-icon-width') }}
+      {{ variable(group.custom_icon.height, group.custom_icon.height~'px', 'list-icon-height') }}
+      {{ variable(group.bullet_offset, group.bullet_offset~'em', 'list-icon-offset') }}
+    {%- else -%}
+      {{ variable(group.bullet_size, group.bullet_size~'px', 'list-icon-width') }}
+      {{ variable(group.bullet_size, group.bullet_size~'px', 'list-icon-height') }}
+      {{ variable(group.bullet_offset, group.bullet_offset~'em', 'list-icon-offset') }}
+      {{ variable(group.bullet_color.color, group.bullet_color.css, 'list-icon-color') }}
+    {%- endif -%}
+  {%- elif list_type == "bullet" -%}
+    {{ variable(group.bullet_size, group.bullet_size~'px', 'bullet-size') }}
+    {{ variable(group.bullet_offset, group.bullet_offset~'em', 'bullet-offset') }}
+    {{ variable(group.bullet_color.color, group.bullet_color.hex, 'bullet-color') }}
+  {%- elif list_type == "number" -%}
+    {{ variable(group.bullet_size, group.bullet_size~'px', 'number-size') }}
+    {{ variable(group.bullet_color.color, group.bullet_color.css, 'number-color') }}
+    {{ variable(group.bullet_font.styles|attr('font-weight') == 'bold', "700", 'number-weight') }}
+    {{ variable(group.bullet_font.font, font_stack(group.bullet_font.font, group.bullet_font.fallback), 'number-font') }}
+  {%- endif -%}
+{%- endmacro -%}
+
+{#
+  Convert a group of icon styles to css properties
+#}
+{%- macro icon_styles(group) -%}
+  {{ styles.variable(group.size, group.size~"px", "icon-size") }}
+  {{ styles.variable(group.color.color, group.color.css, "icon-color") }}
+  {{ styles.variable(group.color_hover.color, group.color_hover.css, "icon-color-hover") }}
+  {{ styles.box_style(group, 'icon') }}
+{%- endmacro -%}

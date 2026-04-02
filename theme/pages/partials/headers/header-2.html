@@ -1,0 +1,592 @@
+<!--
+  templateType: global_partial
+  isAvailableForNewContent: false
+  label: Header - Hamburger
+-->
+
+{% if is_in_global_content_editor %}
+  <style>
+    .site-header__main {
+      position: static !important;
+    }
+
+    .site-header__mobile {
+      display: block;
+    }
+  </style>
+
+  <p class="in-editor-note in-editor-note--desktop"><strong>NOTE:</strong> The desktop and mobile navigation are separate drag-and-drop areas. To edit the mobile navigation select the Mobile icon button in the toolbar above.</p>
+  <p class="in-editor-note in-editor-note--mobile"><strong>NOTE:</strong> The desktop and mobile navigation are separate drag-and-drop areas. To edit the desktop navigation select the Desktop icon button in the toolbar above.</p>
+{% endif %}
+
+{% set override = false %}
+{% set logo = "" %}
+{% if request.domain == "themes.lyntonweb.com" %}
+  {% set override = true %}
+  {% set logo = "https://74005.fs1.hubspotusercontent-na1.net/hubfs/74005/asset-marketplace/rubric/rubric-logo-white.svg" %}
+  {% set logo_width = 138 %}
+  {% set alt = "Rubric" %}
+{% endif %}
+
+<div class="site-header__desktop">
+  {% dnd_area "above_desktop_main_nav_2" label="Above Desktop Main Navigation" %}
+    {% dnd_section background_color="{{ theme.global.colors.backgrounds.medium_dark.color }}" %}
+      {% dnd_module
+        path="../../modules/Utility",
+        label="Utility",
+        utility_items=[
+          {
+            "utility_type": "skip-link",
+            "skip_link": {
+              "link_text": "Skip to Content",
+              "anchor": "#body"
+            }
+          }
+        ]
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+
+  <div class="site-header__main">
+    {% dnd_area "main_nav_version_2_6" label="Main Navigation" %}
+      {% dnd_section class="main-navigation" background_color="{{ theme.global.colors.backgrounds.medium_dark.color }}" %}
+        {% dnd_column width=2 %}
+          {% dnd_row %}
+            {% dnd_module
+              path="../../modules/Settings",
+              label="Settings",
+              section_options=['custom-columns'],
+              custom_columns=[
+                {
+                  "number": 3,
+                  "margin": {
+                    "desktop": {
+                      "left": 20
+                    }
+                  },
+                  "width": {
+                    "desktop": {
+                      "unit": "px",
+                      "width": 160
+                    }
+                  }
+                }
+              ]
+            %}{% end_dnd_module %}
+          {% end_dnd_row %}
+
+          {% dnd_row %}
+            {% dnd_module path="../../modules/Logos", label="Logo", content_type="company-logo", logo_default={
+              "override_inherited_src": override,
+              "src": logo,
+              "height": 42,
+              "width": logo_width,
+              "alt": "Rubric"
+            }
+            %}{% end_dnd_module %}
+          {% end_dnd_row %}
+        {% end_dnd_column %}
+
+        {% dnd_column width=8, offset=2 %}
+          {% dnd_row %}
+            {% dnd_module
+              path="../../modules/Utility",
+              label="Utility",
+              utility_items=[
+                {
+                  "utility_type": "site-search",
+                  "search_strings": {
+                    "search_label": "Search",
+                    "search_placeholder": "Search",
+                    "search_toggle": "Toggle search",
+                    "search_submit": "Submit search"
+                  }
+                }
+              ],
+              styles={
+                "dark_mode": true,
+                "module": {
+                  "alignment": {
+                    "desktop": {
+                      "horizontal_align": "RIGHT"
+                    }
+                  }
+                },
+                "search": {
+                  "search_type": "toggle"
+                }
+              } %}
+            {% end_dnd_module %}
+          {% end_dnd_row %}
+        {% end_dnd_column %}
+
+        {% dnd_column width=2, offset=10 %}
+          {% dnd_row %}
+            {% dnd_module
+              path="../../modules/Navigation",
+              label="Navigation",
+              nav_type="hamburger",
+              position="dropdown",
+              hamburger_max_width=0,
+              mega_menu=[
+                {
+                  "column_width": 4,
+                  "row": [
+                    {
+                      "content_type": "image",
+                      "image": {
+                        "src": "https://placehold.co/500x300",
+                        "width": 500,
+                        "height": 300
+                      }
+                    },
+                    {
+                      "content_type": "text",
+                      "text": {
+                        "visible_elements": ['heading','body-text'],
+                        "heading": "Lorem Ipsum Dolor Sit Amet",
+                        "semantic_heading_level": 2,
+                        "style_heading_level": 4,
+                        "text": "<p>Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr, Sed Diam Nonumy Eirmod Tempor</p>"
+                      }
+                    },
+                    {
+                      "content_type": "buttons",
+                      "buttons": [
+                        {
+                          "style": "button button--tertiary",
+                          "text": "Learn More"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "column_width": 4,
+                  "alignment": {
+                    "desktop": "right",
+                    "tablet": "left"
+                  },
+                  "row": [
+                    {
+                      "content_type": "static-menu",
+                      "menu_type": "simple",
+                      "simple_menu": [
+                        {
+                          "linkLabel": "Information For:",
+                          "type": "NO_LINK",
+                          "children": [
+                            {
+                              "linkLabel": "Prospective Students",
+                              "linkUrl": "https://www.example.com",
+                              "type": "URL_LINK"
+                            },
+                            {
+                              "linkLabel": "Current Students",
+                              "linkUrl": "https://www.example.com",
+                              "type": "URL_LINK"
+                            },
+                            {
+                              "linkLabel": "Parets & Families",
+                              "linkUrl": "https://www.example.com",
+                              "type": "URL_LINK"
+                            },
+                            {
+                              "linkLabel": "Faculty & Staff",
+                              "linkUrl": "https://www.example.com",
+                              "type": "URL_LINK"
+                            },
+                            {
+                              "linkLabel": "Alumni",
+                              "linkUrl": "https://www.example.com",
+                              "type": "URL_LINK"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "content_type": "buttons",
+                      "buttons_row": false,
+                      "buttons": [
+                        {
+                          "style": "button button--text-dark",
+                          "text": "Contact Us",
+                        },
+                        {
+                          "style": "button button--text-dark",
+                          "text": "Plan a Visit",
+                        },
+                        {
+                          "style": "button button--text-dark",
+                          "text": "Donate",
+                        }
+                      ],
+                      "spacing": {
+                        "padding_top": 45,
+                        "padding_right": 50
+                      }
+                    }
+                  ]
+                },
+                {
+                  "column_width": 4,
+                  "row": [
+                    {
+                      "content_type": "collapsible-menu",
+                      "menu_type": "simple",
+                      "simple_menu": [
+                        {
+                          "linkLabel": "Templates",
+                          "linkUrl": "https://www.example.com",
+                          "type": "URL_LINK",
+                          "children": [
+                            {
+                              "linkLabel": "Course Listing",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/course-listing"
+                            },
+                            {
+                              "linkLabel": "Event Listing",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/event-listing"
+                            },
+                            {
+                              "linkLabel": "Course Detail",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/course-detail"
+                            },
+                            {
+                              "linkLabel": "Event Detail",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/event-detail"
+                            },
+                            {
+                              "linkLabel": "Instructor Detail",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/instructor-detail"
+                            },
+                            {
+                              "linkLabel": "Registration",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/registration"
+                            },
+                            {
+                              "linkLabel": "Multi-Step Form",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/multistep-form"
+                            },
+                            {
+                              "linkLabel": "Request Info",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/info-request"
+                            },
+                            {
+                              "linkLabel": "Resource",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/resource"
+                            },
+                            {
+                              "linkLabel": "Blog Listing",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/blog"
+                            },
+                            {
+                              "linkLabel": "Blog Post",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/blog/blog-post-1"
+                            },
+                            {
+                              "linkLabel": "Style Guide",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/style-guide"
+                            }
+                          ]
+                        },
+                        {
+                          "linkLabel": "Documentation",
+                          "linkUrl": "https://themes.lyntonweb.com/knowledge/rubric",
+                          "type": "URL_LINK"
+                        },
+                        {
+                          "linkLabel": "Support",
+                          "linkUrl": "https://themes.lyntonweb.com/knowledge/support",
+                          "type": "URL_LINK"
+                        }
+                      ],
+                      "borders": {
+                        "style": theme.global.borders.border_style.top.style,
+                        "color": {
+                          "color": theme.global.borders.border_style.top.color
+                        },
+                        "width": theme.global.borders.border_style.top.width.value,
+                        "custom_sides": true,
+                        "sides": ["left"]
+                      },
+                      "spacing": {
+                        "padding_left": 50
+                      }
+                    },
+                    {
+                      "content_type": "socials",
+                      "social_media": [
+                        {
+                          "service": "linkedin",
+                          "link": {
+                            "url": {
+                              "href": "https://www.linkedin.com/company/lyntonweb"
+                            }
+                          },
+                          "aria_text": "Follow us on LinkedIn"
+                        },
+                        {
+                          "service": "twitter",
+                          "link": {
+                            "url": {
+                              "href": "https://twitter.com/lyntonweb"
+                            }
+                          },
+                          "aria_text": "Follow us on TWitter"
+                        },
+                        {
+                          "service": "facebook",
+                          "link": {
+                            "url": {
+                              "href": "https://www.facebook.com/LyntonWeb/"
+                            }
+                          },
+                          "aria_text": "Follow us on Facebook"
+                        }
+                      ],
+                      "spacing": {
+                        "padding_top": 105,
+                        "padding_left": 50
+                      }
+                    }
+                  ]
+                }
+              ],
+              styles={
+                "module": {
+                  "alignment": {
+                    "desktop": {
+                      "horizontal_align": "RIGHT"
+                    }
+                  }
+                },
+                "dropdown": {
+                  "dark_mode": true,
+                  "alignment": {
+                    "horizontal_align": "CENTER"
+                  },
+                  "spacing": {
+                    "padding": {
+                      "padding": {
+                        "top": {
+                          "value": 100,
+                          "units": "px"
+                        },
+                        "right": {
+                          "value": 40,
+                          "units": "px"
+                        },
+                        "bottom": {
+                          "value": 40,
+                          "units": "px"
+                        },
+                        "left": {
+                          "value": 40,
+                          "units": "px"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            %}
+            {% end_dnd_module %}
+          {% end_dnd_row %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+    {% end_dnd_area %}
+  </div>
+
+  {% dnd_area "below_desktop_main_nav_version_2" label="Below Desktop Main Navigation" %}
+    {% dnd_section background_color="{{ theme.global.colors.backgrounds.medium_dark.color }}" %}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+</div>
+
+<div class="site-header__mobile">
+  {% dnd_area "above_mobile_main_nav_2" label="Above Mobile Main Navigation" %}
+    {% dnd_section background_color="{{ theme.global.colors.backgrounds.medium_dark.color }}" %}
+      {% dnd_module
+        path="../../modules/Utility",
+        label="Utility",
+        utility_items=[
+          {
+            "utility_type": "skip-link",
+            "skip_link": {
+              "link_text": "Skip to Content",
+              "anchor": "#body"
+            }
+          }
+        ]
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+
+  <div class="site-header__main">
+    {% dnd_area "mobile_main_nav_version_2" label="Mobile Main Navigation" %}
+      {% dnd_section class="main-navigation" background_color="{{ theme.global.colors.backgrounds.medium_dark.color }}" %}
+        {% dnd_column width=6 %}
+          {% dnd_row %}
+            {% dnd_module path="../../modules/Logos", label="Logo", content_type="company-logo", logo_default={
+              "override_inherited_src": override,
+              "src": logo,
+              "height": 42,
+              "width": logo_width
+            } %}{% end_dnd_module %}
+          {% end_dnd_row %}
+        {% end_dnd_column %}
+
+        {% dnd_column width=6, offset=6 %}
+          {% dnd_row %}
+            {% dnd_module path="../../modules/Navigation",
+              label="Navigation",
+              nav_type="hamburger",
+              position="right",
+              mega_menu=[
+                {
+                  "column_width": 12,
+                  "row": [
+                    {
+                      "content_type": "collapsible-menu",
+                      "menu_type": "simple",
+                      "simple_menu": [
+                        {
+                          "linkLabel": "Templates",
+                          "linkUrl": "https://www.example.com",
+                          "type": "URL_LINK",
+                          "children": [
+                            {
+                              "linkLabel": "Course Listing",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/course-listing"
+                            },
+                            {
+                              "linkLabel": "Event Listing",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/event-listing"
+                            },
+                            {
+                              "linkLabel": "Course Detail",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/course-detail"
+                            },
+                            {
+                              "linkLabel": "Event Detail",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/event-detail"
+                            },
+                            {
+                              "linkLabel": "Instructor Detail",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/instructor-detail"
+                            },
+                            {
+                              "linkLabel": "Registration",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/registration"
+                            },
+                            {
+                              "linkLabel": "Multi-Step Form",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/multistep-form"
+                            },
+                            {
+                              "linkLabel": "Request Info",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/info-request"
+                            },
+                            {
+                              "linkLabel": "Resource",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/resource"
+                            },
+                            {
+                              "linkLabel": "Blog Listing",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/blog"
+                            },
+                            {
+                              "linkLabel": "Blog Post",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/blog/blog-post-1"
+                            },
+                            {
+                              "linkLabel": "Style Guide",
+                              "linkUrl": "https://themes.lyntonweb.com/rubric/style-guide"
+                            }
+                          ]
+                        },
+                        {
+                          "linkLabel": "Documentation",
+                          "linkUrl": "https://themes.lyntonweb.com/knowledge/rubric",
+                          "type": "URL_LINK"
+                        },
+                        {
+                          "linkLabel": "Support",
+                          "linkUrl": "https://themes.lyntonweb.com/knowledge/support",
+                          "type": "URL_LINK"
+                        }
+                      ]
+                    },
+                    {
+                      "content_type": "site-search",
+                      "search_strings": {
+                        "search_label": "Search",
+                        "search_placeholder": "Search",
+                        "search_toggle": "Toggle search",
+                        "search_submit": "Submit search"
+                      }
+                    },
+                    {
+                      "content_type": "socials",
+                      "social_media": [
+                        {
+                          "service": "linkedin",
+                          "link": {
+                            "url": {
+                              "href": "https://www.linkedin.com/company/lyntonweb"
+                            }
+                          },
+                          "aria_text": "Follow us on LinkedIn"
+                        },
+                        {
+                          "service": "twitter",
+                          "link": {
+                            "url": {
+                              "href": "https://twitter.com/lyntonweb"
+                            }
+                          },
+                          "aria_text": "Follow us on TWitter"
+                        },
+                        {
+                          "service": "facebook",
+                          "link": {
+                            "url": {
+                              "href": "https://www.facebook.com/LyntonWeb/"
+                            }
+                          },
+                          "aria_text": "Follow us on Facebook"
+                        }
+                      ],
+                      "spacing": {
+                        "padding_top": 130
+                      }
+                    }
+                  ]
+                }
+              ],
+              styles={
+                "module": {
+                  "alignment": {
+                    "desktop": {
+                      "horizontal_align": "RIGHT"
+                    }
+                  }
+                },
+                "dropdown": {
+                  "dark_mode": true
+                }
+              }
+            %}{% end_dnd_module %}
+          {% end_dnd_row %}
+        {% end_dnd_column %}
+      {% end_dnd_section %}
+    {% end_dnd_area %}
+  </div>
+
+  {% dnd_area "below_mobile_main_nav_version_2" label="Below Mobile Main Navigation" %}
+    {% dnd_section background_color="{{ theme.global.colors.backgrounds.medium_dark.color }}" %}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+</div>

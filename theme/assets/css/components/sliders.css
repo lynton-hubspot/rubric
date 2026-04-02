@@ -1,0 +1,19 @@
+{% include '../macros.css' %}
+
+--slider-dot-height: {{ theme.sliders.pagination.size.height~"px" }};
+--slider-dot-width: {{ theme.sliders.pagination.size.width~"px" }};
+--slider-dot-height-active: {{ theme.sliders.pagination.size_active.height~"px" }};
+--slider-dot-width-active: {{ theme.sliders.pagination.size_active.width~"px" }};
+--slider-dot-spacing: {{ theme.sliders.pagination.spacing~"px" }};
+
+{{ backgrounds_group(theme.sliders.pagination.background, 'slider-dot') }}
+{{ borders_group(theme.sliders.pagination.borders, 'slider-dot') }}
+
+--slider-arrow-size: {{ theme.sliders.arrows.size~"px" }};
+--slider-arrow-size-mobile: {{ theme.sliders.arrows.size_mobile~"px" }};
+--slider-arrow-color: {{ theme.sliders.arrows.color.css }};
+--slider-arrow-color-hover: {{ theme.sliders.arrows.color_hover.css }};
+
+{{ backgrounds_group(theme.sliders.arrows.background, 'slider-arrow') }}
+{{ borders_group(theme.sliders.arrows.borders, 'slider-arrow') }}
+{{ padding(theme.sliders.arrows.spacing, 'slider-arrow') }}

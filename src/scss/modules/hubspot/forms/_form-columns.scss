@@ -1,0 +1,88 @@
+.hs-form.hs-form.hs-form {
+  --columns: 1;
+
+  fieldset.form-columns-2 {
+    --columns: 2;
+  }
+
+  fieldset.form-columns-3 {
+    --columns: 3;
+  }
+
+  fieldset.form-columns-2,
+  fieldset.form-columns-3 {
+    @include bp(tablet-portrait) {
+      .hs-form-field + .hs-dependent-field {
+        margin-left: var(--field-gutter);
+      }
+    }
+
+    @include bp(tablet, true) {
+      .hs-form-field {
+        + .hs-form-field,
+        + .hs-dependent-field {
+          margin-top: var(--row-spacing);
+        }
+      }
+    }
+
+    .hs-dependent-field {
+      float: left;
+    }
+  }
+
+  .hs-form-field + .hs-form-field,
+  .hs-form-field + .hs-dependent-field,
+  [class*="form-columns"] + [class*="form-columns"] {
+    margin-top: var(--row-spacing);
+  }
+
+  [class*="form-columns"] {
+    max-width: none;
+    margin: 0;
+
+    > .hs-form-field,
+    > .hs-dependent-field {
+      width: 100%;
+
+      @include bp(tablet-portrait) {
+        margin-top: 0;
+        margin-left: var(--gutter);
+        width: calc((100% / var(--columns)) - ((var(--gutter) * (var(--columns) - 1)) / var(--columns)));
+      }
+
+      .input {
+        margin-right: 0;
+      }
+
+      .hs-input {
+        width: 100%;
+
+        &[type="checkbox"],
+        &[type="radio"] {
+          width: auto;
+        }
+      }
+
+      &:first-child {
+        margin-left: 0;
+      }
+    }
+
+    .hs-richtext {
+      + .hs-form-field {
+        @include bp(tablet-portrait) {
+          margin-left: 0;
+        }
+      }
+    }
+  }
+
+  .hs-dependent-field {
+    .hs-form-field {
+      margin-left: 0;
+      width: 100%;
+      float: none;
+    }
+  }
+}

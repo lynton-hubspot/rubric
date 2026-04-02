@@ -1,0 +1,59 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: "../../assets/screenshots/templates/course-detail.png"
+  label: "Course Detail"
+-->
+
+{% module
+  'page_settings'
+  path="../modules/Page Settings",
+  label="Page Settings",
+  export_to_template_context=True
+%}
+
+{% extends '../partials/base.html' %}
+
+{% block body %}
+  {% dnd_area "rubric_course_detail_15" %}
+    {% include_dnd_partial path='../sections/hero-course-detail.html' %}
+
+    {% include_dnd_partial path='../sections/tabs-link-style.html' %}
+
+    {% dnd_section %}
+      {% dnd_module
+        path="../modules/Icon Text"
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Decoration" %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/detailed-information.html' %}
+
+    {% include_dnd_partial path='../sections/quotes-single-text.html' %}
+
+    {% include_dnd_partial path='../sections/frequently-asked-questions.html' %}
+
+    {# CALL TO ACTION #}
+    {% dnd_section max_width={{ theme.global.max_width_wide }} %}
+      {% dnd_module
+        path="../modules/Call to Action"
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/related-resources-two-tone.html' %}
+
+    {% include_dnd_partial path='../sections/form-callout.html'
+      context={
+        "background_color": "theme.global.colors.background.base.color",
+        "eyebrow": "/ Welcome To Your Future",
+        "heading": "Get Started On Your New Journey"
+      }
+    %}
+  {% end_dnd_area %}
+{% endblock body %}

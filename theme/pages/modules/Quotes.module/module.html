@@ -1,0 +1,52 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/styles.html' as styles %}
+
+{# --- STYLES --- #}
+{% call styles.block() %}
+  .lwt-quote-slider {
+    {{ styles.typography(module.styles.text.source, 'source') }}
+  }
+{% endcall %}
+
+{# --- CLASSES --- #}
+{% set classes = ['lwt-quote-slider'] %}
+
+{% macro quote(quote, element) %}
+  <{{ element }} class="splide__slide lwt-mode--{{ 'dark' if module.styles.slides.dark_mode else 'base' }}">
+    <figure class="lwt-quote">
+      {{ fields.image_field(quote.portrait, {
+        class: 'lwt-quote__portrait',
+        splide: true
+      }) }}
+
+      <figcaption class="lwt-quote__quote">
+        {{ modules.theme_text(quote.quote, args={styles: module.styles.text}) }}
+
+        <div class="lwt-quote__source">
+          {% if quote.source_name %}
+            <strong>{{ quote.source_name }}</strong>
+            {% if quote.source_title %}<br>{% endif %}
+          {% endif %}
+
+          {{ quote.source_title }}
+        </div>
+      </figcaption>
+    </figure>
+  </{{ element }}>
+{% endmacro %}
+
+{% call modules.module_wrapper(module, classes) %}
+  {% if module.quotes|length > 1 %}
+    {% call components.slider(module.layout, module.layout.slider_label, module.styles) %}
+      {% for quote in module.quotes %}
+        {{ quote(quote, 'li') }}
+      {% endfor %}
+    {% endcall %}
+  {% else %}
+    {% for quote in module.quotes %}
+      {{ quote(quote, 'div') }}
+    {% endfor %}
+  {% endif %}
+{% endcall %}

@@ -1,0 +1,48 @@
+@use "sass:map";
+
+/// The global base button styles.
+@mixin button {
+  @include font-styles('button');
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  background-color: var(--button-background);
+  padding-top: var(--button-padding-top);
+  padding-right: var(--button-padding-right);
+  padding-bottom: var(--button-padding-bottom);
+  padding-left: var(--button-padding-left);
+  line-height: 1.1;
+  text-decoration: var(--button-underline);
+  text-decoration-thickness: var(--text-decoration-thickness);
+  text-underline-offset: 5px;
+  text-align: center;
+  width: var(--button-width);
+  white-space: nowrap;
+
+  @include borders('button');
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: 0.2s ease-in-out;
+  }
+
+  &:where(:not([aria-disabled="true"]):not(:disabled)) {
+    @include hover-state {
+      color: var(--button-hover-color);
+      background-color: var(--button-background-hover);
+      text-decoration: var(--button-hover-underline, var(--button-underline));
+      text-decoration-thickness: var(--text-decoration-thickness);
+      text-underline-offset: 5px;
+      border-color: var(--button-border-hover);
+    }
+  }
+
+  @include bp(tablet-portrait, true) {
+    padding-top: var(--button-mobile-padding-top);
+    padding-right: var(--button-mobile-padding-right);
+    padding-bottom: var(--button-mobile-padding-bottom);
+    padding-left: var(--button-mobile-padding-left);
+  }
+}

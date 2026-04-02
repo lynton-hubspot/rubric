@@ -1,0 +1,113 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/styles.html' as styles %}
+
+{# --- STYLES --- #}
+{% set layout = module.layout %}
+{% macro layout(breakpoint) %}
+  .lwt-grid {
+    {{ styles.variable(layout[breakpoint].columns, layout[breakpoint].columns, 'grid-total') }}
+    {{ styles.variable(layout[breakpoint].row_spacing, layout[breakpoint].row_spacing~"px", 'grid-row') }}
+    {{ styles.variable(layout[breakpoint].column_spacing, layout[breakpoint].column_spacing~"px", 'grid-column') }}
+    {{ styles.variable(layout[breakpoint].justify, layout[breakpoint].justify, 'grid-justify') }}
+    {{ styles.variable(layout[breakpoint].align, layout[breakpoint].align, 'grid-align') }}
+  }
+{% endmacro %}
+
+{% call styles.block() %}
+  {% for breakpoint in styles.breakpoints %}
+    {% if breakpoint == "desktop" %}
+      {{ layout(breakpoint) }}
+    {% elif breakpoint == "tablet" %}
+      @media (max-width: 1024px) {
+        {{ layout(breakpoint) }}
+      }
+    {% elif breakpoint == "mobile" %}
+      @media (max-width: 768px) {
+        {{ layout(breakpoint) }}
+      }
+    {% endif %}
+  {% endfor %}
+{% endcall %}
+
+{%- if module.content_type == "logo" && module.add_sticky && module.logo_sticky.src -%}
+  <style>
+    .site-header--scrolled #{{ name }}.lwt-images img {
+      content: url('{{ module.logo_sticky.src }}');
+      width: {{ module.logo_sticky.width }}px !important;
+      height: {{ module.logo_sticky.height }}px;
+    }
+  </style>
+{%- endif -%}
+
+{# --- CLASSES --- #}
+{% set classes = ["lwt-logos"] %}
+
+{% if module.content_type == 'logo-grid' %}
+  {% for breakpoint in styles.breakpoints %}
+    {% do classes.append('lwt-grid__'~breakpoint~'-'~layout[breakpoint].width_type) %}
+  {% endfor %}
+{% endif %}
+
+{# --- ATTRIBUTES --- #}
+{% set variables = [] %}
+
+{% if module.content_type == "logo-grid" %}
+  {% for breakpoint in styles.breakpoints %}
+    {% if module[breakpoint].columns %}
+      {% set rows = module.logos|count // module[breakpoint].columns %}
+      {% do variables.append('--logo-grid-template-'~breakpoint~': repeat('~module[breakpoint].columns~', 1fr)') %}
+    {% endif %}
+
+    {% if module[breakpoint].spacing %}
+      {% do variables.append('--logo-grid-spacing-'~breakpoint~':'~module[breakpoint].spacing~'px') %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{% set attrs = {
+  "style": variables|join(';')
+} %}
+
+{# --- CONTENT --- #}
+{% macro logo_loop(logos, logo_classes) %}
+  {% for logo in logos %}
+    {% if logo.link.url.href %}
+      {{ fields.link_field(logo.link, fields.image_field(logo.logo, {
+        class: logo_classes
+      })) }}
+    {% else %}
+      {{ fields.image_field(logo.logo, {
+        class: logo_classes
+      }) }}
+    {% endif %}
+  {% endfor %}
+{% endmacro %}
+
+{% call modules.module_wrapper(module, classes|join(' '), attrs) %}
+  <div class="lwt-logos__{{ module.content_type }} {% if module.content_type == 'logo-grid' %}lwt-grid{% endif %}">
+    {% if module.content_type == "company-logo" %}
+      {% set default_logo = module.logo_default %}
+      {% set link = module.logo_link || site_settings.company_domain %}
+
+      {% unless module.logo_default.override_inherited_src %}
+        {% set default_logo = {
+          "src": site_settings.logo_src,
+          "alt": site_settings.logo_alt,
+          "width": site_settings.logo_width,
+          "height": site_settings.logo_height,
+          "loading": module.logo_default.loading
+        } %}
+      {% endunless %}
+
+      <a href="{{ link }}">
+        {{ fields.image_field(default_logo) }}
+      </a>
+    {% elif module.content_type == "logo-grid" %}
+      {{ logo_loop(module.logos, 'lwt-grid__column lwt-logo__image') }}
+    {% elif module.content_type == 'logo-slider' %}
+      {% call components.slider(module.layout_slider, module.layout_slider.slider_label, module.styles.slider) %}
+        {{ logo_loop(module.logos, 'splide__slide lwt-logo__image') }}
+      {% endcall %}
+    {% endif %}
+  </div>
+{% endcall %}

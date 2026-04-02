@@ -1,0 +1,36 @@
+{% include '../macros.css' %}
+
+/* --- SITE HEADER --- */
+.site-header .navigation-lynton {
+  /* Main Links */
+  {{ typography(theme.header.menu_links, 'main-links', false) }}
+
+  /* Child Links */
+  {{ typography(theme.header.child_menu_links, 'child-links', false) }}
+}
+
+.site-header--transparent .navigation-lynton {
+  --main-links-color: {{ theme.header.transparent_header.color.color }};
+  --menu-link-hover-color: {{ theme.header.transparent_header.color_hover.color }};
+}
+
+.site-header--scrolled .navigation-lynton {
+  --main-links-color: {{ theme.header.sticky_header.color.color }};
+  --main-links-hover-color: {{ theme.header.sticky_header.color_hover.color }};
+}
+
+/* --- SITE FOOTER --- */
+.site-footer .navigation-lynton {
+  /* Menu Links */
+  {{ typography(theme.footer.menu_links, 'main-links', false) }}
+
+  /* Child Menu Links */
+  {{ typography(theme.footer.child_menu_links, 'child-links', false) }}
+  {{ padding(theme.footer.child_menu_links.padding, 'child-links') }}
+}
+
+.site-footer .site-footer__legal .navigation-lynton {
+  {{ typography(theme.footer.legal, "main-links", false) }}
+  {{ typography(theme.footer.legal, "child-links", false) }}
+}
+

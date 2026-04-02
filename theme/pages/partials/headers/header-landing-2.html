@@ -1,0 +1,41 @@
+<!--
+  templateType: global_partial
+  isAvailableForNewContent: false
+  label: Header - Landing Page Alternate
+-->
+
+{% set override = false %}
+{% set logo = "" %}
+{% if request.domain == "themes.lyntonweb.com" %}
+  {% set override = true %}
+  {% set logo = "https://74005.fs1.hubspotusercontent-na1.net/hubfs/74005/asset-marketplace/rubric/rubric-logo-color.svg" %}
+  {% set logo_width = 138 %}
+  {% set logo_alt = "Rubric" %}
+{% endif %}
+
+{% dnd_area "landing_header_2" label="Landing Page Header" %}
+  {% dnd_section padding={'top': 45, 'bottom': 45} %}
+    {% dnd_column %}
+      {% dnd_row %}
+        {% dnd_module path="../../modules/Logos", label="Logo", content_type="company-logo",
+          logo_default={
+            "override_inherited_src": override,
+            "src": logo,
+            "height": 42,
+            "width": logo_width,
+            "alt": logo_alt
+          },
+          styles={
+            "module": {
+              "alignment": {
+                "desktop": {
+                  "horizontal_align": "CENTER"
+                }
+              }
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+  {% end_dnd_section %}
+{% end_dnd_area %}

@@ -1,0 +1,39 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: "../../assets/screenshots/templates/course-listing.png"
+  label: "Course Listing"
+-->
+
+{% module
+  'page_settings'
+  path="../modules/Page Settings",
+  label="Page Settings",
+  export_to_template_context=True
+%}
+
+{% extends '../partials/base.html' %}
+
+{% block body %}
+  {% dnd_area "rubric_course_listing_5" %}
+    {% include_dnd_partial path='../sections/hero-simple.html'
+      context={
+        "padding_top": 200,
+        "padding_bottom": 100,
+        "heading": "Explore Courses",
+        "background_image": " ",
+      }
+    %}
+
+    {% include_dnd_partial path='../sections/course-listing.html' %}
+
+    {% include_dnd_partial path='../sections/featured-item-ctas.html' %}
+
+    {% include_dnd_partial path='../sections/frequently-asked-questions.html'
+      context={
+        "background": theme.global.colors.backgrounds.light.color
+      }
+    %}
+  {% end_dnd_area %}
+{% endblock %}

@@ -1,0 +1,52 @@
+.lwt-video {
+  &__modal-control {
+    &.button {
+      &::after {
+        display: none;
+      }
+
+      svg {
+        margin-left: 13px;
+      }
+    }
+  }
+
+  &__thumbnail {
+    @include un-button;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    align-items: center;
+    justify-items: center;
+    position: relative;
+
+    &::after {
+      content: "#{'\f04b'}";
+      display: block;
+      position: absolute;
+      top: auto;
+      right: auto;
+      bottom: auto;
+      left: auto;
+      font-family: 'Font Awesome 5 Free';
+      font-weight: 700;
+      font-size: var(--play-size, 70px);
+      color: var(--play-color, var(--bg-base));
+      opacity: 0.75;
+      transition: all 0.3s;
+    }
+
+    @include hover-state {
+      &::after {
+        opacity: 1;
+      }
+    }
+  }
+
+  &-embed {
+    &__description {
+      padding: var(--video-description-padding, 10px 20px);
+    }
+  }
+}

@@ -1,0 +1,103 @@
+.hs-form-field,
+.hs-form-checkbox,
+.hs-form-radio,
+.checkbox-row,
+.subscribe-options {
+  position: relative;
+
+  label {
+    display: block;
+    margin-bottom: 5px;
+    cursor: pointer;
+
+    @include font-styles('label');
+  }
+
+  legend {
+    @include font-styles('help');
+
+    padding: 0;
+  }
+}
+
+.hs-form {
+  --field-gutter: calc(var(--gutter) / 2);
+  --row-spacing: 20px;
+
+  .legal-consent-container {
+    .hs-form-field {
+      margin-top: 0.5em;
+      margin-bottom: 0.5em;
+    }
+
+    .hs-form-booleancheckbox-display {
+      > span {
+        margin-left: 0;
+        display: flex;
+      }
+    }
+  }
+
+  .actions {
+    margin-top: calc(var(--row-spacing) * 2);
+    text-align: var(--button-alignment);
+  }
+
+  > .hs-button {
+    --button-margin-top: calc(var(--row-spacing) * 2);
+
+    text-align: var(--button-alignment);
+  }
+}
+
+.submitted-message {
+  @include font-styles('submitted-message','subheading');
+
+  text-align: center;
+}
+
+.hs-recaptcha {
+  margin: 1em 0;
+}
+
+.legal-consent-container {
+  div, p, span {
+    @include font-styles('legal');
+  }
+
+  a {
+    font-size: var(--legal-size);
+
+    @include bp(tablet, true) {
+      font-size: var(--legal-mobile-size);
+    }
+  }
+
+  .hs-richtext {
+    * {
+      margin: 0;
+    }
+  }
+
+  .inputs-list:not(.hs-error-msgs) {
+    label {
+      min-height: var(--input-choice-legal-height, var(--input-choice-height, 1em));
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+      + span {
+        &::before {
+          width: var(--input-choice-legal-height, var(--input-choice-height, 1em));
+          height: var(--input-choice-legal-height, var(--input-choice-height, 1em));
+          margin-top: calc(1em - ((var(--input-choice-legal-height, var(--input-choice-height, 1em)) + 5px) / 2));
+        }
+      }
+    }
+  }
+}
+
+@import "forms/inputs";
+@import "forms/error";
+@import "forms/form-columns";
+@import "forms/theme-form";

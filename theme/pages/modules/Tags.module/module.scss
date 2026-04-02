@@ -1,0 +1,48 @@
+@import "src/scss/mixins/utility";
+@import "src/scss/mixins/fonts";
+
+.lwt-tags {
+  $block: &;
+
+  --gap: 10px;
+
+  ul {
+    li {
+      color: var(--tag-color, var(--hyperlink-color));
+      font-size: var(--tag-size, var(--small-font-size));
+
+      #{$block}__tag {
+        display: inline-block;
+
+        @include font-styles('tag', 'hyperlink');
+
+        text-decoration: var(--tag-decoration, none);
+      }
+
+      a.lwt-tags__tag {
+        @include hover-state {
+          @include font-styles-min('tag-hover', 'hyperlink');
+        }
+      }
+    }
+  }
+
+  &--pill {
+    li {
+      #{$block}__tag {
+        @include borders('tag');
+
+        border-radius: var(--tag-radius, 100px);
+        background-color: var(--tag-background, var(--bg-light));
+        padding: var(--tag-padding, 9px 18px);
+      }
+
+      a.lwt-tags__tag {
+        @include hover-state {
+          background-color: var(--tag-background-hover, var(--tag-background, var(--bg-light)));
+          border-color: var(--tag-border-hover, var(--tag-border-color));
+        }
+      }
+    }
+  }
+}

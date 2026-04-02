@@ -1,0 +1,6 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/styles.html' as styles %}
+
+{% call modules.module_wrapper(module) %}
+  {{ modules.theme_text(module, {styles: module.styles}) }}
+{% endcall %}

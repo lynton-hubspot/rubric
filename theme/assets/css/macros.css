@@ -1,0 +1,190 @@
+{%- macro variable(render, style, variable) -%}
+  {%- if render -%}
+    --{{ variable }}: {{ style }};
+  {%- endif -%}
+{%- endmacro -%}
+
+{%- macro color_field(color) -%}
+  {%- if color.opacity == 100 || color.opacity is undefined -%}
+    {{ color.color }}
+  {%- else -%}
+    rgba({{ color.color|convert_rgb }}, {{ color.opacity / 100 }})
+  {%- endif -%}
+{%- endmacro -%}
+
+{%- macro font_stack(primary, type) -%}
+  {%- set fallback = "Helvetica Neue, Helvetica, Arial, sans-serif" -%}
+  {%- if type == 'serif' -%}
+    {%- set fallback = "Georgia, Times, Times New Roman, serif" -%}
+  {%- endif -%}
+
+  {%- if primary is string_containing "," -%}
+    {{ primary }}
+  {%- else -%}
+    '{{ primary }}', {{ fallback }}
+  {%- endif -%}
+{%- endmacro -%}
+
+{% macro font_short(group, line_height) %}
+  {{ group.styles|attr('font-style')
+    ~" "~group.styles|attr('font-weight')
+    ~" "~group.size~"px"
+    ~"/"~line_height
+    ~" "~font_stack(group.font, group.fallback) }}
+{% endmacro %}
+
+{% macro typography(group, slug, dark) %}
+  {% if dark == false %}
+    {% set weight = group.font.styles|attr('font-weight') %}
+    {% set weight_hover = group.font_hover.styles|attr('font-weight') %}
+    {% set weight_active = group.font_active.styles|attr('font-weight') %}
+
+    {% set style = group.font.styles|attr('font-style') %}
+    {% set style_hover = group.font_hover.styles|attr('font-style') %}
+    {% set style_active = group.font_active.styles|attr('font-style') %}
+
+    --{{ slug }}-family: {{ font_stack(group.font.font, group.font.fallback) }};
+    --{{ slug }}-size: {{ group.font.size }}px;
+    --{{ slug }}-style: {{ style }};
+    --{{ slug }}-variant: {{ weight }};
+    --{{ slug }}-mobile-size: {{ group.mobile_font_size if group.mobile_font_size else group.font.size }}px;
+    --{{ slug }}-line-height: {{ group.line_height }};
+    --{{ slug }}-mobile-line-height: {{ group.mobile_line_height if group.mobile_line_height else group.line_height }};
+    --{{ slug }}-letter-spacing: {{ group.letter_spacing~"em" if group.letter_spacing else "normal" }};
+    --{{ slug }}-transform: {{ group.text_transform if group.text_transform else "none" }};
+    --{{ slug }}-color: {{ group.font.color }};
+    --{{ slug }}-underline: {{ 'underline' if group.font.css is string_containing 'underline' else 'none' }};
+    --{{ slug }}-margin-top: {{ group.margin.margin.top.value }}{{ group.margin.margin.top.units }};
+    --{{ slug }}-margin-bottom: {{ group.margin.margin.bottom.value }}{{ group.margin.margin.bottom.units }};
+    {% if group.font_hover %}
+      --{{ slug }}-hover-color: {{ group.font_hover.color }};
+      {% if weight_hover is string_containing "bold" || weight is string_containing "bold" %}
+        --{{ slug }}-hover-variant: bold;
+      {% endif %}
+      {% if style_hover is string_containing "italic" || style is string_containing "italic" %}
+        --{{ slug }}-hover-style: italic;
+      {% endif %}
+      {% if group.font_hover.css is string_containing 'underline' || group.font.css is string_containing 'underline'%}
+        --{{ slug }}-hover-underline: underline;
+      {% else %}
+        --{{ slug }}-hover-underline: none;
+      {% endif %}
+    {% endif %}
+    {% if group.font_active %}
+      --{{ slug }}-active-color: {{ group.font_active.color }};
+      {% if weight_active is string_containing "bold" || weight is string_containing "bold" %}
+        --{{ slug }}-active-variant: bold;
+      {% else %}
+        --{{ slug }}-active-variant: {{ group.font.styles|attr('font-weight') }};
+      {% endif %}
+      {% if style_active is string_containing "italic" || style is string_containing "italic" %}
+        --{{ slug }}-active-style: italic;
+      {% else %}
+        --{{ slug }}-active-style: {{ group.font.styles|attr('font-style') }};
+      {% endif %}
+      {% if group.font_active.css is string_containing 'underline' || group.font.css is string_containing 'underline'%}
+        --{{ slug }}-active-underline: underline;
+      {% else %}
+        --{{ slug }}-active-underline: none;
+      {% endif %}
+    {% endif %}
+  {% else %}
+    --{{ slug }}-color: {{ group.dark_mode.color }};
+  {% endif %}
+{% endmacro %}
+
+{% macro typography_alt(group, slug) %}
+  --{{ slug }}-size: {{ group.font.size }}px;
+  --{{ slug }}-mobile-size: {{ group.mobile_font_size if group.mobile_font_size else group.font.size }}px;
+  --{{ slug }}-line-height: {{ group.line_height }};
+  --{{ slug }}-mobile-line-height: {{ group.mobile_line_height if group.mobile_line_height else group.line_height }};
+  --{{ slug }}-letter-spacing: {{ group.letter_spacing~"em" if group.letter_spacing else "normal" }};
+  --{{ slug }}-margin-top: {{ group.margin.margin.top.value }}{{ group.margin.margin.top.units }};
+  --{{ slug }}-margin-bottom: {{ group.margin.margin.bottom.value }}{{ group.margin.margin.bottom.units }};
+{% endmacro %}
+
+{% macro typography_minimum(group, slug) %}
+  --{{ slug }}-color: {{ group.color }};
+  --{{ slug }}-style: {{ group.styles|attr('font-style') }};
+  --{{ slug }}-weight: {{ 'bold' if group.styles|attr('font-weight') == "bold" }};
+  --{{ slug }}-underline: {{ 'underline' if group.css is string_containing 'underline' else 'none' }};
+{% endmacro %}
+
+{% macro box_shadow(group) %}
+  {{ group.offset_x }}px {{ group.offset_y }}px {{ group.blur }}px {{ group.spread }}px {{ group.color.css }}
+{% endmacro %}
+
+{% macro padding(group, slug) %}
+  {% if group.css %}
+    {% set full = [] %}
+    {% for side in ['top', 'right', 'bottom', 'left'] %}
+      {% if group.padding[side].value is defined %}
+        --{{ slug }}-padding-{{ side }}: {{ group.padding[side].value + group.padding[side].units }};
+      {% endif %}
+      {% do full.append((group.padding[side].value or 0) ~ group.padding[side].units) %}
+    {% endfor %}
+    {% if full|count > 0 %}
+      --{{ slug }}-padding: {{ full|join(' ') }};
+    {% endif %}
+  {% endif %}
+{% endmacro %}
+
+{% macro margin(group, slug) %}
+  {% if group.css %}
+    {% for side in ['top', 'bottom'] %}
+      {% unless group.margin[side].value is undefined %}
+        --{{ slug }}-margin-{{ side }}: {{ group.margin[side].value + group.margin[side].units }};
+      {% endunless %}
+    {% endfor %}
+  {% endif %}
+{% endmacro %}
+
+{%- macro borders(group, variable) -%}
+  {%- for side in ['top','right','bottom','left'] -%}
+    {% if group[side].style %}
+      {%- set style = group[side].width.value~group[side].width.units~' '~group[side].style~' '~color_field(group[side]) -%}
+
+      {{ variable(group[side].style, style, variable~'-border-'~side) }}
+
+      {% if side == 'top' %}
+        {{ variable(group[side].style, style, variable~'-border') }}
+      {% endif %}
+    {% endif %}
+  {%- endfor -%}
+{%- endmacro -%}
+
+{% macro radius(radius, variable) %}
+  {{ variable((radius && variable), radius~'px', variable~'-radius') }}
+{% endmacro %}
+
+{% macro borders_group(group, variable) %}
+  {{ borders(group.border_style, variable) }}
+  {{ variable(group.border_style.top.color, color_field(group.border_style.top), variable~'-border-color') }}
+  {{ variable(group.border_color_hover.color, group.border_color_hover.css, variable~'-border-hover') }}
+  {{ variable(group.border_color_focus.color, group.border_color_focus.css, variable~'-border-focus') }}
+  {{ variable(group.border_color_active.color, group.border_color_active.css, variable~'-border-active') }}
+  {{ variable(group.border_color_error.color, group.border_color_error.css, variable~'-border-error') }}
+  {{ radius(group.radius, variable) if group.radius }}
+{% endmacro %}
+
+{% macro backgrounds_group(group, variable) %}
+  {{ variable(group.background_color.color, group.background_color.css, variable~'-background') }}
+  {{ variable(group.background_color_hover.color, group.background_color_hover.css, variable~'-background-hover') }}
+  {{ variable(group.background_color_focus.color, group.background_color_focus.css, variable~'-background-focus') }}
+  {{ variable(group.background_color_active.color, group.background_color_active.css, variable~'-background-active') }}
+  {{ variable(group.background_color_error.color, group.background_color_error.css, variable~'-background-error') }}
+{% endmacro %}
+
+{% macro button_styles(group) %}
+  {{ typography(group.text, 'button', false) }}
+
+  --button-background: {{ color_field(group.background.background_color) }};
+  --button-background-hover: {{ color_field(group.background.background_color_hover) }};
+
+  {{ borders_group(group.borders, 'button') }}
+  {{ padding(group.spacing, 'button') }}
+  {{ padding(group.spacing_mobile, 'button-mobile') }}
+
+  --button-arrow-color: {{ group.text.arrow_color.color }};
+  --button-arrow-color-hover: {{ group.text.arrow_color_hover.color }};
+{% endmacro %}

@@ -1,0 +1,418 @@
+<!--
+  templateType: blog_listing
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: "../../assets/screenshots/templates/blog-listing.png"
+  label: "Blog Listing"
+-->
+
+{% module
+  'page_settings'
+  path="../modules/Page Settings",
+  label="Page Settings",
+  export_to_template_context=True
+%}
+
+{% module
+  'blog_listing_settings'
+  path="../modules/Blog Listing Settings",
+  label="Blog Listing Settings",
+  export_to_template_context=True
+%}
+
+{% extends '../partials/base.html' %}
+
+{% block body %}
+  <div class="old-blog-content">
+    <!-- hides content from previous blog listing templates using dnd_area name since HubSpot doesn't remove it for some reason -->
+    {% dnd_area "dnd_area" %}{% end_dnd_area %}
+  </div>
+
+  {% if 'hero' in widget_data.blog_listing_settings.blog_areas %}
+    {% dnd_area "rubric_blog_header" %}
+      {% include_dnd_partial path='../sections/hero-recent-posts.html', context={"heading": group.public_title} %}
+    {% end_dnd_area %}
+  {% endif %}
+
+  <div class="lwt-blog-listing">
+    <div class="lwt-blog-listing__main">
+      {% if tag || (widget_data.blog_listing_settings.blog_view == "tags" && is_in_editor) %}
+        {# --- TAG LISTING --- #}
+        {% dnd_area "rubric_blog_tag_listing_1" %}
+          {% include_dnd_partial path='../sections/heading-blog-listing.html', context={"full_width": true} %}
+          {% include_dnd_partial path='../sections/blog-listing-infinite-load.html',
+            context={
+              "full_width": true,
+              "padding_top": 0
+            }
+          %}
+        {% end_dnd_area %}
+      {% elif blog_author || (widget_data.blog_listing_settings.blog_view == "authors" && is_in_editor) %}
+        {# --- BLOG AUTHOR LISTING --- #}
+        {% dnd_area "rubric_blog_author_listing_1" full_width=true %}
+          {% include_dnd_partial path='../sections/heading-blog-listing.html'
+            context={
+              "full_width": true,
+              "message": "<p>Showing articles written by {{blog_author.display_name }}. <a href='{{ group.absolute_url }}/all'>Show All Articles</a></p>"
+            }
+          %}
+          {% include_dnd_partial path='../sections/blog-listing-infinite-load.html', 
+            context={
+              "full_width": true,
+              "padding_top": 0
+            }
+          %}
+        {% end_dnd_area %}
+      {% elif simple_list_page || (widget_data.blog_listing_settings.blog_view == "simple" && is_in_editor) %}
+        {# --- SIMPLE LIST PAGE --- #}
+        {% dnd_area "rubric_blog_all_listing_1" full_width=true %}
+          {% dnd_section full_width=true %}
+            {% dnd_column %}
+              {% dnd_row %}
+                {% dnd_module
+                  path="../modules/Text",
+                  visible_elements=['heading'],
+                  heading="All Articles",
+                  semantic_heading_level=2,
+                  style_heading_level=2
+                %}
+                {% end_dnd_module %}
+              {% end_dnd_row %}
+            {% end_dnd_column %}
+          {% end_dnd_section %}
+
+          {% dnd_section full_width=true, padding={'top': 0} %}
+            {% dnd_column %}
+              {% dnd_row %}
+                {% dnd_module
+                  path="../modules/Resources",
+                  card_style="grid",
+                  data_source="blog",
+                  blog_posts={
+                    "post_type": "listing",
+                    "navigation_type": "none",
+                    "include": ['tags','read-time','thumbnail']
+                  },
+                  layout={
+                    "desktop": {
+                      "columns": 3
+                    },
+                    "tablet": {
+                      "columns": 3
+                    },
+                    "mobile": {
+                      "columns": 1
+                    }
+                  },
+                  styles={
+                    "text_tags": {
+                      "divider": "bullet"
+                    }
+                  }
+                %}{% end_dnd_module %}
+              {% end_dnd_row %}
+            {% end_dnd_column %}
+          {% end_dnd_section %}
+        {% end_dnd_area %}
+      {% else %}
+        {# --- MAIN LISTING --- #}
+        {% dnd_area "rubric_blog_main_listing_2" %}
+          {% include_dnd_partial path='../sections/blog-listing-recent-tag.html'
+            context={
+              "heading": "Latest News",
+              "tags": ["tag-1"]
+            }
+          %}
+
+          {% dnd_section full_width=true, padding={'top': 0, 'bottom': 0} %}
+            {% dnd_module path="../modules/Decoration" %}{% end_dnd_module %}
+          {% end_dnd_section %}
+
+          {% include_dnd_partial path='../sections/blog-listing-recent-tag.html'
+            context={
+              "tags": ["tag-2"]
+            }
+          %}
+
+          {% dnd_section full_width=true, padding={'top': 0, 'bottom': 0} %}
+            {% dnd_module path="../modules/Decoration" %}{% end_dnd_module %}
+          {% end_dnd_section %}
+
+          {% include_dnd_partial path='../sections/blog-listing-recent-tag.html'
+            context={
+              "tags": ["tag-3"]
+            }
+          %}
+        {% end_dnd_area %}
+      {% endif %}
+    </div>
+
+    {% if 'sidebar' in widget_data.blog_listing_settings.blog_areas %}
+      <div class="lwt-blog-listing__sidebar">
+        {% dnd_area "rubric_blog_listing_sidebar_1" %}
+          {% dnd_section full_width=true %}
+            {% dnd_column %}
+              {% dnd_row %}
+                {% dnd_module
+                  path="../modules/Utility",
+                  utility_items=[
+                    {
+                      "utility_type": "site-search",
+                      "search_strings": {
+                        "search_label": "Search the blog",
+                        "search_toggle": "Toggle search",
+                        "search_placeholder": "Search blog",
+                        "search_submit": "Submit search"
+                      },
+                      "content_types": ['blog-posts']
+                    }
+                  ],
+                  styles={
+                    "search": {
+                      "search_type": "box"
+                    }
+                  }
+                %}
+                {% end_dnd_module %}
+              {% end_dnd_row %}
+
+              {% dnd_row %}
+                {% dnd_module
+                  path="../modules/Text",
+                  visible_elements=['heading'],
+                  heading="Popular Categories",
+                  semantic_heading_level=3,
+                  style_heading_level=4,
+                  styles={
+                    "module": {
+                      "spacing": {
+                        "desktop": {
+                          "padding": {
+                            "top": {
+                              "value": 40,
+                              "units": "px"
+                            },
+                            "bottom": {
+                              "value": 20,
+                              "units": "px"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                %}
+                {% end_dnd_module %}
+              {% end_dnd_row %}
+
+              {% dnd_row %}
+                {% dnd_module
+                  path="../modules/Tags",
+                  custom_tags=[
+                    {
+                      "dynamic_data": true,
+                      "data_type": "blog-tags",
+                      "blog_tags": [
+                        "Tag 1",
+                        "Tag 2",
+                        "Tag 3"
+                      ]
+                    },
+                    {
+                      "tag_name": "Dolor Sit Amet"
+                    },
+                    {
+                      "tag_name": "Lorem Ipsum"
+                    },
+                    {
+                      "tag_name": "Invidunt"
+                    },
+                    {
+                      "tag_name": "Vero Eos"
+                    }
+                  ]
+                %}
+                {% end_dnd_module %}
+              {% end_dnd_row %}
+
+              {% dnd_row %}
+                {% dnd_module
+                  path="../modules/Text",
+                  visible_elements=['heading'],
+                  heading="Trending News",
+                  semantic_heading_level=3,
+                  style_heading_level=4,
+                  styles={
+                    "module": {
+                      "spacing": {
+                        "desktop": {
+                          "padding": {
+                            "top": {
+                              "value": 80,
+                              "units": "px"
+                            },
+                            "bottom": {
+                              "value": 20,
+                              "units": "px"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                %}
+                {% end_dnd_module %}
+              {% end_dnd_row %}
+
+              {% dnd_row %}
+                {% dnd_module
+                  path="../modules/Resources",
+                  card_style="list",
+                  manual_resources=[
+                    {
+                      "date": null,
+                      "title": "Stet Clita Kasd Gubergren Takimata",
+                      "description": null,
+                      "thumbnail": {
+                        "src": "https://via.placeholder.com/90x90",
+                        "width": 90,
+                        "height": 90
+                      },
+                      "link": {
+                        "url": {
+                          "href": 'https://themes.lyntonweb.com'
+                        }
+                      }
+                    },
+                    {
+                      "date": null,
+                      "title": "Stet Clita Kasd Gubergren Takimata Sanctus Est",
+                      "description": null,
+                      "thumbnail": {
+                        "src": "https://via.placeholder.com/90x90",
+                        "width": 90,
+                        "height": 90
+                      },
+                      "link": {
+                        "url": {
+                          "href": 'https://themes.lyntonweb.com'
+                        }
+                      }
+                    },
+                    {
+                      "date": null,
+                      "title": "Stet Clita Kasd Gubergren Takimata",
+                      "description": null,
+                      "thumbnail": {
+                        "src": "https://via.placeholder.com/90x90",
+                        "width": 90,
+                        "height": 90
+                      },
+                      "link": {
+                        "url": {
+                          "href": 'https://themes.lyntonweb.com'
+                        }
+                      }
+                    }
+                  ],
+                  layout={
+                    "add_divider": false,
+                    "desktop": {
+                      "thumbnail_position": "left",
+                      "row_spacing": 20,
+                      "image_spacing": 20
+                    },
+                    "tablet": {
+                      "thumbnail_position": "top",
+                      "row_spacing": 20,
+                      "image_spacing": 20
+                    },
+                    "mobile": {
+                      "thumbnail_position": "left",
+                      "row_spacing": 20,
+                      "image_spacing": 20
+                    }
+                  },
+                  styles={
+                    "card": {
+                      "box_shadow": {
+                        "animate": "none"
+                      }
+                    },
+                    "thumbnail": {
+                      "aspect_ratio": "1/1",
+                      "width": 90
+                    },
+                    "title": {
+                      "font": {
+                        "size": theme.typography.body_text_medium.font.size
+                      },
+                      "mobile_font_size": theme.typography.body_text_medium.font.size
+                    }
+                  }
+                %}
+                {% end_dnd_module %}
+              {% end_dnd_row %}
+
+              {% dnd_row %}
+                {% dnd_module
+                  path="../modules/Call to Action",
+                  visible_elements=['heading'],
+                  semantic_heading_level=3,
+                  style_heading_level=3,
+                  heading="CTA Headline Goes Here Lorem",
+                  layout={
+                    "desktop": {
+                      "button_position": "bottom"
+                    }
+                  },
+                  styles={
+                    "module": {
+                      "spacing": {
+                        "desktop": {
+                          "margin": {
+                            "top": {
+                              "value": 80,
+                              "units": "px"
+                            }
+                          },
+                          "padding": {
+                            "top": {
+                              "value": 80,
+                              "units": "px"
+                            },
+                            "bottom": {
+                              "value": 80,
+                              "units": "px"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "alignment": {
+                      "desktop": {
+                        "text_align": "CENTER"
+                      }
+                    }
+                  }
+                %}
+                {% end_dnd_module %}
+              {% end_dnd_row %}
+            {% end_dnd_column %}
+          {% end_dnd_section %}
+        {% end_dnd_area %}
+      </div>
+      {% endif %}
+  </div>
+
+  {% if 'callout' in widget_data.blog_listing_settings.blog_areas %}
+    {% dnd_area "rubric_blog_footer" %}
+      {% include_dnd_partial path='../sections/form-callout.html'
+        context={
+          "eyebrow": "Welcome To Your Future",
+          "heading": "Get Started On Your New Journey"
+        }
+      %}
+    {% end_dnd_area %}
+  {% endif %}
+{% endblock body %}

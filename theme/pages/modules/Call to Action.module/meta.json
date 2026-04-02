@@ -1,0 +1,15 @@
+{
+  "label": "Call to Action",
+  "icon": "../../../assets/icons/call-to-action.svg",
+  "inline_help_text": "A call-out with text and buttons for users to take action on.",
+  "help_text": "",
+  "css_assets": [],
+  "js_assets": [],
+  "other_assets": [],
+  "host_template_types": ["PAGE","BLOG_POST","BLOG_LISTING"],
+  "categories": ["text"],
+  "tags": ["text","rich_text","buttons","cta","conversion"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": true
+}

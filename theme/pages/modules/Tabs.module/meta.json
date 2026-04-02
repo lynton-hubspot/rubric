@@ -1,0 +1,22 @@
+{
+  "label": "Tabs",
+  "icon": "../../../assets/icons/tabs.svg",
+  "inline_help_text": "Tabular content of which can be added columns and rows with text, images, videos, forms, and timelines.",
+  "help_text": "",
+  "css_assets": [],
+  "js_assets": [
+    {
+      "path": "../../../assets/js/components/TabbedSection.js"
+    },
+    {
+      "path": "../../../assets/js/components/FormModifications.js"
+    }
+  ],
+  "other_assets": [],
+  "host_template_types": ["PAGE","BLOG_POST","BLOG_LISTING"],
+  "categories": ["text","body_content","media"],
+  "tags": ["text","rich_text","image","form","video","buttons","cta","interaction"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": true
+}

@@ -1,0 +1,122 @@
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/styles.html' as styles %}
+
+{# --- STYLES --- #}
+{%- call styles.block() -%}
+  {% set tabs = module.styles.tabs %}
+
+  .lwt-tabs {
+    {{ styles.variable(tabs.navigation_gap, tabs.navigation_gap~"px", 'navigation-spacing') }}
+    {{ styles.box_style(tabs, 'tab-navigation') }}
+    {{ styles.typography(tabs.links.main_text, 'tabs') }}
+    {{ styles.typography(tabs.links.description_text, 'tabs-description')}}
+    {{ styles.box_style(tabs.links, 'tabs') }}
+    {{ styles.variable(tabs.arrows.size, tabs.arrows.size~"px", 'slider-arrow-size') }}
+    {{ styles.variable(tabs.arrows.size_mobile, tabs.arrows.size_mobile~"px", 'slider-arrow-size-mobile') }}
+    {{ styles.variable(tabs.arrows.color.color, tabs.arrows.color.css, 'slider-arrow-color') }}
+    {{ styles.variable(tabs.arrows.color.color_hover, tabs.arrows.color_hover.css, 'slider-arrow-color-hover') }}
+    {{ styles.box_style(tabs.arrows, 'slider-arrow') }}
+  }
+
+  .lwt-tabs__navigation-tabs {
+    {% if tabs.alignment == "left" %}
+      justify-content: flex-start;
+    {% elif tabs.alignment == "center" %}
+      justify-content: center;
+    {% else %}
+      justify-content: flex-end;
+    {% endif %}
+  }
+
+  {% set timeline = module.styles.timeline %}
+
+  .lwt-timeline {
+    {{ styles.variable(timeline.line.width, timeline.line.width~"px", 'line-width') }}
+    {{ styles.variable(timeline.line.color.color, timeline.line.color.css, 'line-color') }}
+    {{ styles.variable(timeline.connector.size, timeline.connector.size~"px", 'connector-size') }}
+    {{ styles.variable(timeline.connector.offset, timeline.connector.offset~"px", 'connector-offset') }}
+    {{ styles.box_style(timeline.connector, 'connector') }}
+  }
+
+  .lwt-timeline .lwt-text {
+    {{ styles.typography(timeline.eyebrow, 'eyebrow') }}
+    {{ styles.typography(timeline.heading, 'heading') }}
+    {{ styles.typography(timeline.subheading, 'subheading') }}
+    {{ styles.typography(timeline.text, 'base') }}
+  }
+{% endcall %}
+
+{# --- CLASSES --- #}
+{% set classes = ['lwt-tabs'] %}
+
+{% do classes.append('lwt-tabs--style-'~module.styles.tabs.navigation_style) %}
+
+{% macro tab_id(loop) %}{{ name }}-{{ loop.index }}{% endmacro %}
+
+{% call modules.module_wrapper(module, classes|join(' ')) %}
+  {% if module.tabs|count > 1 %}
+    <div class="lwt-tabs__navigation lwt-slider lwt-slider--style">
+      <div class="lwt-tabs__navigation-wrapper" data-direction="horizontal">
+        <ul class="lwt-tabs__navigation-tabs" role="tablist">
+          {% for tab in module.tabs %}
+            <li role="tab" aria-controls="{{ tab_id(loop) }}" aria-selected="false" tabindex="0" class="lwt-tabs__navigation-item">
+              <span>
+                {{ tab.title }}
+                <span class="lwt-tabs__navigation-item-description">
+                  {{ tab.description }}
+                </span>
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <button class="lwt-tabs__navigation-prev splide__arrow splide__arrow--prev" aria-label="Previous Tabs" disabled>{{ components.inline_svg('chevron', name~'-prev') }}</button>
+      <button class="lwt-tabs__navigation-next splide__arrow splide__arrow--next" aria-label="Next Tabs">{{ components.inline_svg('chevron', name~'-next') }}</button>
+    </div>
+  {% endif %}
+
+  {% for tab in module.tabs %}
+    {% set tabLoop = loop.index %}
+    <section class="lwt-tabs__body" id="{{ tab_id(loop) }}" role="tabpanel" tabindex="0" aria-label="Tab {{ loop.index }} of {{ module.tabs|count }}">
+      <div class="lwt-tabs__body-content lwt-align--{{ tab.vertical_alignment }} row-fluid">
+        {% for column in tab.columns %}
+          {% set columnLoop = loop.index %}
+          <div class="dnd-column widget-span span{{ column.width }}">
+            {% for row in column.rows %}
+              {% set rowLoop = loop.index %}
+              <div class="lwt-tabs__body-content-row">
+                {% if row.content_type == "agenda" %}
+                  <ol class="lwt-timeline" style="--items: {{ tab.events|count }};">
+                    {% for event in row.events %}
+                      <li class="lwt-timeline-event" style="--transition-delay: {{ 0 if loop.first else (loop.index0 / 2) }}s; --transition-line-delay: {{ loop.index0 / 2 }}s;">
+                        {{ modules.theme_text(event, timeline = true) }}
+                      </li>
+                    {% endfor %}
+                  </ol>
+                {% elif row.content_type == "text" %}
+                  {{ modules.theme_text(row) }}
+                {% elif row.content_type == "button" %}
+                  {{ modules.buttons_wrapper(row.buttons) }}
+                {% else %}
+                  {% if row.content_type == "form" %}
+                    {% set dark_mode = module.styles.form.dark_mode %}
+                  {% endif %}
+
+                  {{ modules.theme_media(row, {
+                    styles: module.styles,
+                    animation: row.animation,
+                    dark_mode: dark_mode,
+                    id_suffix: tabLoop~columnLoop~rowLoop
+                  }, row.content_type) }}
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+{% endcall %}

@@ -1,0 +1,2029 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: "../../assets/screenshots/templates/style-guide.png"
+  label: "Style Guide"
+-->
+
+{% set template_body_classes = 'style-guide' %}
+
+{% module
+  'page_settings'
+  path="../modules/Page Settings",
+  label="Page Settings",
+  export_to_template_context=True,
+  header="none",
+  header_transparent=false
+%}
+
+{% extends '../partials/base.html' %}
+
+{% block header %}
+  {% dnd_area "sg_hero_2" %}
+    {% dnd_section
+      padding={
+        'top': 100,
+        'bottom': 100
+      }
+      background_image={
+        'backgroundPosition': 'MIDDLE_CENTER',
+        'backgroundSize': 'cover',
+        'imageUrl': get_asset_url('../../assets/images/rubric-event-hero.png')
+      }
+    %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Settings", label="Section Settings",
+            section_options=['overlay'],
+            overlay={
+              "color": "#000000",
+              "opacity": 60
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Text", label="Text",
+              visible_elements=['heading','subheading','body-text'],
+              heading="Style Guide",
+              semantic_heading_level=1,
+              style_heading_level=1,
+              subheading="<p>This is a template designed to demonstrate the site's global settings set within the Theme Settings. The following sections will showcase the global text, buttons, and form styling as well the headers, footers, modules, and sections available in the theme.</p>",
+              text="<p>This Style Guide template should NOT be used for creating a page.</p>",
+              text_size="small",
+              styles={
+                "module": {
+                  "max_width": 800
+                },
+                "dark_mode": true
+              }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'top': 50, 'bottom': 50} %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Pre-defined Headers",
+        subheading="The following are the available pre-defined header layouts. When editing the Theme Settings you can view your <i>chosen</i> header layout and/or view sticky functionality by switching to a Theme template from the <strong>View on</strong> dropdown at the top of the preview window.",
+        advanced={
+          "custom_classes": 'style-guide-heading'
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+
+  <div class="site-header">
+    <div id="header-dropdowns" style="width: 90%; max-width: 1440px; margin:0 auto;padding-top:30px;padding-bottom:30px;"><h3>Header One</h3></div>
+    {% global_partial path="../partials/headers/header-1.html" %}
+
+    <div id="header-hamburger" style="width: 90%; max-width: 1440px; margin:0 auto;padding-top:30px;padding-bottom:30px;"><h3>Header Two</h3></div>
+    {% global_partial path="../partials/headers/header-2.html" %}
+
+    <div id="header-landing" style="width: 90%; max-width: 1440px; margin:0 auto;padding-top:30px;padding-bottom:30px;"><h3>Landing Header One</h3></div>
+    <div style="background-color: {{ theme.global.colors.backgrounds.medium_dark.color }}">
+      {% global_partial path="../partials/headers/header-landing-1.html" %}
+    </div>
+
+    <div id="header-landing-alt" style="width: 90%; max-width: 1440px; margin:0 auto;padding-top:30px;padding-bottom:30px;"><h3>Landing Header Two</h3></div>
+    {% global_partial path="../partials/headers/header-landing-2.html" %}
+  </div>
+{% endblock header %}
+
+{% block body %}
+  {% dnd_area "sg_body_08" %}
+    {% dnd_section padding={'top': 50, 'bottom': 0} %}
+      {% dnd_module path="../modules/Text", label="Text",
+          visible_elements=['heading'],
+          heading="Typography",
+          semantic_heading_level=2,
+          style_heading_level=2,
+          advanced={
+            "custom_classes": 'style-guide-heading'
+          }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section padding={'bottom': 30}, vertical_alignment="MIDDLE" %}
+      {% dnd_column width=8 %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Text", label="Text",
+            visible_elements=['body-text'],
+            text="<div class='style-guide__typography'><h1>H1: The Quick Brown Fox Jumps Over The Lazy Dog.</h1><h2>H2: The Quick Brown Fox Jumps Over The Lazy Dog.</h2><h3>H3: The Quick Brown Fox Jumps Over The Lazy Dog.</h3><h4>H4: The Quick Brown Fox Jumps Over The Lazy Dog.</h4><h5>H5: The Quick Brown Fox Jumps Over The Lazy Dog.</h5><h6>H6: The Quick Brown Fox Jumps Over The Lazy Dog.</h6><p class='subheading'>Subeadline: The Quick Brown Fox Jumps Over The Lazy Dog.</p><p class='eyebrow'>Eyebrow: The Quick Brown Fox Jumps Over The Lazy Dog.</p><p>Body: The Quick Brown Fox Jumps Over The Lazy Dog.</p><p class='lwt-text--medium'>Body Medium: The Quick Brown Fox Jumps Over The Lazy Dog.</p><p class='lwt-text--small'>Body Small: The Quick Brown Fox Jumps Over The Lazy Dog.</p><p class='lwt-text--tiny'>Body Tiny: The Quick Brown Fox Jumps Over The Lazy Dog.</p><p><a href='https://themes.lyntonweb.com'>Link: The Quick Brown Fox Jumps Over The Lazy Dog.</a></p></div>"
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+
+      {% dnd_column width=4, offset=8 %}
+        {% dnd_row padding={'top': 30} %}
+          {% dnd_module path="../modules/Text", label="Text",
+            visible_elements=['heading','body-text'],
+            heading="Bullet List",
+            style_heading_level=5,
+            text="<ul><li>Lorem ipsum dolor sit amet</li><li>Consectetuer adipiscing elit</li><li>Donec odio quisque</li><li>Volutpat mattis eros</li></ul>"
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': 30} %}
+          {% dnd_module path="../modules/Text", label="Text",
+            visible_elements=['heading','body-text'],
+            heading="Number List",
+            style_heading_level=5,
+            text="<ol><li>Lorem ipsum dolor sit amet</li><li>Consectetuer adipiscing elit</li><li>Donec odio quisque</li><li>Volutpat mattis eros</li></ol>"
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': 30} %}
+          {% dnd_module path="../modules/Text", label="Text",
+            visible_elements=['heading','body-text'],
+            heading="Icon List",
+            style_heading_level=5,
+            text="<ul><li>Lorem ipsum dolor sit amet</li><li>Consectetuer adipiscing elit</li><li>Donec odio quisque</li><li>Volutpat mattis eros</li></ul>",
+            lists_icon=true
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={'bottom': 0} %}
+      {% dnd_column width=6,
+        background_color="{{ theme.global.colors.backgrounds.light.color }}",
+        padding={
+          'top': '20px',
+          'bottom': '20px',
+          'left': '40px',
+          'right': '40px'
+        }
+      %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Utility",
+            utility_items=[
+              {
+                "utility_type": "button",
+                "buttons": [
+                  {
+                    "button_type": "content",
+                    "link": {
+                      "url": {
+                        "href": "https://themes.lyntonweb.com"
+                      }
+                    },
+                    "style": "button button--primary",
+                    "text": "Primary CTA"
+                  },
+                  {
+                    "button_type": "content",
+                    "link": {
+                      "url": {
+                        "href": "https://themes.lyntonweb.com"
+                      }
+                    },
+                    "style": "button button--secondary",
+                    "text": "Secondary CTA"
+                  },
+                  {
+                    "button_type": "content",
+                    "link": {
+                      "url": {
+                        "href": "https://themes.lyntonweb.com"
+                      }
+                    },
+                    "style": "button button--tertiary",
+                    "text": "Tertiary CTA"
+                  },
+                  {
+                    "button_type": "content",
+                    "link": {
+                      "url": {
+                        "href": "https://themes.lyntonweb.com"
+                      }
+                    },
+                    "style": "button button--text",
+                    "text": "Text Link"
+                  }
+                ]
+              }
+            ]
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+
+      {% dnd_column width=6, offset=6,
+        background_color="{{ theme.global.colors.backgrounds.medium_dark.color }}",
+        padding={
+          'top': '20px',
+          'bottom': '20px',
+          'left': '40px',
+          'right': '40px'
+        }
+      %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Utility",
+            utility_items=[
+              {
+                "utility_type": "button",
+                "buttons": [
+                  {
+                    "button_type": "content",
+                    "link": {
+                      "url": {
+                        "href": "https://themes.lyntonweb.com"
+                      }
+                    },
+                    "style": "button button--quaternary",
+                    "text": "Quaternary CTA"
+                  },
+                  {
+                    "button_type": "content",
+                    "link": {
+                      "url": {
+                        "href": "https://themes.lyntonweb.com"
+                      }
+                    },
+                    "style": "button button--text-dark",
+                    "text": "Text Link Dark"
+                  }
+                ]
+              }
+            ]
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section full_width=true, padding={'top': 0} %}
+      {% dnd_column width=6,
+        background_color="{{ theme.global.colors.backgrounds.medium.color }}",
+        padding={
+          'top': 50,
+          'right': 50,
+          'bottom': 50,
+          'left': 50
+        }
+      %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Text", label="Text",
+            visible_elements=['eyebrow','heading','subheading','body-text'],
+            eyebrow="Default Mode",
+            heading="Heading Lorem Ipsum Dolor",
+            subheading="Subheading sit amet consectetuer adipiscing",
+            text="<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Quisque volutpat mattis eros. Lorem <a href='https://themes.lyntonweb.com'>ipsum dolor sit amet</a>, consectetuer adipiscing elit.</p><ul><li>Lorem ipsum dolor sit amet, consectetuer adipiscing elit</li><li>Donec odio quisque volutpat mattis eros viverra</li><li>Lorem ipsum dolor sit amet, consectetuer adipiscing elit</li><li>Donec odio quisque volutpat mattis eros viverra</li></ul>",
+            lists_icon=true,
+            lists_columns=true
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': 30} %}
+          {% dnd_module path="../modules/Media", label="Media",
+            media_type="form",
+            form_layout={
+              "inset_labels": true
+            },
+            "hs_form":{
+              "form_id": "2b9d5145-5717-4189-9be0-aaf029621297"
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+
+      {% dnd_column width=6, offset=6,
+        background_color="{{ theme.global.colors.backgrounds.dark.color }}",
+        padding={
+          'top': 50,
+          'right': 50,
+          'bottom': 50,
+          'left': 50
+        },
+        margin={
+          'left': 0
+        }
+      %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Text", label="Text",
+            visible_elements=['eyebrow','heading','subheading','body-text'],
+            eyebrow="Dark Mode",
+            heading="Heading Lorem Ipsum Dolor",
+            subheading="Subheading sit amet consectetuer adipiscing",
+            text="<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Quisque volutpat mattis eros. Lorem <a href='https://themes.lyntonweb.com'>ipsum dolor sit amet</a>, consectetuer adipiscing elit.</p><ul><li>Lorem ipsum dolor sit amet, consectetuer adipiscing elit</li><li>Donec odio quisque volutpat mattis eros viverra</li><li>Lorem ipsum dolor sit amet, consectetuer adipiscing elit</li><li>Donec odio quisque volutpat mattis eros viverra</li></ul>",
+            lists_icon=true,
+            lists_columns=true,
+            styles={
+              "dark_mode": true
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': 30} %}
+          {% dnd_module path="../modules/Media", label="Media",
+            media_type="form",
+            form_layout={
+              "inset_labels": true
+            },
+            styles={
+              "dark_mode": true
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_column %}
+        {% dnd_row padding={'bottom': theme.global.spacing.sections / 2} %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Modules",
+            subheading="The following are all the modules available in this theme, in their default state (not including modules that do not render visible content) and some of their different style options. View the <a href='https://themes.lyntonweb.com/knowledge/rubric' target='_blank'>Rubric Knowledge Base</a> for a list of all possible options in each module.",
+            advanced={
+              "custom_classes": 'style-guide-heading'
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows, 'bottom': theme.global.spacing.rows},
+                  margin={'bottom': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Call to Action",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="A call-out with text and buttons for users to take action on.",
+            advanced={
+              "identifier": "call-to-action"
+            },
+            styles={
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Call to Action" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows * 2, 'bottom': theme.global.spacing.rows},
+                  margin={'top': theme.global.spacing.rows, 'bottom': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Collapsible Content",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="A set of sections with content that the user can click to reveal.",
+            advanced={
+              "identifier": "collapsible-content"
+            },
+            styles={
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Collapsible Content" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows * 2, 'bottom': theme.global.spacing.rows},  margin={'top': theme.global.spacing.rows, 'bottom': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Counter",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="Animated numerical stats that count up to the desired number.",
+            advanced={
+              "identifier": "counter"
+            },
+            styles={
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Counter" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows * 2, 'bottom': theme.global.spacing.rows}, margin={'top': theme.global.spacing.rows, 'bottom': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Divider Line",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="Decorative horizontal and vertical dividers.",
+            advanced={
+              "identifier": "divider-line"
+            },
+            styles={
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Decoration" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Decoration", direction="vertical" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows * 2, 'bottom': theme.global.spacing.rows}, margin={'top': theme.global.spacing.rows, 'bottom': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Filterable Resources",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="A complex list of resource cards that can be pulled from blog posts, from HubDB, or manually-populated. Other options include filters, search, list/grid view, and different navigational types.",
+            advanced={
+              "identifier": "filterable-resources"
+            },
+            styles={
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Filterable Resources" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows * 2, 'bottom': theme.global.spacing.rows}, margin={'top': theme.global.spacing.rows, 'bottom': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Icon Text",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="Content block with optional icon, text, and buttons.",
+            advanced={
+              "identifier": "icon-text"
+            },
+            styles={
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Icon Text" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows * 2, 'bottom': theme.global.spacing.rows}, margin={'top': theme.global.spacing.rows, 'bottom': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Logos",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="Display company logo or a grid/slider of logos.",
+            advanced={
+              "identifier": "logos"
+            },
+            styles={
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Logos",
+            styles={
+              "module": {
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                },
+                "spacing": {
+                  "desktop": {
+                    "padding": {
+                      "bottom": {
+                        "value": theme.global.spacing.rows,
+                        "units": "px"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows} %}
+          {% dnd_module
+            path="../modules/Logos",
+            content_type='logo-grid',
+            styles={
+              "module": {
+                "spacing": {
+                  "desktop": {
+                    "padding": {
+                      "bottom": {
+                        "value": theme.global.spacing.rows,
+                        "units": "px"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Logos", content_type='logo-slider' %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row
+          padding={
+            'top': theme.global.spacing.sections,
+            'bottom': theme.global.spacing.sections / 2
+          }
+        %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Listed Resources",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="List of contained content for resources such as blog posts, events, courses, etc with multiple different style options.",
+            advanced={
+              "identifier": "listed-resources"
+            },
+            styles={
+              "module": {
+                "max_width": 600,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              },
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module path="../modules/Resources" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row
+          padding={
+            'top': theme.global.spacing.sections,
+            'bottom': theme.global.spacing.sections / 2
+          }
+        %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Media",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="Display images, a video (in a modal popup), or a form.",
+            advanced={
+              "identifier": "media"
+            },
+            styles={
+              "module": {
+                "max_width": 600,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              },
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module path="../modules/Media",
+            styles={
+              "module": {
+                "max_width": 675,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Media",
+            media_type="form",
+            styles={
+              "module": {
+                "max_width": 675,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Media",
+            media_type="video",
+            styles={
+              "module": {
+                "max_width": 675,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row
+          padding={
+            'top': theme.global.spacing.sections,
+            'bottom': theme.global.spacing.sections / 2
+          }
+        %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Navigation",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="All-in-one for navigational needs. Add a static, flyout, or hamburger menu; mega menu options included.",
+            advanced={
+              "identifier": "navigation"
+            },
+            styles={
+              "module": {
+                "max_width": 650,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              },
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row%}
+          {% dnd_module path="../modules/Navigation" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.sections} %}
+          {% dnd_module path="../modules/Navigation",
+            nav_type="hamburger",
+            styles={
+              "dark_mode": true,
+              "module": {
+                "max_width": 650,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.sections} %}
+          {% dnd_module path="../modules/Navigation",
+            nav_type="flyout",
+            styles={
+              "module": {
+                "max_width": 650,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row
+          padding={
+            'top': theme.global.spacing.sections,
+            'bottom': theme.global.spacing.sections / 2
+          }
+        %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Overview",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="A box of condensed informational content.",
+            advanced={
+              "identifier": "overview"
+            },
+            styles={
+              "module": {
+                "max_width": 650,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              },
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module path="../modules/Overview",
+          styles={
+            "module": {
+              "max_width": 650,
+              "alignment": {
+                "desktop": {
+                  "horizontal_align": "CENTER"
+                }
+              }
+            }
+          } %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row
+          padding={
+            'top': theme.global.spacing.sections,
+            'bottom': theme.global.spacing.sections / 2
+          }
+        %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="People",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="Showcase groups of people such as team members, speakers, instructors, etc or display a singular blurb.",
+            advanced={
+              "identifier": "people"
+            },
+            styles={
+              "module": {
+                "max_width": 650,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              },
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module path="../modules/People" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.sections} %}
+          {% dnd_module path="../modules/People", content_type="single-blurb" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row
+          padding={
+            'top': theme.global.spacing.sections,
+            'bottom': theme.global.spacing.sections / 2
+          }
+        %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Pricing",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="Display prices and information for services, products packages, etc.",
+            advanced={
+              "identifier": "pricing"
+            },
+            styles={
+              "module": {
+                "max_width": 675,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              },
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module path="../modules/Pricing" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row
+          padding={
+            'top': theme.global.spacing.sections,
+            'bottom': theme.global.spacing.sections / 2
+          }
+        %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Quotes",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="Display quotes and testimonials with optional source and portrait.",
+            advanced={
+              "identifier": "quotes"
+            },
+            styles={
+              "module": {
+                "max_width": 650,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              },
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module path="../modules/Quotes" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row
+          padding={
+            'top': theme.global.spacing.sections,
+            'bottom': theme.global.spacing.sections / 2
+          }
+        %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Social",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="Social media buttons for following or sharing.",
+            advanced={
+              "identifier": "social"
+            },
+            styles={
+              "module": {
+                "max_width": 650,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              },
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module path="../modules/Social",
+            social_media=[
+              {
+                "service": "facebook"
+              },
+              {
+                "service": "youtube"
+              },
+              {
+                "service": "linkedin"
+              },
+              {
+                "service": "twitter"
+              },
+              {
+                "service": "instagram"
+              },
+              {
+                "service": "pinterest"
+              },
+              {
+                "service": "website"
+              },
+              {
+                "service": "blog"
+              },
+              {
+                "service": "email"
+              }
+            ],
+            styles={
+              "module": {
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row
+          padding={
+            'top': theme.global.spacing.sections,
+            'bottom': theme.global.spacing.sections / 2
+          }
+        %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Tabs",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="Tabular content of which can be added columns and rows with text, images, videos, forms, and timelines.",
+            advanced={
+              "identifier": "tabs"
+            },
+            styles={
+              "module": {
+                "max_width": 650,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              },
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module path="../modules/Tabs",
+          styles={
+            "module": {
+              "max_width": 650,
+              "alignment": {
+                "desktop": {
+                  "horizontal_align": "CENTER"
+                }
+              }
+            }
+          }
+        %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row
+          padding={
+            'top': theme.global.spacing.sections,
+            'bottom': theme.global.spacing.sections / 2
+          }
+        %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Tags",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="Display a row of blog tags or custom tags in simple or pill style.",
+            advanced={
+              "identifier": "tags"
+            },
+            styles={
+              "module": {
+                "max_width": 650,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              },
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module path="../modules/Tags",
+            style="simple",
+            styles={
+              "module": {
+                "max_width": 440,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.sections} %}
+          {% dnd_module path="../modules/Tags",
+            styles={
+              "module": {
+                "max_width": 560,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row
+          padding={
+            'top': theme.global.spacing.sections,
+            'bottom': theme.global.spacing.sections / 2
+          }
+        %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Text Block",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="Block of text content with optional eyebrow, heading, subheading, body text, and lists.",
+            advanced={
+              "identifier": "text-block"
+            },
+            styles={
+              "module": {
+                "max_width": 650,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              },
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module path="../modules/Text"
+            text="<p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede. Lorem ipsum dolor sit amet, consectetuer adipiscing elit.</p><ul><li>Lorem ipsum dolor sit amet, consectetuer adipiscing elit.</li><li>Aliquam tincidunt mauris eu risus.</li><li>Vestibulum auctor dapibus neque.</li><li>Nunc dignissim risus id metus.</li></ul>"
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row
+          padding={
+            'top': theme.global.spacing.sections,
+            'bottom': theme.global.spacing.sections / 2
+          }
+        %}
+          {% dnd_module path="../modules/Text"
+            visible_elements=['heading','subheading'],
+            heading="Utility",
+            semantic_heading_level=3,
+            style_heading_level=3,
+            subheading="Add buttons, search, language switcher, link lists, and/or skip links to the page.",
+            advanced={
+              "identifier": "utility"
+            },
+            styles={
+              "module": {
+                "max_width": 650,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              },
+              "alignment": {
+                "desktop": {
+                  "text_align": "center"
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row padding={'top': theme.global.spacing.rows} %}
+          {% dnd_module path="../modules/Utility"
+            utility_items=[
+              {
+                "utility_type": "search"
+              },
+              {
+                "utility_type": "link-list",
+                "links": [
+                  {
+                    "text": "Text Link",
+                    "link": {
+                      url: {
+                        href: 'https://themes.lyntonweb.com'
+                      }
+                    }
+                  },
+                  {
+                    "text": "Text Link",
+                    "link": {
+                      url: {
+                        href: 'https://themes.lyntonweb.com'
+                      }
+                    }
+                  },
+                  {
+                    "text": "Text Link",
+                    "link": {
+                      url: {
+                        href: 'https://themes.lyntonweb.com'
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "utility_type": "button",
+                "buttons": [
+                  {
+                    button_type: 'content',
+                    link: {
+                      url: {
+                        href: "https://themes.lyntonweb.com"
+                      }
+                    },
+                    text: 'Learn More',
+                    style: 'button button--primary'
+                  }
+                ]
+              }
+            ],
+            styles={
+              "module": {
+                "max_width": 750,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {# --- THEME SECTIONS --- #}
+    {% dnd_section padding={'top': theme.global.spacing.sections * 2} %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Theme Sections",
+        subheading="The following are all the saved sections available in this theme (not including blog-specific sections). View the <a href='https://themes.lyntonweb.com/knowledge/rubric' target='_blank'>Rubric Knowledge Base</a> to see what modules and configurations make up each of these sections.",
+        advanced={
+          "custom_classes": 'style-guide-heading'
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Breadcrumbs",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="A link list, with caret separator between links, and a decorative horizontal rule to the right of the list.",
+        advanced={
+          "identifier": "breadcrumbs"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/breadcrumbs.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Course Listing",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="A detailed listing with pagination.",
+        advanced={
+          "identifier": "course-listing"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/course-listing.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Detailed Information",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="A two column section to provide detailed information using text, tag list, single line icon, and collapsible content.",
+        advanced={
+          "identifier": "detailed-information"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/course-listing.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Featured Event Slider",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="Stylized, overlapping, slider of featured events.",
+        advanced={
+          "identifier": "featured-event-slider"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/featured-event-slider.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Featured Items - Call to Actions",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="A row of 3 icons, text, and button.",
+        advanced={
+          "identifier": "featured-item-ctas"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/featured-item-ctas.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Featured Items Callout",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="A box of 3 column featured items.",
+        advanced={
+          "identifier": "featured-items-callout"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/featured-items-callout.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Form Callout",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="A simple callout for a form call to action.",
+        advanced={
+          "identifier": "form-callout"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/form-callout.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Form Callout - Informational",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="A form call to action with informational text and form that overlaps section above it.",
+        advanced={
+          "identifier": "form-informational-callout"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/form-informational-callout.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="FAQ - Two Column",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="Frequently asked questions split into two columns.",
+        advanced={
+          "identifier": "faq-two-column"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/frequently-asked-questions.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Heading - Blog Listing",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="A two column heading with H2 and small message box.",
+        advanced={
+          "identifier": "heading-blog-listing"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/heading-blog-listing.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Hero - Course Detail",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="A two column heading with H2 and small message box.",
+        advanced={
+          "identifier": "hero-course-detail"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/hero-course-detail.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Hero - Recent Posts",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="A hero section featuring recent blog posts.",
+        advanced={
+          "identifier": "hero-recent-posts"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/hero-recent-posts.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Hero - Registration",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="A hero section with social share and form.",
+        advanced={
+          "identifier": "hero-registration"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/hero-registration.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Hero - Resource",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="A hero section with image, social share, and call to action button.",
+        advanced={
+          "identifier": "hero-resource"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/hero-resource.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Hero - Sign Up",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="Large, one column hero with heading, form, and informational text.",
+        advanced={
+          "identifier": "hero-sign-up"
+        },
+        styles={
+          "module": {
+            "max_width": 600,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/hero-sign-up.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Hero - Simple",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="A hero section with centered text and background image.",
+        advanced={
+          "identifier": "hero-simple"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/hero-simple.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Personal Details",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="A section with text, single line icon text for contact information, and image for displaying personal details of staff, faculty, instructors, etc. Section overlaps the section above it.",
+        advanced={
+          "identifier": "personal-details"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/personal-details.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Quotes - Single Text",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="A quote slider with text only.",
+        advanced={
+          "identifier": "quotes-single-text"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/quotes-single-text.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Related Resources - Twon Tone",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="A two column section, with two-tone background, with two lists of manually added resources. Left side list is Card style, right side list is List style.",
+        advanced={
+          "identifier": "resources-two-tone"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/related-resources-two-tone.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Resource Slider",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="A slider of manually entered resources, displaying 4 resources at a time.",
+        advanced={
+          "identifier": "resource-slider"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/resource-slider.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Tabs - Link Style",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="Tabbed section with link style tabs.",
+        advanced={
+          "identifier": "tabs-link-style"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/tabs-link-style.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Text Details",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="A narrow-width section of four text blocks with headings, paragraphs, and lists to provide detailed information on people, resources, etc.",
+        advanced={
+          "identifier": "text-details"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/text-details.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Text - Informational",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="Two columns with heading, image, and further text to provide more information.",
+        advanced={
+          "identifier": "text-informational"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/text-informational.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Text - Intro",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="Large text section with two column list for a page introduction.",
+        advanced={
+          "identifier": "text-intro"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/text-intro.html' %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Text with Video",
+        semantic_heading_level=3,
+        style_heading_level=3,
+        subheading="Two column section with text, button, and popup video.",
+        advanced={
+          "identifier": "text-video"
+        },
+        styles={
+          "module": {
+            "max_width": 650,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "center"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/text-video.html' %}
+
+    {# --- PRE-DEFINED FOOTERS --- #}
+    {% dnd_section %}
+      {% dnd_module path="../modules/Text"
+        visible_elements=['heading','subheading'],
+        heading="Pre-defined Footers",
+        subheading="The following are the available pre-defined footer layouts. When editing the Theme Settings you can view your <i>chosen</i> footer layout by switching to a Theme template from the <strong>View on</strong> dropdown at the top of the preview window.",
+        advanced={
+          "custom_classes": 'style-guide-heading'
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+{% endblock %}
+
+{% block footer %}
+  <footer class="site-footer">
+    <div id="footer-minimal" style="width: 90%; max-width: 1440px; margin:0 auto;padding-bottom:50px;"><h3>Footer One</h3></div>
+    {% global_partial path="../partials/footers/footer-1.html" %}
+    <div id="footer-informational" style="width: 90%; max-width: 1440px; margin:0 auto;padding-top: 60px;"><h3>Footer Two</h3></div>
+    {% global_partial path="../partials/footers/footer-2.html" %}
+  </footer>
+{% endblock %}

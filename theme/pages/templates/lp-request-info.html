@@ -1,0 +1,36 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: "../../assets/screenshots/templates/request-info.png"
+  label: "Request Info"
+-->
+
+{% module
+  'page_settings'
+  path="../modules/Page Settings",
+  label="Page Settings",
+  export_to_template_context=True
+%}
+
+{% extends '../partials/base.html' %}
+
+{% block body %}
+  {% dnd_area "rubric_info_lp_3" %}
+    {% include_dnd_partial path='../sections/hero-simple.html' %}
+    {% include_dnd_partial path='../sections/form-informational-callout.html' %}
+
+    {% dnd_section %}
+      {% dnd_module
+        path="../modules/Icon Text"
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/frequently-asked-questions.html',
+      context={
+        "background": theme.global.colors.backgrounds.light.color
+      }
+    %}
+  {% end_dnd_area %}
+{% endblock body %}

@@ -1,0 +1,87 @@
+@import "src/scss/mixins/utility";
+@import "src/scss/mixins/fonts";
+
+.lwt-pricing {
+  &__box {
+    @include borders('box');
+
+    background: var(--box-background, var(--bg-base));
+    padding: var(--box-padding, 30px 40px 50px);
+    border-radius: var(--box-radius, var(--global-radius));
+    box-shadow: var(--box-shadow, var(--global-shadow));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    hr {
+      width: 100%;
+      border: none;
+      border-top: var(--divider-border, var(--global-border));
+    }
+
+    &__heading {
+      @include font-styles('title', 'h4');
+
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    &__feature-label {
+      @include font-styles('feature-label', 'base');
+      @include borders('feature-label');
+
+      background: var(--feature-label-background, var(--accent-tertiary));
+      border-radius: var(--feature-label-radius, 50px);
+      padding: var(--feature-label-padding, 9px 18px);
+      font-size: var(--feature-label-size, var(--medium-font-size));
+
+      @include bp(tablet, true) {
+        font-size: var(--feature-label-mobile-size, var(--medium-font-size));
+      }
+    }
+
+    &__price {
+      &-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: var(--price-margin-top, 20px);
+        margin-bottom: var(--price-margin-bottom, 32px);
+      }
+
+      @include font-styles('price', 'h2', false);
+
+      display: inline-flex;
+      font-family: var(--price-family, var(--primary-font));
+      white-space: nowrap;
+
+      &-cents {
+        @include font-styles('price-cents', 'h3');
+
+        font-family: var(--price-cents-family, var(--primary-font));
+      }
+
+      &-description {
+        @include font-styles('price-description');
+
+        color: var(--price-description-color, var(--accent-tertiary));
+        font-size: var(--price-description-size, var(--small-font-size));
+      }
+    }
+
+    .buttons-wrapper {
+      margin-top: var(--buttons-margin-top, var(--space-section));
+    }
+
+    &:not(.lwt-pricing__box--featured) {
+      .lwt-pricing__box__heading {
+        margin-top: calc(var(--title-margin-top, var(--h2-margin-top)) + var(--feature-label-padding-top, 9px));
+        margin-bottom: calc(var(--title-margin-bottom, var(--h2-margin-bottom)) + var(--feature-label-padding-bottom, 9px));
+      }
+    }
+  }
+}

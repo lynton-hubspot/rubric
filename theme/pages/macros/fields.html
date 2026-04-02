@@ -1,0 +1,163 @@
+{#
+  These macros should convert a (usually) single HubSpot field (or something
+  structured like one) to HTML. The first argument should always be the field
+  itself. Additional arguments may specify options, such as additional attributes.
+  For readability, all field macro names should end with _field.
+#}
+
+{# Convert an image field into an HTML image. #}
+{%- macro image_field(image, args = {}) -%}
+  {%- set options = {
+    class: '',
+    attrs: {},
+    splide: false,
+    loading: null,
+    width: null,
+    height: null,
+    animation: 'none'
+  } -%}
+  {%- do options.update(args) -%}
+  {%- if image.src -%}
+    {#
+      If width/height options are explicitly passed in, automatically adjust the
+      image dimensions to match and run resize_image_url on the src.
+    #}
+    {%- set width = image.width -%}
+    {%- set height = image.height -%}
+    {%- if options.height and options.width -%}
+      {%- set width = options.width -%}
+      {%- set height = options.height -%}
+    {%- elif options.width and image.width > options.width -%}
+      {%- set width = options.width -%}
+      {%- set height = (image.height / image.width) * options.width -%}
+    {%- elif options.height and image.height > options.height -%}
+      {%- set height = options.width -%}
+      {%- set width = (image.width / image.height) * options.height -%}
+    {%- endif -%}
+
+    {% set classes = [options.class] %}
+
+    {% if options.animation && options.animation != 'none' %}
+      {% do classes.append('lwt-animate-on-scroll') %}
+      {% do classes.append('lwt-'~options.animation) %}
+    {% endif %}
+
+    <img {% if options.splide %}
+            {#
+              If this is called in the context of a Splide slider,
+              set the splide option to true to enable Splide's lazy loading.
+            #}
+            data-splide-lazy="{{ image.src }}"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+          {% else %}
+            src="{{ image.src }}"
+          {% endif %}
+          alt="{{ image.alt }}"
+          width="{{ width|round }}"
+          height="{{ height|round }}"
+          class="{{ classes|join(' ') }}"
+          loading="{{ options.loading or image.loading|default('lazy') }}"
+          {{ options.attrs|xmlattr }}>
+  {%- endif -%}
+{%- endmacro -%}
+
+{#
+  Convert a link field to an HTML link.
+  This macro doesn't check to see if href exists, so do that when you call it.
+#}
+{%- macro link_field(link, link_text, class = "", args = {}) -%}
+  {%- set href = link.url.href or 'javascript:void(0)' -%}
+  {%- if link.url.type == 'EMAIL_ADDRESS' -%}
+    {%- set href = 'mailto:' ~ href -%}
+  {%- endif -%}
+  {%- set attrs = {
+    target: "_blank" if link.open_in_new_tab,
+    rel: link.rel,
+    class: class,
+    href: href
+  } -%}
+  {%- do attrs.update(args) -%}
+  <a {{ attrs|xmlattr }}>{{ link_text }}</a>
+{%- endmacro -%}
+
+{# Convert a simple menu field into a link list. #}
+{%- macro simple_menu_field(link_list, list_classes, link_classes, depth = 1, columns) -%}
+  <ul {% if list_classes %}class="{{ list_classes }}"{% endif %}>
+    {%- for link in link_list -%}
+      {% set label = link.label || link.linkLabel %}
+      {% set children = link.children || link.menu_children || [] %}
+
+      <li class="navigation-lynton__item navigation-lynton__depth-{{ depth }} {% if children and children|count > 0 %}navigation-lynton__item-has-children{% endif %} {{ link_classes }}">
+        <span class="navigation-lynton__item-wrapper">
+          {%- if link.url -%}
+            <a href="{{ link.url }}{{ link.linkParams }}"
+              class="navigation-lynton__link"
+              {% if link.linkTarget %}
+                target="{{ link.linkTarget }}"
+                rel="noopener"
+              {% endif %}
+            >
+              <span class="navigation-lynton__label">{{ label }}</span>
+            </a>
+          {%- else -%}
+            <span class="navigation-lynton__link">
+              <span class="navigation-lynton__label">{{ label }}</span>
+            </span>
+          {%- endif -%}
+        </span>
+
+        {%- if children and children|count > 0 -%}
+          <div class="navigation-lynton__children-wrapper">
+            {{ simple_menu_field(children, list_classes, link_classes, depth + 1) }}
+          </div>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endmacro -%}
+
+{#
+  Coverts a color field to a CSS color. Note that in most cases, you can use
+  the .css property of the color field instead. This macro can still be used
+  with color subfields (such as in border fields), which don't have this property.
+#}
+{%- macro color_field(color) -%}
+  {%- if not color.opacity is defined or color.opacity == 100 -%}{#
+    #}{{ color.color }}{#
+  #}{%- else -%}{#
+    #}rgba({{ color.color|convert_rgb }}, {{ color.opacity / 100 }}){#
+  #}{%- endif -%}
+{%- endmacro -%}
+
+{# Passes a set of fields similar to the default form module's for display. #}
+{% macro form_field(form, form_key = name) %}
+  {% form
+    form_key='{{ form_key }}',
+    form_to_use='{{ form.hs_form.form_id }}',
+    no_title=true,
+    follow_up_type_simple='{{ form.follow_up_type_simple }}',
+    simple_email_for_live_id='{{ form.simple_email_for_live_id }}',
+    follow_up_type_automation='{{ form.follow_up_type_automation }}',
+    response_response_type='{{ form.hs_form.response_type }}',
+    response_redirect_id='{{ form.hs_form.redirect_id }}',
+    response_redirect_url='{{ form.hs_form.redirect_url }}',
+    response_message='{{ form.hs_form.message }}',
+    notifications_are_overridden='{{ form.notifications_are_overridden }}',
+    notifications_override_email_addresses='{{ form.notifications_override_email_addresses }}'
+    gotowebinar_webinar_key='{{ form.hs_form.gotowebinar_webinar_key }}'
+    sfdc_campaign='{{ form.sfdc_campaign }}',
+    no_wrapper=true,
+    unique_in_loop=true
+  %}
+{% endmacro %}
+
+{# Convert an icon field to an HTML icon. #}
+{% macro icon_field(icon) %}
+  {% icon
+    name="{{ icon.name }}"
+    style="{{ icon.type }}"
+    unicode="{{ icon.unicode }}"
+    icon_set="{{ icon.icon_set }}",
+    no_wrapper=true
+  %}
+{% endmacro %}

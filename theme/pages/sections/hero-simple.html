@@ -1,0 +1,43 @@
+<!--
+  templateType: section
+  label: Hero - Simple
+  description: "A hero section with centered text and background image."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/hero-simple.png'
+-->
+
+{% dnd_section
+  max_width={{ theme.global.max_width_narrow }},
+  padding={
+    'top': context.padding_top || 160,
+    'bottom': context.padding_bottom || 80
+  },
+  background_color="{{ theme.global.colors.backgrounds.medium_dark.color }}",
+  background_image={
+    'backgroundPosition': 'MIDDLE_CENTER',
+    'backgroundSize': 'cover',
+    'imageUrl': context.background_image || 'https://placehold.co/1920x825/777/999'
+  }
+%}
+  {% dnd_column %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['heading','subheading'],
+        heading="{{ context.heading || 'Request Info' }}",
+        semantic_heading_level=1,
+        style_heading_level=1,
+        subheading="{{ context.subheading || 'Lorem Ipsum Dolor Sit Amet Consetetur' }}",
+        styles={
+          "dark_mode": true,
+          "alignment": {
+            "desktop": {
+              "text_align": "CENTER"
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

@@ -1,0 +1,12 @@
+theme/assets/css/theme-style.css
+theme/assets/css/theme-style-dev.css
+theme/assets/js/*
+theme/assets/images/*
+theme/assets/vue-components/*
+file-manager/optimized
+node_modules
+*.log
+.DS_Store
+hubspot.config.yml
+yarn.lock
+.vscode/settings.json

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="navigation-menu" transform="translate(-451 -223)">
+    <rect id="Rectangle_103" data-name="Rectangle 103" width="40" height="40" transform="translate(451 223)" fill="none"/>
+    <g id="Group_264" data-name="Group 264" transform="translate(-2855 -955)">
+      <g id="Group_264-2" data-name="Group 264" transform="translate(3308 1180)">
+        <path id="Path_327" data-name="Path 327" d="M30,12A18,18,0,1,0,48,30,17.992,17.992,0,0,0,30,12Zm0,34.105A16.105,16.105,0,1,1,46.105,30,16.092,16.092,0,0,1,30,46.105ZM39.237,30a.95.95,0,0,1-.947.947H21.711a.947.947,0,0,1,0-1.895H38.289A.95.95,0,0,1,39.237,30Zm0,5.684a.95.95,0,0,1-.947.947H21.711a.947.947,0,0,1,0-1.895H38.289A.95.95,0,0,1,39.237,35.684Zm0-11.368a.95.95,0,0,1-.947.947H21.711a.947.947,0,0,1,0-1.895H38.289A.95.95,0,0,1,39.237,24.316Z" transform="translate(-12 -12)" fill="#383e47"/>
+      </g>
+    </g>
+  </g>
+</svg>

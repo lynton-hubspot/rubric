@@ -1,0 +1,184 @@
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-down {
+  from {
+    transform: translateY(calc(var(--animation-offset) * -1));
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    transform: translateY(var(--animation-offset));
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-right {
+  from {
+    transform: translateX(calc(var(--animation-offset) * -1));
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-left {
+  from {
+    transform: translateX(var(--animation-offset));
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: none;
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slideDown {
+  0% {
+    transform: scaleY(0.1);
+  }
+  40% {
+    transform: scaleY(1.02);
+  }
+  60% {
+    transform: scaleY(0.98);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    transform: scaleY(1);
+  }
+  60% {
+    transform: scaleY(0.98);
+  }
+  80% {
+    transform: scaleY(1.02);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}
+
+:root {
+  --animation-duration: 0.4s;
+  --animation-offset: 3rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lwt-animate-on-scroll {
+    --animation-name: fade-in;
+
+    opacity: 0;
+
+    &.lwt-animate-on-scroll--visible {
+      animation: var(--animation-duration) var(--animation-name) forwards ease-in-out;
+    }
+
+    &.lwt-fade-left {
+      --animation-name: fade-in-left;
+    }
+
+    &.lwt-fade-right {
+      --animation-name: fade-in-right;
+    }
+
+    &.lwt-fade-up {
+      --animation-name: fade-in-up;
+    }
+
+    &.lwt-fade-down {
+      --animation-name: fade-in-down;
+    }
+  }
+
+  .lwt-image-hover {
+    $block: &;
+
+    &--zoom-in {
+      #{$block}__image {
+        transform: scale(1);
+        transition: transform 0.3s;
+      }
+
+      @include hover-state("&:focus,&:focus-within") {
+        #{$block}__image {
+          transform: scale(1.1);
+        }
+      }
+    }
+
+    &--zoom-out {
+      #{$block}__image {
+        transform: scale(1.2);
+        transition: transform 0.3s;
+      }
+
+      @include hover-state("&:focus,&:focus-within")  {
+        #{$block}__image {
+          transform: scale(1);
+        }
+      }
+    }
+
+    &--grayscale {
+      filter: none;
+      transition: filter 0.3s;
+
+      @include hover-state("&:focus,&:focus-within")  {
+        #{$block}__image {
+          filter: grayscale(100%);
+        }
+      }
+    }
+
+    &--colorize {
+      #{$block}__image {
+        filter: grayscale(100%);
+        transition: filter 0.3s;
+      }
+
+      @include hover-state("&:focus,&:focus-within")  {
+        #{$block}__image {
+          filter: grayscale(0);
+        }
+      }
+    }
+  }
+}

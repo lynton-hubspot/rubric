@@ -1,0 +1,65 @@
+{% include '../macros.css' %}
+
+.site-header {
+  --header-position: {{ "fixed" if theme.header.sticky else "static" }};
+  --header-height: {{ theme.header.height }}px;
+  --header-background: {{ theme.header.background.css }};
+  --header-max-width: {{ '90%' if theme.header.full_width else theme.header.max_width~"px" }};
+  --main-links-color: {{ theme.header.navigation.main_links_color.css }};
+  --main-links-hover-color: {{ theme.header.navigation.main_links_color_hover.css }};
+  --child-links-color: {{ theme.header.navigation.child_links_color.css }};
+  --child-links-hover-color: {{ theme.header.navigation.child_links_color_hover.css }};
+}
+
+.site-header .navigation-lynton__hamburger__menu {
+  --main-links-color: {{ theme.header.hamburger.main_links_color.css }};
+  --main-links-hover-color: {{ theme.header.hamburger.main_links_color_hover.css }};
+  --child-links-color: {{ theme.header.hamburger.child_links_color.css }};
+  --child-links-hover-color: {{ theme.header.hamburger.child_links_color_hover.css }};
+}
+
+.site-header--transparent .site-header {
+  --header-position: {{ "absolute" if theme.header.sticky else "static" }};
+  --main-links-color: {{ theme.header.transparent_header.main_links_color.css }};
+  --main-links-hover-color: {{ theme.header.transparent_header.main_links_color_hover.css }};
+  --child-links-color: {{ theme.header.transparent_header.child_links_color.css }};
+  --child-links-hover-color: {{ theme.header.transparent_header.child_links_color_hover.css }};
+}
+
+.site-header--transparent .site-header.site-header--not-scrolled {
+  --header-background: rgba(0, 0, 0, 0);
+}
+
+.site-header--scrolled {
+  --header-height: {{ theme.header.sticky_header.height }}px;
+  --header-background: {{ theme.header.sticky_header.background.css }};
+  --main-links-color: {{ theme.header.sticky_header.main_links_color.css }};
+  --main-links-hover-color: {{ theme.header.sticky_header.main_links_color_hover.css }};
+  --child-links-color: {{ theme.header.sticky_header.child_links_color.css }};
+  --child-links-hover-color: {{ theme.header.sticky_header.child_links_color_hover.css }};
+}
+
+@media (max-width: {{ theme.header.menu_break }}px) {
+  .site-header__desktop {
+    display: none;
+  }
+
+  .site-header__mobile {
+    display: block;
+  }
+}
+
+@media (min-width: {{ theme.header.menu_break }}px) {
+  .site-header__desktop {
+    display: block;
+  }
+
+  .site-header__mobile {
+    display: none;
+  }
+}
+
+.hubspot-global-editor .site-header {
+  position: static !important;
+  --header-background: {{ color_field(theme.header.background) }} !important;
+}

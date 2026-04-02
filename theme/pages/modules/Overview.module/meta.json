@@ -1,0 +1,15 @@
+{
+  "label": "Overview",
+  "icon": "../../../assets/icons/overview.svg",
+  "inline_help_text": "A box of condensed informational content.",
+  "help_text": "",
+  "css_assets": [],
+  "js_assets": [],
+  "other_assets": [],
+  "host_template_types": ["PAGE","BLOG_POST","BLOG_LISTING"],
+  "categories": ["text","body_content"],
+  "tags": ["text","rich_text"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": true
+}

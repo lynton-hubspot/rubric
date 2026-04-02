@@ -1,0 +1,19 @@
+{
+  "label": "Counter",
+  "icon": "../../../assets/icons/counter.svg",
+  "inline_help_text": "Animated numerical stats that count up to the desired number.",
+  "help_text": "",
+  "css_assets": [],
+  "js_assets": [
+    {
+      "path": "../../../assets/vendor/purecounter.js"
+    }
+  ],
+  "other_assets": [],
+  "host_template_types": ["PAGE","BLOG_POST","BLOG_LISTING"],
+  "categories": ["text","body_content"],
+  "tags": ["animation","text"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": true
+}

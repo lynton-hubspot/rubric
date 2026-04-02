@@ -1,0 +1,53 @@
+const SAMPLE_FORM_ID = '5725ddc0-7b45-45dd-8d75-d6ca2a6ddf31';
+const PADDING_VISIBILITY = {
+  hidden_subfields: {
+    margin: true,
+  },
+};
+const FIELD_TYPES = [
+  "boolean",
+  "alignment",
+  "backgroundimage",
+  "blog",
+  "boolean",
+  "border",
+  "choice",
+  "color",
+  "cta",
+  "crmobject",
+  "crmobjectproperty",
+  "date",
+  "datetime",
+  "email",
+  "embed",
+  "file",
+  "followupemail",
+  "font",
+  "form",
+  "gradient",
+  "hubdbrow",
+  "hubdbtable",
+  "icon",
+  "image",
+  "link",
+  "logo",
+  "menu",
+  "number",
+  "page",
+  "richtext",
+  "salesforcecampaign",
+  "simplemenu",
+  "spacing",
+  "tag",
+  "text",
+  "textalignment",
+  "url",
+  "videoplayer",
+  "group",
+];
+
+export {
+  SAMPLE_FORM_ID,
+  PADDING_VISIBILITY,
+  FIELD_TYPES,
+};

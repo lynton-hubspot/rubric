@@ -1,0 +1,19 @@
+{
+  "label": "Collapsible Content",
+  "icon": "../../../assets/icons/collapsible-text.svg",
+  "inline_help_text": "A set of sections with content that the user can click to reveal.",
+  "help_text": "",
+  "css_assets": [],
+  "js_assets": [
+    {
+      "path": "../../../assets/js/components/Accordion.js"
+    }
+  ],
+  "other_assets": [],
+  "host_template_types": ["PAGE","BLOG_POST","BLOG_LISTING"],
+  "categories": ["text","design"],
+  "tags": ["accordion","rich_text","text","interaction"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": true
+}

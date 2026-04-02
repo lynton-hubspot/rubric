@@ -1,0 +1,46 @@
+p {
+  margin: 0;
+}
+
+.lwt-text {
+  p {
+    margin-top: var(--base-margin-top);
+    margin-bottom: var(--base-margin-bottom);
+  }
+}
+
+.eyebrow {
+  @include font_styles('eyebrow');
+}
+
+@each $slug in h1, h2, h3, h4, h5, h6 {
+  #{$slug},
+  .#{$slug} {
+    @include font-styles('heading', $slug);
+
+    &:first-child {
+      margin-top: 0;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+  }
+}
+
+.subheading,
+.subheading p {
+  @include font-styles('subheading');
+}
+
+blockquote {
+  @include font-styles('blockquote');
+
+  margin-left: 0;
+  margin-right: 0;
+}

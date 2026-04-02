@@ -1,0 +1,15 @@
+{
+  "label": "Listed Resources",
+  "icon": "../../../assets/icons/listed-resources.svg",
+  "inline_help_text": "List of contained content for resources such as blog posts, events, courses, etc with multiple different style options.",
+  "help_text": "",
+  "css_assets": [],
+  "js_assets": [],
+  "other_assets": [],
+  "host_template_types": ["PAGE","BLOG_POST","BLOG_LISTING"],
+  "categories": ["text","body_content"],
+  "tags": ["text","feed","image","slider","blog"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": true
+}

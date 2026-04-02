@@ -1,0 +1,480 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: "../../assets/screenshots/templates/event-detail.png"
+  label: "Event Detail"
+-->
+
+{% module
+  'page_settings'
+  path="../modules/Page Settings",
+  label="Page Settings",
+  export_to_template_context=True
+%}
+
+{% extends '../partials/base.html' %}
+
+{% block body %}
+  {% dnd_area "rubric_event_detail_20" %}
+    {% include_dnd_partial path='../sections/hero-sign-up.html' %}
+
+    {% include_dnd_partial path='../sections/text-video.html' context={"padding_bottom": 0} %}
+
+    {# STATS #}
+    {% dnd_section
+      max_width={{ theme.header.max_width }},
+      background_color="{{ theme.global.colors.backgrounds.light.color }}",
+      padding={
+        'top': 0
+      }
+    %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Decoration",
+            styles={
+              "module": {
+                "max_width": theme.global.max_width,
+                "spacing": {
+                  "desktop": {
+                    "padding": {
+                      "top": {
+                        "value": theme.global.spacing.sections / 1.5,
+                        "units": "px"
+                      },
+                      "bottom": {
+                        "value": theme.global.spacing.sections / 2,
+                        "units": "px"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Counter"
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {# AGENDA #}
+    {% dnd_section %}
+      {% dnd_column width=4 %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Text"
+            visible_elements=['eyebrow','heading','body-text'],
+            eyebrow="/ Agenda",
+            heading="Schedule Of Events",
+            semantic_heading_level=2,
+            style_heading_level=2,
+            text="<p>Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr, Sed Diam Nonumy Eirmod</p>"
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Media"
+            media_type="image"
+            image={
+              "src": "https://via.placeholder.com/766x694",
+              "width": 766,
+              "height": 694
+            },
+            styles={
+              "module": {
+                "spacing": {
+                  "desktop": {
+                    "margin": {
+                      "top": {
+                        "value": theme.global.spacing.rows * 2,
+                        "units": "px"
+                      }
+                    }
+                  }
+                },
+                "animation": "fade-up"
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+
+      {% dnd_column width=8, offset=4 %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Tabs",
+            styles={
+              "module": {
+                "max_width": 660,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "RIGHT"
+                  },
+                  "tablet": {
+                    "horizontal_align": "LEFT"
+                  }
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {# SPEAKERS #}
+    {% dnd_section background_color="{{ theme.global.colors.backgrounds.light.color }}" %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Text",
+            label="Text",
+            visible_elements=['heading','body-text'],
+            heading="Featured Speakers",
+            semantic_heading_level=2,
+            style_heading_level=2,
+            text="<p>Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing</p>",
+            styles={
+              "module": {
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                },
+                "spacing": {
+                  "desktop": {
+                    "padding": {
+                      "bottom": {
+                        "value": theme.global.spacing.rows * 2,
+                        "units": "px"
+                      }
+                    }
+                  }
+                }
+              },
+              "alignment": {
+                "desktop": {
+                  "text_align": "CENTER"
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module path="../modules/People" label="Speakers" %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {# QUOTES #}
+    {% dnd_section
+      background_color="{{ theme.global.colors.backgrounds.medium_dark.color }}"
+    %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Text",
+            visible_elements=['heading'],
+            heading="Some Kind Words Our Students Are Saying About Us",
+            semantic_heading_level=2,
+            style_heading_level=2,
+            styles={
+              "dark_mode": true,
+              "module": {
+                "max_width": 600,
+                "spacing": {
+                  "desktop": {
+                    "padding": {
+                      "bottom": {
+                        "value": 50,
+                        "units": "px"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Quotes",
+            styles={
+              "dark_mode": true,
+              "slides": {
+                "dark_mode": true
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {# LOGOS #}
+    {% dnd_section %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Text",
+            visible_elements=['heading'],
+            heading="Our Sponsors",
+            semantic_heading_level=2,
+            style_heading_level=2,
+            styles={
+              "module": {
+                "max_width": 700,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              },
+              "alignment": {
+                "desktop": {
+                  "text_align": "CENTER"
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Logos"
+            content_type="logo-grid",
+            styles={
+              "module": {
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                },
+                "spacing": {
+                  "desktop": {
+                    "padding": {
+                      "top": {
+                        "value": 50,
+                        "units": "px"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {# EVENTS #}
+    {% dnd_section background_color="{{ theme.global.colors.backgrounds.light.color }}"  %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Text",
+            visible_elements=['heading','subheading']
+            heading="View Upcoming Events",
+            semantic_heading_level=2,
+            style_heading_level=2,
+            subheading="Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing",
+            styles={
+              "module": {
+                "max_width": 700,
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              },
+              "alignment": {
+                "desktop": {
+                  "text_align": "CENTER"
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Resources",
+            styles={
+              "module": {
+                "spacing": {
+                  "desktop": {
+                    "padding": {
+                      "top": {
+                        "value": theme.global.spacing.rows * 2,
+                        "units": "px"
+                      },
+                      "bottom": {
+                        "value": theme.global.spacing.rows,
+                        "units": "px"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Utility",
+            utility_items=[
+              {
+                "utility_type": "button",
+                "buttons": [
+                  {
+                    "button_type": "content",
+                    "link": {
+                      "url": {
+                        "href": "https://themes.lyntonweb.com"
+                      }
+                    },
+                    "text": 'All Events',
+                    "style": 'button button--primary'
+                  }
+                ]
+              }
+            ],
+            styles={
+              "module": {
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {# FORM AND FAQ #}
+    {% dnd_section vertical_alignment="MIDDLE", max_width={{ theme.global.max_width_wide }} %}
+      {% dnd_column  width=6 %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Text",
+            visible_elements=['eyebrow','heading','body-text']
+            eyebrow="/ Grab Your Spot Today",
+            heading="Register Now To Begin Your New Journey",
+            semantic_heading_level=2,
+            style_heading_level=1,
+            text="<p>Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr, Sed Diam Nonumy Eirmod Tempor Invidunt Ut</p>"
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Media",
+            media_type="form",
+            form_layout={
+              "button_position": "left"
+            },
+            styles={
+              "module": {
+                "spacing": {
+                  "desktop": {
+                    "margin": {
+                      "top": {
+                        "value": "50",
+                        "units": "px"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+
+      {% dnd_column
+        width=6,
+        offset=6,
+        padding={
+          "default": {
+            "left": 120
+          },
+          "mobile": {
+            "left": 0
+          }
+        }
+      %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Text",
+            visible_elements=['heading'],
+            heading="Frequently Asked Questions",
+            semantic_heading_level=2,
+            style_heading_level=2,
+            styles={
+              "module": {
+                "spacing": {
+                  "mobile": {
+                    "margin": {
+                      "top": {
+                        "value": 50,
+                        "units": "px"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Collapsible Content",
+            styles={
+              "module": {
+                "spacing": {
+                  "desktop": {
+                    "padding": {
+                      "top": {
+                        "value": 15,
+                        "units": "px"
+                      }
+                    }
+                  }
+                }
+              },
+              "title": {
+                "font": theme.typography.body_text.font
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{
+  "label": "Navigation",
+  "icon": "../../../assets/icons/navigation-menu.svg",
+  "inline_help_text": "All-in-one for navigational needs. Add a static, flyout, or hamburger menu; mega menu options included.",
+  "help_text": "",
+  "css_assets": [],
+  "js_assets": [],
+  "other_assets": [],
+  "host_template_types": ["PAGE","BLOG_POST","BLOG_LISTING"],
+  "categories": ["functionality"],
+  "tags": ["menu","navigation","rich_text","text","image","buttons","search"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": true
+}

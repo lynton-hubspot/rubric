@@ -1,0 +1,54 @@
+{% include '../macros.css' %}
+
+{% set blog = theme.blog %}
+{% set typography_types = [
+  {"font": blog.comments.heading, "slug": "comments-heading"},
+  {"font": blog.comments.commenter, "slug": "comments-name"},
+  {"font": blog.comments.comment, "slug": "comments-text"},
+  {"font": blog.comments.date, "slug": "comments-date"},
+  {"font": blog.comments.reply_link, "slug": "comments-reply-link"}
+] %}
+
+.widget-type-blog_comments {
+  {% for type in typography_types %}
+    {{ typography(type.font, type.slug, false) }}
+  {% endfor %}
+
+  {{ borders_group(blog.comments.borders, 'comments') }}
+  {{ padding(blog.comments.spacing, 'comments') }}
+  {{ borders_group(blog.comments.replies.borders, 'comments-replies') }}
+  {{ padding(blog.comments.replies.spacing, 'comments-replies') }}
+
+  {{ button_styles(blog.comments.form_submit, 'button') }}
+}
+
+#hs_cos_wrapper_blog_post_audio {
+  --narration-height: {{ blog.audio.height }}px;
+  --narration-margin-top: {{ blog.audio.margin.top }}px;
+  --narration-margin-bottom: {{ blog.audio.margin.bottom }}px;
+  --narration-icon-size: {{ blog.audio.icons.size }}px;
+  --narration-icon-color: {{ blog.audio.icons.color.css }};
+  --narration-icon-color-hover: {{ blog.audio.icons.color_hover.css }};
+  --narration-slider-height: {{ blog.audio.slider.height }}px;
+  --narration-slider-color: {{ blog.audio.slider.color.css }};
+  --narration-slider-control-size: {{ blog.audio.slider.control_size }}px;
+  --narration-slider-control-color: {{ blog.audio.slider.control_color.css }};
+  --narration-slider-control-shadow: {{ blog.audio.slider.control_color.rgba|replace(', 1)',', 0.15)') }};
+
+  {{ backgrounds_group(blog.audio.icons.background, 'narration-icon') }}
+  {{ borders_group(blog.audio.icons.borders, 'narration-icon') }}
+  {{ padding(blog.audio.icons.spacing, 'narration-icon') }}
+  {{ typography(blog.audio.font, 'narration', false) }}
+  {{ borders_group(blog.audio.borders, 'narration') }}
+  {{ padding(blog.audio.spacing, 'narration') }}
+  {{ margin(blog.audio.spacing, 'narration') }}
+  {{ backgrounds_group(blog.audio.background, 'narration') }}
+  {{ backgrounds_group(blog.audio.tooltips.background, 'narration-tooltips') }}
+  {{ borders_group(blog.audio.tooltips.borders, 'narration-tooltips') }}
+  {{ padding(blog.audio.tooltips.spacing, 'narration-tooltips') }}
+  {{ typography(blog.audio.tooltips, 'narration-tooltips', false) }}
+  {{ box_shadow(blog.audio.tooltips.box_shadow, 'narration-tooltips') }}
+  {{ backgrounds_group(blog.audio.control_wrapper.background, 'narration-control-wrapper') }}
+  {{ borders_group(blog.audio.control_wrapper.borders, 'narration-control-wrapper') }}
+  {{ padding(blog.audio.control_wrapper.spacing, 'narration-control-wrapper') }}
+}

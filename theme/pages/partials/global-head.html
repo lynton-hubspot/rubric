@@ -1,0 +1,38 @@
+<!--
+  templateType: none
+  isAvailableForNewContent: false
+-->
+
+<title>{{ page_meta.html_title }}</title>
+{% if site_settings.favicon_src %}
+  <link rel="shortcut icon" href="{{ site_settings.favicon_src }}" />
+{% endif %}
+<meta name="description" content="{{ page_meta.meta_description }}">
+
+{# This variable toggles whether or not to use development assets, which are un-minified. #}
+{% set is_preview = request.query_dict.hsDebug or request.query_dict.template_file_path %}
+
+{# Main theme assets.#}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+{% set script = is_preview ? 'theme-script-dev.js' : 'theme-script.js' %}
+{% set css = is_preview ? 'theme-dev.css' : 'theme.css' %}
+
+{% do require_css(get_asset_url('../../assets/css/' + css), {
+  async: async_css and not is_preview
+}) %}
+{% do require_js(get_asset_url('../../assets/js/' + script), {
+  position: 'footer'
+}) %}
+
+{# This allows us to detect if JS is enabled from CSS. Lots of stuff will break if it isn't, but at least we have the option of adding a fallback this way! #}
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
+
+{# You can include anything you'd like to be available in JS from HubL here. #}
+<script>
+  window.themeVars = {
+    portalId: {{ portal_id|tojson }},
+    headerHeight: {{ theme.header.height|tojson }}
+  };
+</script>

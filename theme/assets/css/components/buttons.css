@@ -1,0 +1,37 @@
+{% include '../macros.css' %}
+
+/* --- BUTTONS --- */
+{% set b = theme.buttons %}
+{% set buttons = [
+    {"name": b.primary, "slug": "primary"},
+    {"name": b.secondary, "slug": "secondary"},
+    {"name": b.tertiary, "slug": "tertiary"},
+    {"name": b.quaternary, "slug": "quaternary"},
+    {"name": b.text_link, "slug": "text"},
+    {"name": b.text_link_dark, "slug": "text-dark"}
+  ]
+%}
+
+{% for button in buttons %}
+  .button--{{ button.slug }},
+  .button--{{ button.slug }}::after,
+  .button--{{ button.slug }}::before {
+    {{ button_styles(button.name, button.slug) }}
+  }
+{% endfor %}
+
+.button--narrow {
+  {{ padding(theme.global.spacing.button_padding_narrow, 'button') }}
+}
+
+.lwt-media--form {
+  {% if theme.forms.submit_button.alignment != 'full-width' %}
+    --button-alignment: {{ theme.forms.submit_button.alignment }};
+  {% else %}
+    --button-width: 100%;
+  {% endif %}
+}
+
+.lwt-media--form {
+  {{ button_styles(theme.forms.submit_button) }}
+}

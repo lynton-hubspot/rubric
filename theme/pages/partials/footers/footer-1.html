@@ -1,0 +1,211 @@
+<!--
+  templateType: global_partial
+  isAvailableForNewContent: false
+  label: Footer - Minimal
+-->
+
+{% set override = false %}
+{% set logo = "" %}
+{% if request.domain == "themes.lyntonweb.com" %}
+  {% set override = true %}
+  {% set logo = "https://74005.fs1.hubspotusercontent-na1.net/hubfs/74005/asset-marketplace/rubric/rubric-logo-color.svg" %}
+  {% set logo_width = 138 %}
+  {% set logo_alt = "Rubric" %}
+{% endif %}
+
+{% dnd_area "footer_1_3" label="Footer" %}
+  {% dnd_section vertical_alignment="MIDDLE", padding={'top': (theme.global.spacing.sections / 2)} %}
+    {% dnd_column width=3 %}
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Logos",
+          label="Logo",
+          content_type="company-logo",
+          logo_default={
+            "override_inherited_src": override,
+            "src": logo,
+            "height": 42,
+            "width": logo_width,
+            "alt": logo_alt
+          },
+          styles={
+            "module": {
+              "alignment": {
+                "tablet": {
+                  "horizontal_align": "CENTER"
+                }
+              }
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+
+    {% dnd_column width=7, offset=3 %}
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Navigation",
+          nav_type="static",
+          menu_type="simple",
+          columns={
+            "tablet": 2,
+            "mobile": 1
+          },
+          simple_menu=[
+            {
+              "linkLabel": "Home",
+              "linkUrl": "https://themes.lyntonweb.com",
+              "type": "URL_LINK"
+            },
+            {
+              "linkLabel": "Courses",
+              "linkUrl": "https://themes.lyntonweb.com",
+              "type": "URL_LINK"
+            },
+            {
+              "linkLabel": "About Us",
+              "linkUrl": "https://themes.lyntonweb.com",
+              "type": "URL_LINK"
+            },
+            {
+              "linkLabel": "Contact",
+              "linkUrl": "https://themes.lyntonweb.com",
+              "type": "URL_LINK"
+            }
+          ],
+          styles={
+            "module": {
+              "alignment": {
+                "desktop": {
+                  "horizontal_align": "CENTER"
+                }
+              },
+              "max_width": 500
+            },
+            "main_links": {
+              "spacing": 60,
+              "spacing_rows": theme.global.spacing.rows,
+              "text": {
+                "text_alignment": {
+                  "desktop": {
+                    "text_align": "CENTER"
+                  }
+                }
+              }
+            }
+          }
+        %}
+        {% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+
+    {% dnd_column width=2, offset=10 %}
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Social"
+          styles={
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "RIGHT"
+              },
+              "tablet": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+  {% end_dnd_section %}
+{% end_dnd_area %}
+
+<div class="site-footer__legal">
+  {% dnd_area "footer_legal" label="Footer Legal" %}
+    {% dnd_section padding={"top": theme.global.spacing.sections / 2, "bottom": theme.global.spacing.sections / 2} %}
+      {% dnd_module
+        path="../../modules/Decoration"
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% dnd_section class="footer-legal" padding={"bottom": 30} %}
+      {% dnd_column width=6 %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../../modules/Text",
+            visible_elements=['body-text'],
+            styles={
+              "module": {
+                "alignment": {
+                  "tablet": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              },
+              "alignment": {
+                "tablet": {
+                  "text_align": "CENTER"
+                }
+              }
+            }
+          %}
+            {% module_attribute "text" %}
+              <p>❤️ Made with Care by HubSpot Experts. &copy;Lynton. All Rights Reserved.</p>
+            {% end_module_attribute %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+
+      {% dnd_column width=6, offset=6 %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../../modules/Utility",
+            utility_items=[
+              {
+                "utility_type":"link-list",
+                "links":[
+                  {
+                    "text": "Legal Notice",
+                    "link": {
+                      "url": {
+                        "href": "https://themes.lyntonweb.com"
+                      }
+                    }
+                  },
+                  {
+                    "text": "Privacy Policy",
+                    "link": {
+                      "url": {
+                        "href": "https://themes.lyntonweb.com"
+                      }
+                    }
+                  },
+                  {
+                    "text": "Site Map",
+                    "link": {
+                      "url": {
+                        "href": "https://themes.lyntonweb.com"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            styles={
+              "module": {
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "RIGHT"
+                  },
+                  "tablet": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+</div>

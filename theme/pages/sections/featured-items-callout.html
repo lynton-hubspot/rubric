@@ -1,0 +1,185 @@
+<!--
+  templateType: section
+  label: Featured Items Callout
+  description: "A box of 3 column featured items."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/featured-items-callout.png'
+-->
+
+{% dnd_section
+  max_width="{{ theme.global.max_width_wide }}"
+%}
+  {% dnd_column
+    background_color="{{ theme.global.colors.backgrounds.medium_dark.color }}",
+    padding={
+      'default': {
+        'top': theme.global.spacing.sections,
+        'right': theme.global.spacing.sections,
+        'bottom': theme.global.spacing.sections,
+        'left': theme.global.spacing.sections
+      },
+      'mobile': {
+        'top': theme.global.spacing.sections / 2,
+        'right': theme.global.spacing.sections / 2,
+        'bottom': theme.global.spacing.sections / 2,
+        'left': theme.global.spacing.sections / 2
+      }
+    }
+  %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['heading'],
+        heading="What You'll Learn",
+        semantic_heading_level=2,
+        style_heading_level=2,
+        styles={
+          "dark_mode": true,
+          "module": {
+            "spacing": {
+              "desktop": {
+                "padding": {
+                  "bottom": {
+                    "value": theme.global.spacing.rows * 2,
+                    "units": "px"
+                  }
+                }
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "CENTER"
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Icon Text",
+        items=[
+          {
+            "icon": {
+              "icon_type": "fontawesome",
+              "fontawesome_icon": {
+                name: "user",
+                type: "REGULAR",
+                unicode: "f007"
+              },
+              "icon_size": 36
+            },
+            "visible_elements": ['heading','body-text'],
+            "heading": "Lorem Benefit One",
+            "semantic_heading_level": 3,
+            "style_heading_level": 4,
+            "text": "<p>Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr</p>"
+          },
+          {
+            "icon": {
+              "icon_type": "fontawesome",
+              "fontawesome_icon": {
+                name: "user",
+                type: "REGULAR",
+                unicode: "f007"
+              },
+              "icon_size": 36
+            },
+            "visible_elements": ['heading','body-text'],
+            "heading": "Lorem Benefit One",
+            "semantic_heading_level": 3,
+            "style_heading_level": 4,
+            "text": "<p>Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr</p>"
+          },
+          {
+            "icon": {
+              "icon_type": "fontawesome",
+              "fontawesome_icon": {
+                name: "user",
+                type: "REGULAR",
+                unicode: "f007"
+              },
+              "icon_size": 36
+            },
+            "visible_elements": ['heading','body-text'],
+            "heading": "Lorem Benefit One",
+            "semantic_heading_level": 3,
+            "style_heading_level": 4,
+            "text": "<p>Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr</p>"
+          },
+          {
+            "icon": {
+              "icon_type": "fontawesome",
+              "fontawesome_icon": {
+                name: "user",
+                type: "REGULAR",
+                unicode: "f007"
+              },
+              "icon_size": 36
+            },
+            "visible_elements": ['heading','body-text'],
+            "heading": "Lorem Benefit One",
+            "semantic_heading_level": 3,
+            "style_heading_level": 4,
+            "text": "<p>Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr</p>"
+          },
+          {
+            "icon": {
+              "icon_type": "fontawesome",
+              "fontawesome_icon": {
+                name: "user",
+                type: "REGULAR",
+                unicode: "f007"
+              },
+              "icon_size": 36
+            },
+            "visible_elements": ['heading','body-text'],
+            "heading": "Lorem Benefit One",
+            "semantic_heading_level": 3,
+            "style_heading_level": 4,
+            "text": "<p>Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr</p>"
+          },
+          {
+            "icon": {
+              "icon_type": "fontawesome",
+              "fontawesome_icon": {
+                name: "user",
+                type: "REGULAR",
+                unicode: "f007"
+              },
+              "icon_size": 36
+            },
+            "visible_elements": ['heading','body-text'],
+            "heading": "Lorem Benefit One",
+            "semantic_heading_level": 3,
+            "style_heading_level": 4,
+            "text": "<p>Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr</p>"
+          }
+        ],
+        layout={
+          "icon_position": "left",
+          "icon_alignment": "flex-start",
+          "icon_spacing": 30,
+          "desktop": {
+            "row_spacing": theme.global.spacing.sections,
+            "column_spacing": 60
+          },
+          "mobile": {
+            "row_spacing": theme.global.spacing.sections / 2
+          }
+        },
+        styles={
+          "dark_mode": true,
+          "alignment": {
+            "desktop": {
+              "text_align": "LEFT"
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

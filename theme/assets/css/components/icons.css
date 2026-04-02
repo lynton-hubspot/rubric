@@ -1,0 +1,22 @@
+{% include '../macros.css' %}
+
+--icon-size: {{ theme.icons.size }}px;
+--icon-color: {{ theme.icons.color.css }};
+--icon-color-hover: {{ theme.icons.color_hover.css }};
+
+{{ backgrounds_group(theme.icons.background, 'icon') }}
+{{ borders_group(theme.icons.borders, 'icon') }}
+{{ padding(theme.icons.spacing, 'icon') }}
+
+.lwt-social,
+.lwt-social-media,
+.lwt-mode--base .lwt-social-media,
+.lwt-mode--base.lwt-social-media {
+  --icon-size: {{ theme.icons.socials.size }}px;
+  --icon-color: {{ theme.icons.socials.color.css }};
+  --icon-color-hover: {{ theme.icons.socials.color_hover.css }};
+
+  {{ backgrounds_group(theme.icons.socials.background, 'icon') }}
+  {{ borders_group(theme.icons.socials.borders, 'icon') }}
+  {{ padding(theme.icons.socials.spacing, 'icon') }}
+}

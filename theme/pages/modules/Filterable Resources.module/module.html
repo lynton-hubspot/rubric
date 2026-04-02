@@ -1,0 +1,363 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/styles.html' as styles %}
+{% import '../../macros/functions.html' as functions %}
+{% import '../../macros/fields.html' as fields %}
+
+{# --- STYLES --- #}
+{% set grid = module.layout.grid %}
+{% set list = module.layout.list %}
+
+{% macro grid(breakpoint) %}
+  {% if 'grid' in module.listing_styles %}
+    .lwt-cards-filterable--grid {
+      {{ styles.variable(grid[breakpoint].columns, grid[breakpoint].columns, 'grid-total') }}
+      {{ styles.variable(grid[breakpoint].justify, grid[breakpoint].justify, 'grid-justify') }}
+      {{ styles.variable(layout[breakpoint].align, layout[breakpoint].align, 'grid-align') }}
+      {{ styles.variable(grid[breakpoint].max_width, grid[breakpoint].max_width~"px", 'grid-column-max') }}
+      {{ styles.variable(grid[breakpoint].column_spacing, grid[breakpoint].column_spacing~"px", 'grid-column') }}
+      {{ styles.variable(grid[breakpoint].row_spacing, grid[breakpoint].row_spacing~"px", 'grid-row') }}
+      {{ styles.variable(grid[breakpoint].image_spacing, grid[breakpoint].image_spacing~"px", 'image-spacing') }}
+    }
+  {% endif %}
+
+  {% if 'list' in module.listing_styles %}
+    .lwt-cards-filterable--list {
+      {{ styles.variable(list[breakpoint].row_spacing, list[breakpoint].row_spacing~"px", 'grid-row') }}
+      {{ styles.variable(list[breakpoint].image_spacing, list[breakpoint].image_spacing~"px", 'image-spacing') }}
+    }
+  {% endif %}
+{% endmacro %}
+
+{% call styles.block() %}
+  {% for breakpoint in styles.breakpoints %}
+    {% if breakpoint == "desktop" %}
+      {{ grid(breakpoint) }}
+    {% elif breakpoint == "tablet" %}
+      @media (max-width: 1024px) {
+        {{ grid(breakpoint) }}
+      }
+    {% elif breakpoint == "mobile" %}
+      @media (max-width: 768px) {
+        {{ grid(breakpoint) }}
+      }
+    {% endif %}
+  {% endfor %}
+
+  {% macro listing_styles(style) %}
+    {% if style in module.listing_styles %}
+      .lwt-cards-filterable--{{ style }} .lwt-cards-filterable__card {
+        {{ styles.box_style(module.styles[style].card, 'card', true) }}
+        {{ styles.borders_group(module.styles[style].thumbnail.borders, 'thumbnail') }}
+        {{ styles.variable(module.styles[style].thumbnail.width, module.styles[style].thumbnail.width~'px', 'thumbnail-width') }}
+        {{ styles.variable(module.styles[style].thumbnail.aspect_ratio, module.styles[style].thumbnail.aspect_ratio, 'aspect-ratio') }}
+        {{ styles.variable(module.styles[style].thumbnail.aspect_ratio_main, module.styles[style].thumbnail.aspect_ratio_main, 'aspect-ratio-main') }}
+        {{ styles.box_style(module.styles[style].date, 'date', true) }}
+        {{ styles.variable(module.styles[style].date.width, module.styles[style].date.width~"px", 'date-width') }}
+        {{ styles.typography(module.styles[style].date.month, 'month') }}
+        {{ styles.typography(module.styles[style].date.day, 'day') }}
+        {{ styles.typography(module.styles[style].eyebrow, 'eyebrow') }}
+        {{ styles.typography(module.styles[style].title, 'heading') }}
+        {{ styles.typography(module.styles[style].summary, 'summary') }}
+        {{ styles.typography(module.styles[style].pill_tags, 'pill') }}
+        {{ styles.typography(module.styles[style].text_tags, 'tag') }}
+        {{ styles.padding(module.styles[style].pill_tags.spacing, 'pill') }}
+        {{ styles.variable(module.styles[style].pill_tags.width, module.styles[style].pill_tags.width~"px", 'pill-width') }}
+        {{ styles.variable(module.styles[style].pill_tags.gap, module.styles[style].pill_tags.gap~"px", 'pill-gap') }}
+      }
+
+      {% if module.list_style == "detailed" %}
+        .lwt-cards-filterable__card__details {
+          {% set list_type = "bullet" %}
+          {% if module.styles[style].details.lists.custom_icon.src %}
+            {% set list_type = "icon" %}
+          {% endif %}
+
+          {{ styles.typography(module.styles[style].details.text, 'base') }}
+          {{ styles.list_styles(module.styles[style].details.lists, list_type) }}
+          {{ styles.typography(module.styles[style].aside, 'aside') }}
+        }
+      {% endif %}
+    {% endif %}
+  {% endmacro %}
+
+  {{ listing_styles('grid') }}
+  {{ listing_styles('list') }}
+
+  .lwt-filters {
+    {{ styles.icon_styles(module.styles.filters.filter_icon, 'filter') }}
+    {{ styles.typography(module.styles.filters.filter_label, 'filter-label') }}
+    {{ styles.typography(module.styles.filters.filter_placeholder, 'filter-placeholder') }}
+    {{ styles.box_style(module.styles.filters.filter_dropdown, 'filter-select') }}
+    {{ styles.typography(module.styles.filters.filter_dropdown, 'filter-select') }}
+    {{ styles.variable(module.styles.filters.filter_option_active.color, module.styles.filters.filter_option_active.css, 'filter-option-active') }}
+    {{ styles.variable(module.styles.filters.filter_option_focus.color, module.styles.filters.filter_option_focus.css, 'filter-option-focus') }}
+  }
+
+  {% if module.layout.show_search %}
+    .lwt-search {
+      {{ styles.box_style(module.styles.search, 'search') }}
+      {{ styles.typography(module.styles.search.placeholder, 'placeholder') }}
+      {{ styles.typography(module.styles.search.input, 'input') }}
+      {{ styles.icon_styles(module.styles.search.toggle_icon, 'search-toggle') }}
+      {{ styles.icon_styles(module.styles.search.submit_icon, 'search') }}
+    }
+  {% endif %}
+
+  {% if module.layout.navigation_type == "pagination" %}
+    {% set pagination = module.styles.pagination %}
+    .lwt-pagination {
+      {{ styles.box_style(pagination, 'pagination') }}
+      {{ styles.box_style(pagination.arrows, 'pagination-arrow') }}
+      {{ styles.variable(pagination.arrows.size, pagination.arrows.size~"px", 'pagination-arrow-size') }}
+      {{ styles.variable(pagination.arrows.color.color, pagination.arrows.color.css, 'pagination-arrow-color') }}
+      {{ styles.variable(pagination.arrows.color_hover.color, pagination.arrows.color_hover.css, 'pagination-arrow-color-hover') }}
+      {{ styles.typography(pagination.numbers.default, 'pagination-number') }}
+      {{ styles.typography(pagination.numbers.current, 'pagination-current') }}
+      {{ styles.variable(pagination.numbers.spacing, pagination.numbers.spacing~'px', 'pagination-spacing') }}
+    }
+  {% endif %}
+{% endcall %}
+
+{% set resources = [] %}
+{{ functions.get_resources(module, resources) }}
+
+{% for resource in resources %}
+  {% if resource.date %}
+    {% set date = {
+      "full": format_datetime(resource.date, 'yyyy-MM-dd'),
+      "year": format_datetime(resource.date, 'yyyy'),
+      "month": format_datetime(resource.date, 'yyyy-MM'),
+      "formatted_full": format_datetime(resource.date, module.strings.date_format),
+      "formatted_day": format_datetime(resource.date, module.strings.day_format),
+      "formatted_month": format_datetime(resource.date, module.strings.month_format)
+    } %}
+
+    {% do resource.update({date: date}) %}
+  {% endif %}
+
+  {% if resource.text_tags|length > 0 %}
+    {% for tag in resource.text_tags %}
+      {% if tag.icon_type == "fontawesome" %}
+        {% do tag.update({"icon": fields.icon_field(tag.fontawesome_icon)}) %}
+      {% elif tag.icon_type == "image" %}
+        {% do tag.update({"icon": fields.image_field(tag.image_icon)}) %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endfor %}
+
+{% set filters = [] %}
+{% if module.data_source == 'hubdb' %}
+  {% set table_meta = hubdb_table(module.hubdb_resources.table) %}
+
+  {% for filter in module.filters_hubdb %}
+    {% set options = [] %}
+
+    {% set filter_icon = null %}
+
+    {% if filter.icon.icon_type == "fontawesome" %}
+      {% set filter_icon = fields.icon_field(filter.icon.fontawesome_icon) %}
+    {% elif filter.icon.icon_type == "image" %}
+      {% set filter_icon = fields.image_field(filter.icon.image_icon) %}
+    {% endif %}
+
+    {% if filter.filter_type == 'date' %}
+      {% set min_date = format_datetime(filter.min, 'yyyy-MM-dd') if filter.min else null %}
+      {% set max_date = format_datetime(filter.max, 'yyyy-MM-dd') if filter.max else null %}
+
+      {% do filters.append({
+        name: 'date',
+        label: filter.filter_label,
+        placeholder: filter.filter_placeholder,
+        options: options,
+        icon: filter_icon,
+        date: true,
+        date_type: filter.date_type,
+        date_min: min_date,
+        date_max: max_date,
+        multiselect: false
+      }) %}
+    {% else %}
+      {% set column = table_meta.columns|selectattr('name', 'equalto', filter.filter_column)|first %}
+
+      {% if column %}
+        {% for option in column.options %}
+          {% do options.append({
+            name: option.name,
+            value: option.name
+          }) %}
+        {% endfor %}
+
+        {% do filters.append({
+          name: filter.filter_column,
+          label: filter.filter_label,
+          placeholder: filter.filter_placeholder,
+          options: options,
+          icon: filter_icon,
+          date: false,
+          multiselect: filter.filter_multiselect && column.type != 'DATE'
+        }) %}
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% elif module.data_source == 'blog' %}
+  {% for filter in module.filters_blog %}
+    {% set blog = module.blog_posts.blog || "default" %}
+
+    {% set filter_icon = null %}
+
+    {% if filter.icon.icon_type == "fontawesome" %}
+      {% set filter_icon = fields.icon_field(filter.icon.fontawesome_icon) %}
+    {% elif filter.icon.icon_type == "image" %}
+      {% set filter_icon = fields.image_field(filter.icon.image_icon) %}
+    {% endif %}
+    {% set filter_name = functions.to_snake_case(filter.filter_label) %}
+
+    {% if filter.filter_type == 'date' %}
+      {% set min_date = format_datetime(filter.min, 'yyyy-MM-dd') if filter.min else null %}
+      {% set max_date = format_datetime(filter.max, 'yyyy-MM-dd') if filter.max else null %}
+
+      {% do filters.append({
+        name: filter_name,
+        label: filter.filter_label,
+        placeholder: filter.filter_placeholder,
+        options: [],
+        date: true,
+        date_type: filter.date_type,
+        date_min: min_date,
+        date_max: max_date,
+        icon: filter_icon,
+        multiselect: false
+      }) %}
+    {% else %}
+      {% set options = [] %}
+
+      {% if filter.filter_type == 'author' %}
+        {% for author in blog_authors(blog, 250) %}
+          {% do options.append({
+            name: author.displayName,
+            value: author.displayName
+          }) %}
+        {% endfor %}
+      {% elif filter.filter_type == 'tag' %}
+        {% if filter.tags|count > 0 %}
+          {% for tag in filter.tags %}
+            {% do options.append({
+              name: tag,
+              value: tag
+            }) %}
+          {% endfor %}
+        {% else %}
+          {% for tag in blog_tags(blog, 250) %}
+            {% do options.append({
+              name: tag.name,
+              value: tag.name
+            }) %}
+          {% endfor %}
+        {% endif %}
+      {% endif %}
+      {% for resource in resources %}
+        {% for tag in resource.text_tags %}
+          {% if filter.filter_type == tag.filter_type %}
+            {% set tag_filter = [filter_name] %}
+            {% if tag.filter is iterable %}
+              {% do tag_filter.extend(tag.filter) %}
+            {% endif %}
+            {% if filter.filter_type == 'author' %}
+              {% do tag.update({
+                filter: tag_filter
+              }) %}
+            {% elif tag.filter_type == 'tag' %}
+              {% set tag_option = options|selectattr('value', 'equalto', tag.tag)|first %}
+              {% if tag_option %}
+                {% do tag.update({
+                  filter: tag_filter
+                }) %}
+              {% endif %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+
+      {% do filters.append({
+        name: filter_name,
+        label: filter.filter_label,
+        placeholder: filter.filter_placeholder,
+        options: options,
+        date: false,
+        icon: filter_icon,
+        multiselect: filter.filter_multiselect
+      }) %}
+    {% endif %}
+  {% endfor %}
+{% else %}
+  {% for filter in module.filters_manual %}
+    {% set options = [] %}
+
+    {% set min_date = format_datetime(filter.min, 'yyyy-MM-dd') if filter.min else null %}
+    {% set max_date = format_datetime(filter.max, 'yyyy-MM-dd') if filter.max else null %}
+
+    {% set filter_icon = null %}
+
+    {% if filter.icon.icon_type == "fontawesome" %}
+      {% set filter_icon = fields.icon_field(filter.icon.fontawesome_icon) %}
+    {% elif filter.icon.icon_type == "image" %}
+      {% set filter_icon = fields.image_field(filter.icon.image_icon) %}
+    {% endif %}
+
+    {% if filter.filter_type == 'tag' %}
+      {% for option in filter.filter_options %}
+        {% do options.append({
+          name: option,
+          value: option
+        }) %}
+      {% endfor %}
+
+      {% do filters.append({
+        name: filter.filter_name,
+        label: filter.filter_label,
+        placeholder: filter.filter_placeholder,
+        options: options,
+        date: false,
+        icon: filter_icon,
+        multiselect: filter.filter_multiselect
+      }) %}
+    {% else %}
+      {% do filters.append({
+        name: 'date',
+        label: filter.filter_label,
+        placeholder: filter.filter_placeholder,
+        options: [],
+        date: true,
+        date_type: filter.date_type,
+        date_min: min_date,
+        date_max: max_date,
+        icon: filter_icon,
+        multiselect: false
+      }) %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{% call modules.module_wrapper(module, 'resource-listing-wrapper', animation = false) %}
+  <div class="resource-listing lwt-cards" v-cloak data-name="{{ name }}"></div>
+{% endcall %}
+
+<script>
+  window.resourceListingMixins = window.resourceListingMixins || {};
+  window.resourceListingMixins[{{ name|tojson }}] = {
+    data: function () {
+      return {
+        search: {{ module.search|tojson }},
+        resources: {{ resources|tojson }},
+        filters: {{ filters|tojson }},
+        layout: {{ module.layout|tojson }},
+        styles: {{ module.styles|tojson }},
+        strings: {{ module.strings|tojson }},
+        listing_styles: {{ module.listing_styles|tojson }},
+        list_style: {{ module.list_style|tojson }},
+        order: {% if module.query.order %}false{% else %}true{% endif %}
+      };
+    }
+  };
+</script>

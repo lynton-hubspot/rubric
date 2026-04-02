@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <g id="callout-box" transform="translate(-118 -13)">
+    <g id="tab-section" transform="translate(-835 -212)">
+      <rect id="Rectangle_109" data-name="Rectangle 109" width="40" height="40" transform="translate(953 225)" fill="none"/>
+      <g id="Group_91" data-name="Group 91" transform="translate(959 242)">
+        <g id="Group_58" data-name="Group 58">
+          <rect id="Rectangle_6" data-name="Rectangle 6" width="28" height="2" rx="1" transform="translate(0 5)" fill="#383e47"/>
+          <g id="Group_26" data-name="Group 26" transform="translate(0 10)">
+            <rect id="Rectangle_6-2" data-name="Rectangle 6" width="15" height="2" rx="1" fill="#383e47"/>
+          </g>
+          <rect id="Rectangle_53" data-name="Rectangle 53" width="28" height="2" rx="1" fill="#383e47"/>
+        </g>
+      </g>
+      <path id="Path_94" data-name="Path 94" d="M35,0H1A1,1,0,0,0,0,1V7A1,1,0,0,0,1,8H35a1,1,0,0,0,1-1V1a1,1,0,0,0-1-1" transform="translate(955 229)" fill="#383e47"/>
+      <g id="Rectangle_11" data-name="Rectangle 11" transform="translate(955 229)" fill="none" stroke="#383e47" stroke-width="1.5">
+        <rect width="36" height="32" rx="1" stroke="none"/>
+        <rect x="0.75" y="0.75" width="34.5" height="30.5" rx="0.25" fill="none"/>
+      </g>
+    </g>
+  </g>
+</svg>

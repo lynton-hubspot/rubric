@@ -1,0 +1,14 @@
+<!--
+  templateType: global_partial
+  isAvailableForNewContent: false
+  label: Blog Post - Callout
+-->
+
+{% dnd_area "blog_footer_1" label="Blog Hero" %}
+  {% include_dnd_partial path='../../sections/form-callout.html'
+    context={
+      "eyebrow": "/ Welcome To Your Future",
+      "heading": "Get Started On Your New Journey"
+    }
+  %}
+{% end_dnd_area %}

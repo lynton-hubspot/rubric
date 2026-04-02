@@ -1,0 +1,111 @@
+<!--
+  templateType: section
+  label: Text - Informational
+  description: "Two columns with heading, image, and further text to provide more information."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/text-informational.png'
+-->
+
+{% dnd_section %}
+  {% dnd_column width=5 %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text"
+        visible_elements=['eyebrow','heading','body-text'],
+        eyebrow={{ context.eyebrow || "/ Is This Right For Me?"}},
+        heading={{ context.heading || "Who Should Register" }},
+        semantic_heading_level=2,
+        style_heading_level=2,
+        text="<p>Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr, Sed Diam Nonumy Eirmod</p>"
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Media"
+        media_type="image"
+        image={
+          "src": "https://placehold.co/766x694",
+          "width": 766,
+          "height": 694
+        },
+        styles={
+          "module": {
+            "spacing": {
+              "desktop": {
+                "margin": {
+                  "top": {
+                    "value": theme.global.spacing.rows * 2,
+                    "units": "px"
+                  }
+                }
+              }
+            },
+            "animation": "fade-up"
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+
+  {% dnd_column width=7, offset=5 %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['body-text'],
+        text="<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et.</p>",
+        styles={
+          "module": {
+            "max_width": 575,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "RIGHT"
+              },
+              "tablet": {
+                "horizontal_align": "LEFT"
+              }
+            },
+            "spacing": {
+              "desktop": {
+                "padding": {
+                  "bottom": {
+                    "value": theme.global.spacing.rows * 2,
+                    "units": "px"
+                  }
+                }
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['heading','body-text'],
+        heading="Lorem Ipsum Dolor",
+        semantic_heading_level=3,
+        style_heading_level=4,
+        text="<ul><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li><li>Lorem ipsum dolor sit amet conse sadipscing</li></ul>",
+        styles={
+          "module": {
+            "max_width": 575,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "RIGHT"
+              },
+              "tablet": {
+                "horizontal_align": "LEFT"
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

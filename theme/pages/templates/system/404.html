@@ -1,0 +1,21 @@
+<!--
+  templateType: error_page
+  isAvailableForNewContent: true
+  label: System - 404 Error
+-->
+
+{% set template_body_classes = "system-page system-page--error" %}
+
+{% module
+  'page_settings'
+  path="../../modules/Page Settings",
+  label="Page Settings",
+  export_to_template_context=True,
+  header_transparent=false
+%}
+
+{% extends '../../partials/base.html' %}
+
+{% block body %}
+  {% global_partial path="../../partials/system/404.html" %}
+{% endblock %}

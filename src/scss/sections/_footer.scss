@@ -1,0 +1,23 @@
+.site-footer {
+  z-index: 1;
+
+  .dnd-section:not([class*=force-full-width-section]) {
+    >.row-fluid {
+      max-width: var(--footer-max-width);
+    }
+  }
+
+  font-size: 14px;
+}
+
+.footer-legal {
+  font-size: 12px;
+  opacity: 0.8;
+
+  a {
+    &:not(:focus):not(:hover) {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+}

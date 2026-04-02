@@ -1,0 +1,140 @@
+<!--
+  templateType: global_partial
+  isAvailableForNewContent: false
+  label: Blog Post - Content Footer
+-->
+
+{% dnd_area "blog_content_footer_2" label="Blog Content Footer" %}
+  {% dnd_section
+    full_width=true,
+    padding={
+      'bottom': 70
+    }
+  %}
+    {% dnd_column %}
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Decoration",
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+  {% end_dnd_section %}
+
+  {% dnd_section
+    max_width=790,
+    padding={'top': 0}
+  %}
+    {% dnd_column %}
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/People",
+          content_type="single-blurb",
+          blog_author=true,
+          styles={
+            "module": {
+              "background": {
+                "background_color": {
+                  "color": theme.global.colors.backgrounds.base.color
+                }
+              },
+              "spacing": {
+                "desktop": {
+                  "padding": {
+                    "top": {
+                      "value": 1,
+                      "units": "px"
+                    },
+                    "right": {
+                      "value": 1,
+                      "units": "px"
+                    },
+                    "bottom": {
+                      "value": 1,
+                      "units": "px"
+                    },
+                    "left": {
+                      "value": 1,
+                      "units": "px"
+                    }
+                  }
+                }
+              }
+            },
+            "image_static": {
+              "borders": {
+                "radius": 100
+              }
+            },
+            "text": {
+              "heading": {
+                "margin": {
+                  "margin": {
+                    "bottom": {
+                      "value": 10,
+                      "units": "px"
+                    }
+                  }
+                }
+              }
+            },
+            "icons": {
+              "size": 15,
+              "spacing": {
+                "padding": {
+                  "top": {
+                    "value": 4,
+                    "units": "px"
+                  },
+                  "right": {
+                    "value": 4,
+                    "units": "px"
+                  },
+                  "bottom": {
+                    "value": 4,
+                    "units": "px"
+                  },
+                  "left": {
+                    "value": 4,
+                    "units": "px"
+                  }
+                }
+              }
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+  {% end_dnd_section %}
+
+  {% dnd_section max_width=790 %}
+    {% dnd_column %}
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Text",
+          visible_elements=['heading'],
+          heading="Leave A Comment",
+          semantic_heading_level=2,
+          style_heading_level=4,
+          styles={
+            "module": {
+              "spacing": {
+                "desktop": {
+                  "padding": {
+                    "bottom": {
+                      "value": 18,
+                      "units": "px"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+
+      {% dnd_row %}
+        {% dnd_module path="@hubspot/blog_comments", label="Blog Comments" %}{% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+  {% end_dnd_section %}
+{% end_dnd_area %}

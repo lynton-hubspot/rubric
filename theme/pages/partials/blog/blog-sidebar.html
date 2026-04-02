@@ -1,0 +1,149 @@
+<!--
+  templateType: global_partial
+  isAvailableForNewContent: false
+  label: Blog Post - Sidebar
+-->
+
+{% dnd_area "blog_sidebar_6" label="Blog Sidebar" %}
+  {% dnd_section
+    full_width=true,
+    padding={'top': 0, 'bottom': 0}
+  %}
+    {% dnd_column %}
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Text",
+          visible_elements=['heading'],
+          heading="Related Articles",
+          semantic_heading_level=3,
+          style_heading_level=4,
+          styles={
+            "module": {
+              "spacing": {
+                "desktop": {
+                  "padding": {
+                    "bottom": {
+                      "value": theme.global.spacing.rows,
+                      "units": "px"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Resources",
+          card_style="list",
+          data_source="blog",
+          blog_posts={
+            "post_type": "related",
+            "include": ["thumbnail"]
+          },
+          layout={
+            "add_divider": false,
+            "desktop": {
+              "thumbnail_position": "left",
+              "row_spacing": 20,
+              "image_spacing": 20
+            },
+            "tablet": {
+              "thumbnail_position": "left",
+              "row_spacing": 20,
+              "image_spacing": 20
+            },
+            "mobile": {
+              "thumbnail_position": "left",
+              "row_spacing": 20,
+              "image_spacing": 20
+            }
+          },
+          styles={
+            "card": {
+              "box_shadow": {
+                "animate": "none"
+              }
+            },
+            "thumbnail": {
+              "aspect_ratio": "1/1",
+              "width": 90
+            },
+            "title": {
+              "font": {
+                "size": theme.typography.body_text_medium.font.size
+              },
+              "mobile_font_size": theme.typography.body_text_medium.font.size
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Text",
+          visible_elements=['heading'],
+          heading="Related Programs",
+          semantic_heading_level=3,
+          style_heading_level=4,
+          styles={
+            "module": {
+              "spacing": {
+                "desktop": {
+                  "padding": {
+                    "top": {
+                      "value": theme.global.spacing.sections,
+                      "units": "px"
+                    },
+                    "bottom": {
+                      "value": theme.global.spacing.rows,
+                      "units": "px"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Resources",
+          card_style="list",
+          data_source="blog",
+          blog_posts={
+            "post_type": "related",
+            "include": []
+          },
+          layout={
+            "desktop": {
+              "row_spacing": 20
+            },
+            "tablet": {
+              "row_spacing": 20
+            },
+            "mobile": {
+              "row_spacing": 20
+            }
+          },
+          styles={
+            "card": {
+              "box_shadow": {
+                "animate": "none"
+              }
+            },
+            "title": {
+              "font": {
+                "size": theme.typography.body_text_medium.font.size
+              },
+              "mobile_font_size": theme.typography.body_text_medium.font.size
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+  {% end_dnd_section %}
+{% end_dnd_area %}

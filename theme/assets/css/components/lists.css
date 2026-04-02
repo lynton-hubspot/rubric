@@ -1,0 +1,24 @@
+{% include '../macros.css' %}
+
+{{ typography(theme.lists, "lists", false) }}
+
+{% set number_styles = theme.lists.numbers.font.styles|attr('font-weight') %}
+
+--lists-spacing: {{ theme.lists.spacing.items }}em;
+--bullet-color: {{ theme.lists.bullets.color.color }};
+--bullet-size: {{ theme.lists.bullets.size }}px;
+--bullet-offset: {{ theme.lists.bullets.offset }}em;
+--number-font: {{ font_stack(theme.lists.numbers.font.font, theme.lists.numbers.font.fallback) }};
+--number-size: {{ theme.lists.numbers.font.size }}px;
+--number-color: {{ theme.lists.numbers.font.color }};
+--number-weight: {{ '700' if number_styles is string_containing "bold" }};
+--list-icon-content: {{ "''" if theme.lists.icon.custom_icon.src else "'\\f058'" }};
+--list-icon-color: {{ theme.lists.icon.color.hex }};
+--list-icon-custom: url({{ theme.lists.icon.custom_icon.src }});
+--list-icon-width: {{ theme.lists.icon.custom_icon.width if theme.lists.icon.custom_icon.width else theme.lists.icon.size }}px;
+--list-icon-height: {{ theme.lists.icon.custom_icon.height if theme.lists.icon.custom_icon.height else theme.lists.icon.size }}px;
+--list-icon-offset: {{ theme.lists.icon.offset }}em;
+--list-icon-display: {{ "inline-block" if theme.lists.icon.custom_icon.src else "inline" }};
+
+{{ padding(theme.lists.spacing.list, 'lists') }}
+{{ padding(theme.lists.spacing.child_list, 'lists-child') }}

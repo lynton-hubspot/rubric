@@ -1,0 +1,96 @@
+<!--
+  templateType: blog_post
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: "../../assets/screenshots/templates/blog-post.png"
+  label: "Blog Post"
+-->
+
+{% extends '../partials/base.html' %}
+
+{% module
+  'blog_settings_local'
+  path="../modules/Blog Post Settings (Local)",
+  label="Blog Post Settings (Local)",
+  export_to_template_context=true
+%}
+
+{% module
+  'blog_settings_global'
+  path="../modules/Blog Post Settings (GLobal)",
+  label="Blog Post Settings (Global)",
+  export_to_template_context=true
+%}
+
+{% block body %}
+  {% set blog_settings = widget_data.blog_settings_global.post_template_settings %}
+  {% if widget_data.blog_settings_local.overwrite %}
+    {% set blog_settings = widget_data.blog_settings_local.post_template_settings %}
+  {% endif %}
+
+  <article class="lwt-blog-post">
+    <div class="lwt-blog-post__header">
+      {% global_partial path="../partials/blog/blog-hero.html" %}
+    </div>
+
+    <div class="lwt-blog-post__body dnd-section">
+      <div class="row-fluid-wrapper">
+        {% unless blog_settings.sections_to_remove is containing "socials" %}
+          <div class="lwt-blog-post__body-column lwt-blog-post__body-socials">
+            {% module "Socials"
+              path="../modules/Social",
+              social_type="share",
+              social_label="SHARE",
+              layout={
+                "desktop": {
+                  "orientation": "vertical",
+                  "label_position": "top"
+                },
+                "tablet": {
+                  "orientation": "horizontal",
+                  "label_position": "left"
+                }
+              },
+              styles={
+                "icons": {
+                  "color": theme.icons.socials.background.background_color,
+                  "background": {
+                    "background_color": theme.icons.socials.color
+                  },
+                  "borders": {
+                    "border_style": {
+                      "top": {
+                        "style": "none"
+                      }
+                    }
+                  }
+                }
+              }
+            %}
+          </div>
+        {% endunless %}
+
+        <div class="lwt-blog-post__body-column lwt-blog-post__body-content lwt-text" data-comment-heading="{{ blog_settings.comments_heading }}">
+          {% module "blog_post_audio" path="@hubspot/blog_audio", overrideable=False %}
+          {{ content.post_body }}
+
+          {% unless blog_settings.sections_to_remove is containing "post-body-footer" %}
+            {% global_partial path="../partials/blog/blog-content-footer.html" %}
+          {% endunless %}
+        </div>
+
+        {% unless blog_settings.sections_to_remove is containing "sidebar" %}
+          <div class="lwt-blog-post__body-column lwt-blog-post__body-sidebar">
+            {% global_partial path="../partials/blog/blog-sidebar.html" %}
+          </div>
+        {% endunless %}
+      </div>
+    </div>
+
+    {% unless blog_settings.sections_to_remove is containing "content-footer" %}
+      <div class="lwt-blog-post__footer">
+        {% global_partial path="../partials/blog/blog-page-footer.html" %}
+      </div>
+    {% endunless %}
+  </article>
+{% endblock body %}

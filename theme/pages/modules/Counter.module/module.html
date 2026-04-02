@@ -1,0 +1,96 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/styles.html' as styles %}
+
+{# --- STYLES --- #}
+{% set layout = module.layout %}
+{% macro layout(breakpoint) %}
+  .lwt-grid {
+    {{ styles.variable(layout[breakpoint].columns, layout[breakpoint].columns, 'grid-total') }}
+    {{ styles.variable(layout[breakpoint].row_spacing, layout[breakpoint].row_spacing~"px", 'grid-row') }}
+    {{ styles.variable(layout[breakpoint].column_spacing, layout[breakpoint].column_spacing~"px", 'grid-column') }}
+    {{ styles.variable(layout[breakpoint].justify, layout[breakpoint].justify, 'grid-justify') }}
+    {{ styles.variable(layout[breakpoint].align, layout[breakpoint].align, 'grid-align') }}
+  }
+{% endmacro %}
+
+{% call styles.block() %}
+  {% for breakpoint in styles.breakpoints %}
+    {% if breakpoint == "desktop" %}
+      {{ layout(breakpoint) }}
+    {% elif breakpoint == "tablet" %}
+      @media (max-width: 1024px) {
+        {{ layout(breakpoint) }}
+      }
+    {% elif breakpoint == "mobile" %}
+      @media (max-width: 768px) {
+        {{ layout(breakpoint) }}
+      }
+    {% endif %}
+  {% endfor %}
+
+  .lwt-counter {
+    {{ styles.typography(module.styles.number, 'counter-number') }}
+    {{ styles.typography(module.styles.prefix, 'counter-prefix') }}
+    {{ styles.variable(module.styles.prefix.margin_right, module.styles.prefix.margin_right~'px', 'counter-prefix-spacing') }}
+    {{ styles.typography(module.styles.suffix, 'counter-suffix') }}
+    {{ styles.variable(module.styles.suffix.margin_left, module.styles.suffix.margin_left~'px', 'counter-suffix-spacing') }}
+    {{ styles.typography(module.styles.description, 'counter-description') }}
+    {{ styles.box_style(module.styles.icon, 'icon') }}
+  }
+{% endcall %}
+
+{# --- CLASSES --- #}
+{% set classes = ['lwt-counter'] %}
+
+{% call modules.module_wrapper(module, classes|join(' ')) %}
+  <div class="lwt-grid">
+    {% for column in module.column %}
+      <figure class="lwt-counter__column lwt-grid__column">
+        <div class="lwt-counter__icon">
+          {{ modules.icon(column.icon) }}
+        </div>
+
+        <div class="lwt-counter__count">
+          {% set prefix_element = 'span' %}
+          {% if module.styles.prefix.alignment == 'superscript' %}
+            {% set prefix_element = 'sup' %}
+          {% endif %}
+          {% if module.styles.prefix.alignment == 'subscript' %}
+            {% set prefix_element = 'sub' %}
+          {% endif %}
+
+          {% if column.prefix %}
+            <{{ prefix_element }} class="lwt-counter__prefix">{{ column.prefix }}</{{ prefix_element }}>
+          {% endif %}
+
+          <span
+            class="purecounter lwt-counter__count-number"
+            data-purecounter-start="{{ column.start }}"
+            data-purecounter-end="{{ column.end }}"
+            data-purecounter-separator="{{ column.thousands }}"
+            data-purecounter-decimals="{{ coulmn.decimals }}"
+            data-purecounter-duration="{{ column.speed }}"
+          ></span>
+
+          {% set suffix_element = 'span' %}
+          {% if module.styles.suffix.alignment == 'superscript' %}
+            {% set suffix_element = 'sup' %}
+          {% endif %}
+          {% if module.styles.suffix.alignment == 'subscript' %}
+            {% set suffix_element = 'sub' %}
+          {% endif %}
+
+          {% if column.suffix %}
+            <{{ suffix_element }} class="lwt-counter__suffix">
+              {{ column.suffix }}
+            </{{ suffix_element }}>
+          {% endif %}
+        </div>
+
+        <figcaption class="lwt-counter__description">
+          {{ column.description }}
+        </figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+{% endcall %}

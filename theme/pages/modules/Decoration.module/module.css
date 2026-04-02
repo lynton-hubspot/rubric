@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+.lwt-decoration--horizontal{width:var(--divider-width,100%)}.lwt-decoration--horizontal hr{border-color:var(--divider-color,var(--global-border-color));border-style:var(--divider-style,var(--global-border-style));border-width:var(--divider-height,var(--global-border-width));border-top:none;width:100%}.lwt-decoration--vertical{width:var(--divider-width,var(--global-border-width));height:var(--divider-height,100px)}.lwt-decoration--vertical hr{border-left:var(--divider-width,var(--global-border-width)) var(--divider-style,var(--global-border-style)) var(--divider-color,var(--global-border-color));height:100%}

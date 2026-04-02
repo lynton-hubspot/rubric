@@ -1,0 +1,180 @@
+.hs-input,
+#hs-pwd-widget-password {
+  @include input;
+
+  &:focus {
+    outline: none;
+  }
+
+  &[type="file"] {
+    height: auto;
+    background: none;
+    border: none;
+    padding: 0;
+
+    &::file-selector-button {
+      @include un-button;
+
+      @include font-styles('upload');
+
+      margin-top: 5px;
+      margin-right: 10px;
+      background-color: var(--upload-background);
+      padding: var(--upload-padding);
+
+      @include borders('upload');
+
+      @include hover-state('&:focus') {
+        color: var(--upload-hover-color);
+        background-color: var(--upload-background-hover);
+        border-color: var(--upload-border-hover);
+      }
+    }
+  }
+}
+
+.hs-datepicker {
+  .fn-date-picker {
+    .is-selected {
+      .pika-button {
+        background-color: #ff0000;
+      }
+    }
+
+    .pika-button {
+      font-size: 16px;
+      &:hover {
+        background-color: #eee !important;
+      }
+    }
+  }
+}
+
+textarea.hs-input {
+  height: var(--input-multi-height, 100px);
+  padding-top: var(--field-padding-left);
+  padding-bottom: var(--field-padding-right);
+}
+
+.hs-fieldtype-select {
+  .input {
+    position: relative;
+
+    select {
+      cursor: pointer;
+    }
+
+    &::after {
+      @include dropdown-arrow();
+
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      margin: auto;
+      right: 1.5em;
+      pointer-events: none;
+      transform: rotate(45deg) translateY(-50%);
+    }
+  }
+
+  .hs-input {
+    appearance: none;
+    padding-right: 3em;
+  }
+}
+
+.hs-fieldtype-checkbox,
+.hs-fieldtype-radio,
+.checkbox-row,
+.subscribe-options {
+  > label {
+    cursor: unset;
+  }
+
+  .input {
+    label {
+      cursor: pointer;
+    }
+  }
+}
+
+.inputs-list {
+  margin: 0;
+}
+
+.inputs-list:not(.hs-error-msgs),
+.checkbox-row,
+.subscribe-options {
+  padding-left: 0;
+  list-style: none;
+
+  label {
+    display: block;
+    min-height: var(--input-choice-height, 1em);
+    cursor: pointer;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    &:not(:last-child) {
+      @include visually-hidden;
+    }
+
+    + span {
+      display: flex;
+      align-items: flex-start;
+
+      &::before {
+        content: "";
+        display: block;
+        width: var(--input-choice-height, 1em);
+        height: var(--input-choice-height, 1em);
+        flex-shrink: 0;
+        margin-right: 0.5em;
+        margin-top: calc(1em - ((var(--input-choice-height, 1em) + 5px) / 2));
+        background-color: var(--input-choice-background);
+
+        @include borders('input-choice');
+      }
+    }
+
+    &:focus-visible {
+      + span {
+        &::before {
+          @include theme-focus;
+        }
+      }
+    }
+
+    &:checked {
+      + span {
+        &::before {
+          box-shadow: 0 0 0 2px var(--input-choice-background) inset;
+          background-color: var(--input-choice-background-focus, var(--input-choice-background));
+          border-color: var(--input-choice-border-focus, var(--input-choice-border-color));
+        }
+      }
+    }
+  }
+
+  input[type="radio"] {
+    + span {
+      &::before {
+        border-radius: 100%;
+      }
+    }
+  }
+}
+
+.hs-fieldtype-file {
+  .hs-input {
+    @include font-styles('label');
+
+    border-radius: 0;
+
+    &::file-selector-button {
+      @include font-styles('upload');
+    }
+  }
+}

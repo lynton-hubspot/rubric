@@ -1,0 +1,78 @@
+@import "src/scss/mixins/utility";
+@import "src/scss/mixins/fonts";
+
+.lwt-icon-text {
+  $block: &;
+
+  &__icon {
+    display: inline-block;
+    background: var(--icon-background);
+    padding: var(--icon-padding);
+    border: var(--icon-border);
+    border-radius: var(--icon-radius);
+    line-height: 1em;
+
+    @include borders('icon');
+
+    svg {
+      height: var(--icon-size, 96);
+      width: auto;
+      stroke: var(--icon-color);
+      fill: var(--icon-color);
+    }
+
+    img {
+      border-radius: var(--icon-radius);
+      width: var(--icon-size, 96);
+      height: auto;
+    }
+  }
+
+  &__position {
+    &-top {
+      #{$block}__icon {
+        margin-bottom: var(--gap, 40px);
+      }
+    }
+
+    &-left,
+    &-right,
+    &-bottom {
+      #{$block}__column {
+        display: flex;
+      }
+    }
+
+    &-left,
+    &-right {
+      #{$block}__column {
+        align-items: var(--vertical-alignment, center);
+        gap: var(--gap, 10px);
+      }
+    }
+
+    &-right,
+    &-bottom {
+      #{$block}__icon {
+        order: 2;
+      }
+    }
+
+    &-bottom {
+      #{$block}__column {
+        flex-direction: column;
+        gap: var(--gap, 40px);
+      }
+    }
+  }
+
+  .buttons-wrapper {
+    margin-top: var(--buttons-margin-top, calc(var(--space-row) * 2));
+    margin-bottom: var(--buttons-margin-bottom);
+
+    @include bp(tablet-portrait, true) {
+      margin-top: var(--buttons-mobile-margin-top, var(--buttons-margin-top, calc(var(--space-row) * 1)));
+      margin-bottom: var(--buttons-mobile-margin-bottom, var(--buttons-margin-bottom));
+    }
+  }
+}

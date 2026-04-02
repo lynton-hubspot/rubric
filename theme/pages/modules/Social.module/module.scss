@@ -1,0 +1,129 @@
+@import "src/scss/mixins/fonts";
+
+@mixin labelPosition() {
+  &-top,
+  &-bottom {
+    flex-direction: column;
+  }
+
+  &-top {
+    .lwt-social__label {
+      margin-bottom: var(--social-label-margin-bottom, var(--gap));
+    }
+  }
+
+  &-bottom {
+    .lwt-social__label {
+      margin-top: var(--social-label-margin-top, var(--gap));
+    }
+  }
+
+  &-left,
+  &-right {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--gap);
+
+    .lwt-social__label {
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+  }
+
+  &-right,
+  &-bottom {
+    .lwt-social__label {
+      order: 2;
+    }
+
+    .lwt-social__wrapper {
+      order: 1;
+    }
+  }
+}
+
+@mixin orientation() {
+  &-vertical {
+    align-items: center;
+
+    .lwt-social-media {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  &-horizontal {
+    .lwt-social-media {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+}
+
+.lwt-social {
+  $block: &;
+
+  display: flex;
+
+  --gap: 25px;
+
+  &--label {
+    &-desktop {
+      @include labelPosition();
+    }
+
+    &-tablet {
+      @include bp(tablet-landscape, true) {
+        @include labelPosition();
+      }
+    }
+
+    &-mobile {
+      @include bp(tablet, true) {
+        @include labelPosition();
+      }
+    }
+  }
+
+  &--orientation {
+    &-desktop {
+      @include orientation();
+    }
+
+    &-tablet {
+      @include bp(tablet-landscape, true) {
+        @include orientation();
+      }
+    }
+
+    &-mobile {
+      @include bp(tablet, true) {
+        @include orientation();
+      }
+    }
+  }
+
+  &-media {
+    display: flex;
+    gap: var(--icon-spacing, 15px);
+
+    #{$block}--vertical & {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  &__label {
+    @include font-styles('social-label','base',false);
+
+    font-size: var(--social-label-size, var(--tiny-font-size));
+    color: var(--social-label-color, var(--text-alternative));
+    margin-top: var(--social-label-margin-top, 0);
+    margin-bottom: var(--social-label-margin-bottom, 0);
+    white-space: nowrap;
+
+    @include bp(tablet, true) {
+      font-size: var(--social-label-mobile-size, var(--tiny-font-size));
+    }
+  }
+}

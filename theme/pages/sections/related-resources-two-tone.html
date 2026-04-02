@@ -1,0 +1,201 @@
+<!--
+  templateType: section
+  label: Related Resources - Two Tone
+  description: "A two column section, with two-tone background, with two lists of manually added resources. Left side list is Card style, right side list is List style."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/related-resources-two-tone.png'
+-->
+
+
+{% dnd_section %}
+  {% dnd_column width=6, padding={
+    'default': {'right': 30},
+    'mobile': {'right': 0}
+  } %}
+  {% dnd_row %}
+      {% dnd_module
+        path="../modules/Settings",
+        section_options=['two-tone-background']
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['heading'],
+        heading="Related Articles",
+        semantic_heading_level=2,
+        style_heading_level=2,
+        styles={
+          "module": {
+            "spacing": {
+              "desktop": {
+                "padding": {
+                  "bottom": {
+                    "value": 35,
+                    "units": "px"
+                  }
+                }
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Resources",
+        card_style="grid",
+        manual_resources=[
+          {
+            "date": null,
+            "thumbnail": {
+              "src": "https://via.placeholder.com/180x180",
+              "width": 180,
+              "height": 180
+            },
+            "title": "Education For Our Future Generation",
+            "summary": "",
+            "text_tags": [
+              {
+                "icon_type": "none",
+                "tag": "Topic Lorem"
+              }
+            ],
+            "link": {
+              "url": {
+                "href": 'https://themes.lyntonweb.com'
+              }
+            }
+          },
+          {
+            "date": null,
+            "title": "Master Class Lorem Ipsum Dolor Sit Amet",
+            "summary": "",
+            "thumbnail": {
+              "src": "https://via.placeholder.com/180x180",
+              "width": 180,
+              "height": 180
+            },
+            "text_tags": [
+              {
+                "icon_type": "none",
+                "tag": "Topic Lorem"
+              }
+            ],
+            "link": {
+              "url": {
+                "href": 'https://themes.lyntonweb.com'
+              }
+            }
+          }
+        ],
+        layout={
+          "desktop": {
+            "thumbnail_position": "left",
+            "columns": 1
+          },
+          "tablet": {
+            "columns": 1
+          },
+          "mobile": {
+            "thumbnail_position": "left",
+            "columns": 1
+          }
+        },
+        styles={
+          "title": {
+            "font": theme.typography.heading_four.font
+          },
+          "thumbnail": {
+            "aspect_ratio": "1/1"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+
+  {% dnd_column
+    width=6,
+    offset=6,
+    padding={
+      'default': {'left': 30},
+      'mobile': {'left': 0}
+    }
+  %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['heading'],
+        heading="Related Programs",
+        semantic_heading_level=2,
+        style_heading_level=2,
+        styles={
+          "module": {
+            "spacing": {
+              "desktop": {
+                "padding": {
+                  "bottom": {
+                    "value": 35,
+                    "units": "px"
+                  }
+                }
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Resources",
+        card_style="list",
+        manual_resources=[
+          {
+            "date": null,
+            "title": "Intro To Lorem Ipsum Dolor Sit Amet",
+            "summary": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna...",
+            "link": {
+              "url": {
+                "href": 'https://themes.lyntonweb.com'
+              }
+            }
+          },
+          {
+            "date": null,
+            "title": "Master Class Lorem Ipsum Dolor Sit Amet",
+            "summary": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna...",
+            "link": {
+              "url": {
+                "href": 'https://themes.lyntonweb.com'
+              }
+            }
+          },
+          {
+            "date": null,
+            "title": "Principles Of Lorem Ipsum Dolor Sit Amet",
+            "summary": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna...",
+            "link": {
+              "url": {
+                "href": 'https://themes.lyntonweb.com'
+              }
+            }
+          }
+        ],
+        styles={
+          "card": {
+            "box_shadow": {
+              "animate": "none"
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

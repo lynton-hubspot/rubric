@@ -1,0 +1,71 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/styles.html' as styles %}
+
+{# --- STYLES --- #}
+{%- call styles.block() -%}
+  .lwt-utility {
+    {{ styles.typography(module.styles.links, 'utility-links') }}
+  }
+
+  .lwt-language-switcher {
+    {{ styles.typography(module.styles.language_switcher.lang_label, 'lang-label') }}
+    {{ styles.typography(module.styles.language_switcher.lang_dropdown, 'lang-links') }}
+    {{ styles.box_style(module.styles.language_switcher.lang_label, 'lang-label') }}
+    {{ styles.box_style(module.styles.language_switcher.lang_dropdown, 'lang-dropdown') }}
+  }
+{% endcall %}
+
+{# --- CLASSES --- #}
+{% set classes = ['lwt-utility'] %}
+
+{% call modules.module_wrapper(module, classes|join(' '), attrs) %}
+  {% for item in module.utility_items %}
+    {% if item.utility_type == "button" %}
+      {{ modules.buttons_wrapper(item.buttons, { alignment: { horizontal_align: alignment } }) }}
+    {% elif item.utility_type == "site-search" %}
+      {{ modules.search(item, item.search_strings, module.styles.search, module.styles.predictive_results) }}
+    {% elif item.utility_type == 'language-switcher' %}
+      {% if content.translated_content.values()|selectattr('published')|length || is_listing_view && group.translations %}
+        <button type="button" class="lwt-language-switcher" aria-label="{{ item.button_label }}">
+          <span class="lwt-language-switcher__label">
+            {% if item.label_display == 'display-name' %}
+              {{ locale_name(locale|replace('_','-')|lower) }}
+            {% elif item.label_display == 'locale' %}
+              {{ locale|replace('_',' ')|upper }}
+            {% elif item.label_display == 'icon' %}
+              {{ modules.icon(item.switcher_icon) }}
+            {% endif %}
+
+            {% if item.label_display != 'icon' %}
+              {{ components.inline_svg('chevron-down', 'lwt-language-switch__label-arrow') }}
+            {% endif %}
+          </span>
+
+          {% language_switcher display_mode='{{ item.display_mode }}', no_wrapper=true %}
+        </button
+      {% endif %}
+    {% elif item.utility_type == "link-list" %}
+      <ul class="lwt-utility--link-list {{ 'lwt-horizontal-list lwt-horizontal-list--'~item.layout.divider }}" style="--gap: {{ item.layout.spacing }}px;">
+        {% for link in item.links %}
+          <li>
+            {% set attrs = {} %}
+            {% if link.link.url.href == content.absolute_url %}
+              {% do attrs.update({ 'aria-current': 'page' }) %}
+            {% endif %}
+
+            {% if link.link.url.href %}
+              {{ fields.link_field(link.link, modules.icon(link.icon, 'lwt-utility--link-list__icon') ~ link.text, "", attrs) }}
+            {% else %}
+              {{ link.text }}
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% elif item.utility_type == "skip-link" %}
+      <a href="{{ item.skip_link.anchor }}" class="skip-link">{{ item.skip_link.link_text }}</a>
+    {% elif item.utility_type == "listing-search" %}
+      {{ modules.listing_search(item, item.listing_search_strings, module.styles.listing_search) }}
+    {% endif %}
+  {% endfor %}
+{% endcall %}

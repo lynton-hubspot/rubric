@@ -1,0 +1,156 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: "../../assets/screenshots/templates/registration.png"
+  label: "Registration"
+-->
+
+{% module
+  'page_settings'
+  path="../modules/Page Settings",
+  label="Page Settings",
+  export_to_template_context=True,
+  header='landing',
+  header_landing='header-landing-1'
+%}
+
+{% extends '../partials/base.html' %}
+
+{% block body %}
+  {% dnd_area "rubric_registration_3" %}
+    {% include_dnd_partial path='../sections/hero-registration.html' %}
+
+    {# LOGOS #}
+    {% dnd_section
+      max_width={{ theme.global.max_width_wide}},
+      background_color={{ theme.global.colors.backgrounds.light.color }},
+      padding={
+        'top': theme.global.spacing.sections / 2,
+        'bottom': theme.global.spacing.sections / 2
+      }
+    %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Text",
+            visible_elements=['eyebrow'],
+            eyebrow='SOME TRUSTED LOGOS',
+            styles={
+              "module": {
+                "spacing": {
+                  "desktop": {
+                    "padding": {
+                      "bottom": {
+                        "value": theme.global.spacing.rows,
+                        "units": "px"
+                      },
+                    }
+                  }
+                }
+              },
+              "alignment": {
+                "desktop": {
+                  "text_align": "CENTER"
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Logos",
+            content_type="logo-grid",
+            styles={
+              "module": {
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/text-intro.html' %}
+    {% include_dnd_partial path='../sections/featured-items-callout.html' %}
+    {% include_dnd_partial path='../sections/text-informational.html' %}
+
+    {# PRICING #}
+    {% dnd_section background_color="{{ theme.global.colors.backgrounds.light.color }}" %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../modules/Text",
+            visible_elements=['heading','body-text'],
+            heading="Pricing Plans",
+            semantic_heading_level=2,
+            style_heading_level=2,
+            text="<p>Lorem Ipsum Dolor Sit Amet Consetetur Sadipscing Elitr</p>",
+            styles={
+              "module": {
+                "spacing": {
+                  "desktop": {
+                    "padding": {
+                      "bottom": {
+                        "value": theme.global.spacing.rows * 2,
+                        "units": "px"
+                      }
+                    }
+                  }
+                }
+              },
+              "alignment": {
+                "desktop": {
+                  "text_align": "CENTER"
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+
+        {% dnd_row %}
+          {% dnd_module path="../modules/Pricing"
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {# GRID GALLERY #}
+    {% dnd_section max_width=1920, padding={'top': 50, 'bottom': 0} %}
+      {% dnd_column %}
+        {% dnd_row %}
+          {% dnd_module path="../modules/Media"
+            media_type="image",
+            image_content_type="image-grid"
+          %}{% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/quotes-single-text.html' %}
+    {% include_dnd_partial path='../sections/frequently-asked-questions.html' %}
+
+    {# CALL TO ACTION #}
+    {% dnd_section max_width={{ theme.global.max_width_wide }} %}
+      {% dnd_module path="../modules/Call to Action"
+        heading="Ready To Get Started?",
+        buttons=[
+          {
+            "style": "button button--tertiary",
+            "button_type": "anchor",
+            "text": "Yep! I'm Ready",
+            "anchor": "#registration-form"
+          }
+        ]
+      %}{% end_dnd_module %}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+{% endblock body %}

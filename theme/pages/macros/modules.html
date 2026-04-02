@@ -1,0 +1,952 @@
+{#
+  These macros should generate complex modules made up of multiple components.
+  One-off modules can live in the individual module.html, but anything that's
+  repeated should be made into a macro here.
+#}
+
+{% import './fields.html' as fields %}
+{% import './components.html' as components %}
+{% import './styles.html' as styles %}
+
+{#
+  Render the standard section wrapper. This should be used by most modules to include advanced options and dark mode.
+#}
+{% macro module_wrapper(settings, additional_classes, attrs = {}, animation = true) %}
+  {# --- STYLES --- #}
+  {% set module_styles = settings.styles.module %}
+
+  {%- call styles.block() -%}
+    {% if settings.advanced.custom_styles %}
+      {{ module.advanced.custom_styles }}
+    {% endif %}
+
+    {{ attr.scope }} .lwt-module {
+      {{ styles.box_style(module_styles, 'module') }}
+      {{ styles.variable(module_styles.max_width, module_styles.max_width~"px", "module-max-width") }}
+
+      {% for breakpoint in styles.breakpoints %}
+        {{ styles.spacing(module_styles.spacing[breakpoint], 'module-'~breakpoint, false) }}
+      {% endfor %}
+    }
+  {%- endcall -%}
+
+  {# --- CLASSES --- #}
+  {% set classes = ['lwt-module'] %}
+
+  {% if module.styles.dark_mode %}
+    {% do classes.append('lwt-mode--dark') %}
+  {% else %}
+    {% do classes.append('lwt-mode--base') %}
+  {% endif %}
+
+  {% for breakpoint in styles.breakpoints %}
+    {% if module_styles.alignment[breakpoint].horizontal_align %}
+      {% do classes.append('lwt-align') %}
+      {% do classes.append('lwt-align__'~breakpoint~'--'~module_styles.alignment[breakpoint].horizontal_align|lower) %}
+    {% endif %}
+
+    {% set text_alignment = settings.styles.alignment[breakpoint].text_align || settings.styles.text.alignment[breakpoint].text_align %}
+
+    {% if text_alignment %}
+      {% do classes.append('lwt-text-align__'~breakpoint~'--'~text_alignment|lower) %}
+    {% endif %}
+  {% endfor %}
+
+  {% if animation && module_styles.animation != "none" %}
+    {% do classes.append("lwt-animate-on-scroll") %}
+    {% do classes.append("lwt-"~module_styles.animation) %}
+  {% endif %}
+
+  <div
+    id="{{ settings.advanced.identifier or name }}"
+    class="
+      {{ classes|join(' ') }}
+      {{ additional_classes|join(' ') if additional_classes is iterable else additional_classes }}
+      {{ settings.advanced.custom_classes }}
+    "
+    {{ attrs|xmlattr }}
+  >
+    {{ caller() }}
+  </div>
+{% endmacro %}
+
+{# Render a set of text fields #}
+{% macro theme_text(text, args = {}, timeline = false) %}
+  {% if (text.visible_elements is containing "eyebrow" and text.eyebrow)
+    or (text.visible_elements is containing "heading" and text.heading)
+    or (text.visible_elements is containing "subheading" and text.subheading)
+    or (text.visible_elements is containing "body-text" and text.text)
+  %}
+    {# --- STYLES --- #}
+    {% set list_type = "bullet" %}
+    {% if text.text is string_containing "<ol>" %}
+      {% set list_type = "number" %}
+    {% endif %}
+    {% if text.lists_icon %}
+      {% set list_type = "icon" %}
+    {% endif %}
+
+    {%- call styles.block() -%}
+      {{ args.scope }} .lwt-text {
+        {{ styles.typography(args.styles.eyebrow, 'eyebrow') }} 
+        {{ styles.typography(args.styles.heading, 'heading') }}
+        {{ styles.typography(args.styles.subheading, 'subheading') }}
+        {{ styles.typography(args.styles.text, 'base') }}
+        {{ styles.list_styles(args.styles.lists, list_type) }}
+      }
+    {% endcall %}
+
+    {# --- CLASSES --- #}
+    {% set classes = ['lwt-text', args.classes] %}
+
+    {% if text.text_size && text.text_size != "normal" %}
+      {% do classes.append('lwt-text--'~text.text_size) %}
+    {% endif %}
+
+    {% if text.lists_icon %}
+      {% do classes.append('lwt-lists--icon') %}
+    {% endif %}
+
+    {% set text_alignment = args.styles.alignment %}
+    {% for breakpoint in styles.breakpoints %}
+      {% if text_alignment[breakpoint].text_align %}
+        {% do classes.append('lwt-text-align__'~breakpoint~'--'~text_alignment[breakpoint].text_align|lower) %}
+      {% endif %}
+    {% endfor %}
+
+    {# --- ATTRIBUTES --- #}
+    {% set variables = [] %}
+
+    {% for breakpoint in styles.breakpoints %}
+      {% if text.lists_columns %}
+        {% set field = "lists_column_count_"~breakpoint %}
+        {% set column_count = text[field] %}
+
+        {% if column_count %}
+          {% do variables.append("--lists-column-"~breakpoint~":"~column_count) %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+
+    <div class="{{ classes|join(' ') }}" style="{{ variables|join(';') }}">
+      {% if text.visible_elements is containing "eyebrow" && text.eyebrow %}
+        <p class="eyebrow">{{ text.eyebrow }}</p>
+      {% endif %}
+
+      {% if timeline %}<div class="lwt-timeline__details">{% endif %}
+        {% if args.slots.in_heading %}<div class="lwt-text__heading-wrapper">{% endif %}
+          {% if text.visible_elements is containing "heading" && text.heading %}
+            {#
+              Note that there need to be fields for both semantic and style heading levels.
+              This allows the author to easily separate those concerns.
+            #}
+            <h{{ text.semantic_heading_level }}
+              class="lwt-text__heading h{{ text.style_heading_level }}"
+            >
+              {% set heading_text = text.heading|replace('\n', '<br>') %}
+              {% if text.add_heading_link && text.heading_link.url.href %}
+                {{ fields.link_field(text.heading_link, heading_text) }}
+              {% else %}
+                {{ heading_text }}
+              {% endif %}
+            </h{{ text.semantic_heading_level }}>
+          {% endif %}
+        {% if args.slots.in_heading %}{{ args.slots.in_heading }}</div>{% endif %}
+
+        {% if text.visible_elements is containing "subheading" && text.subheading %}
+          <div class="subheading">
+            {{ text.subheading }}
+          </div>
+        {% endif %}
+
+        {% if text.visible_elements is containing "body-text" && text.text %}
+          {{ text.text }}
+        {% endif %}
+      {% if timeline %}</div>{% endif %}
+    </div>
+  {% endif %}
+{% endmacro %}
+
+{#
+  Render an image, a video modal, or a form with a special wrapper. Images and
+  videos also have the option to add a caption. Settings to note:
+  - splide: If this is in the context of a Splide slider, set this to true.
+  - style_scope: A CSS selector, useful for when there are multiple theme_media
+    calls in a module.
+#}
+{% macro theme_media(media, args = {}, type = module.media_type, form_type = false) %}
+  {%- set settings = {
+    class: "",
+    styles: {},
+    embed_id: name ~ "-media",
+    splide: false,
+    element: "figure",
+    style_scope: "",
+    animation: "none",
+    dark_mode: false,
+    id_suffix: ""
+  } -%}
+  {%- do settings.update(args) -%}
+
+  {# -- CLASSES -- #}
+  {% set media_classes = [
+    "lwt-media",
+    "lwt-media--" ~ type,
+    settings.class
+  ] %}
+
+  {%- if settings.dark_mode -%}
+    {% do media_classes.append('lwt-mode--dark') %}
+  {%- else -%}
+    {% do media_classes.append('lwt-mode--base') %}
+  {%- endif -%}
+
+  {% if type == 'form' %}
+    {% if media.form_layout.single_line_form %}
+      {% do media_classes.append('lwt-media--form--single-line') %}
+    {% endif %}
+
+    {% if media.form_layout.inset_labels %}
+      {% do media_classes.append('lwt-media--form--inset-labels') %}
+    {% endif %}
+
+    {% if media.form_layout.button_position %}
+      {% do media_classes.append('lwt-media--form--button-'~media.form_layout.button_position) %}
+    {% endif %}
+
+    {% if media.form_layout.multistep %}
+      {% do media_classes.append('lwt-media--form-multistep') %}
+      {% do media_classes.append('lwt-media--form-multistep--form-added') if media.hs_form.form_id %}
+    {% endif %}
+
+    {% if media.styles.form.submit_button.text.arrow %}
+      {% do media_classes.append('lwt-media--form-button-arrow') %}
+    {% endif %}
+  {% endif %}
+
+  {% if settings.animation != "none" %}
+    {% do media_classes.append("lwt-animate-on-scroll") %}
+    {% do media_classes.append("lwt-"~settings.animation) %}
+  {% endif %}
+
+  {# --- STYLES --- #}
+  {%- set video_styles = settings.styles.video -%}
+  {%- set image_styles = settings.styles.image -%}
+  {%- set form_styles = settings.styles.form -%}
+
+  {%- call styles.block() -%}
+    .lwt-media {
+      {% if type == 'video' %}
+        {{ styles.variable(video_styles.play.size, video_styles.play.size~"px", 'play-size') }}
+        {{ styles.variable(video_styles.play.color.color, video_styles.play.color.css, 'play-color') }}
+      {% endif %}
+
+      {%- if type == 'video' or type == 'image' -%}
+        {{ styles.box_style(settings.styles.image, 'image') }}
+      {%- endif -%}
+
+      {%- if type == 'form' -%}
+        {%- set form_style = settings.styles.form -%}
+        {%- set multistep = form_style.multistep -%}
+        {%- set typography_types = [
+          {"font": multistep.steps_label, "slug": "step-label"},
+          {"font": form_style.fields.field_label, "slug": "label"},
+          {"font": form_style.fields.help_text, "slug": "help"},
+          {"font": form_style.fields.input_text, "slug": "input"},
+          {"font": form_style.fields.input_placeholder, "slug": "placeholder"},
+          {"font": form_style.legal, "slug": "legal"},
+          {"font": form_style.errors, "slug": "error"},
+          {"font": form_style.file_upload.text, "slug": "upload"},
+          {"font": form_style.submit_button.text, "slug": "button"}
+        ] -%}
+        {%- for type in typography_types -%}
+          {{ styles.typography(type.font, type.slug) }}
+        {%- endfor -%}
+        {%- set box_types = [
+          {"box": form_style, "slug": "form"},
+          {"box": form_style.fields, "slug": "field"},
+          {"box": form_style.file_upload, "slug": "upload"},
+          {"box": form_style.choice, "slug": "input-choice"},
+          {"box": form_style.submit_button, "slug": "button"}
+        ] -%}
+        {%- for type in box_types -%}
+          {{ styles.box_style(type.box, type.slug) }}
+        {%- endfor -%}
+        {{ styles.variable(multistep.line.color.color, multistep.line.color.css, 'progress-color') }}
+        {{ styles.variable(multistep.line.height, multistep.line.height~'px', 'progress-height') }}
+        {{ styles.variable(multistep.steps_dot.size, multistep.steps_dot.size~'px', 'step-size') }}
+        {{ styles.variable(multistep.steps_dot.radius, multistep.steps_dot.radius~'px', 'step-radius') }}
+        {{ styles.variable(multistep.steps_dot.background_color_current.color, multistep.steps_dot.background_color_current.css, 'step-color') }}
+        {{ styles.borders(multistep.steps_dot.border_current, 'step') }}
+        {{ styles.variable(multistep.steps_dot.background_color_next.color, multistep.steps_dot.background_color_next.css, 'step-next-color') }}
+        {{ styles.borders(multistep.steps_dot.border_next, 'step-next') }}
+        {{ styles.variable(form_style.single.height, form_style.single.height~'px', 'input-single-height') }}
+        {{ styles.variable(form_style.multiline.height, form_style.multiline.height~'px', 'input-multi-height') }}
+        {{ styles.variable(form_style.choice.height, form_style.choice.height~'px', 'input-choice-height') }}
+        {{ styles.variable(form_style.legal.choice_height, form_style.legal.choice_height~'px', 'input-choice-legal-height') }}
+        {{ styles.variable(form_style.select_arrow.size, form_style.select_arrow.size~'px', 'dropdown-arrow-size') }}
+        {{ styles.variable(form_style.select_arrow.color.color, form_style.select_arrow.color.css, 'dropdown-arrow-color') }}
+        {{ styles.variable(form_style.select_arrow.color.color, form_style.select_arrow.color.css, 'dropdown-arrow-color') }}
+        {{ styles.variable(form_style.submit_button.text.arrow_color.color, form_style.submit_button.text.arrow_color.css, 'button-arrow-color') }}
+        {{ styles.variable(form_style.submit_button.text.arrow_color_hover.color, form_style.submit_button.text.arrow_color_hover.css, 'button-arrow-color-hover') }}
+      {%- endif -%}
+    }
+
+    {% if type == 'video' %}
+      .lwt-module.dialog-wrapper {
+        {{ styles.variable(video_styles.width, video_styles.width~"px", 'dialog-width') }}
+        {{ styles.variable(video_styles.overlay_background.color, video_styles.overlay_background.css, 'overlay-background') }}
+        {{ styles.typography(video_styles.description.font, 'base') }}
+        {{ styles.variable(video_styles.description.links.color.color, video_styles.description.links.color.css, 'hyperlink-color') }}
+        {{ styles.variable(video_styles.description.links.color_hover.color, video_styles.description.links.color_hover.css, 'hyperlink-hover-color') }}
+        {{ styles.spacing(video_styles.description.padding, 'video-description') }}
+        {{ styles.background_color(video_styles.description, 'dialog') }}
+        {{ styles.variable(video_styles.close.size, video_styles.close.size~"px", 'close-size') }}
+        {{ styles.variable(video_styles.close.color.color, video_styles.close.color.css, 'close-color') }}
+        {{ styles.variable(video_styles.close.color_hover.color, video_styles.close.color_hover.css, 'close-hover') }}
+      }
+    {% endif %}
+  {%- endcall -%}
+
+  <{{ settings.element }}
+    class="{{ media_classes|join(' ') }}"
+    {% if media.form_layout.multistep %}data-set="{{ name }}"{% endif %}
+  >
+    <div class="lwt-media__media">
+      {# Image embed with optional link. #}
+      {% if type == 'image' %}
+        {% if media.image_link.url.href %}
+          {{ fields.link_field(media.image_link, fields.image_field(media.image, {
+            splide: settings.splide,
+            class: 'lwt-media__image'
+          })) }}
+        {% else %}
+          {{ fields.image_field(media.image, {
+            splide: settings.splide,
+            class: 'lwt-media__image'
+          }) }}
+        {% endif %}
+
+      {# Video preview image. #}
+      {% elif type == 'video' %}
+        {% call video_modal_button(settings.embed_id~'-'~settings.id_suffix, true) %}
+          {{ fields.image_field(media.video_image, {
+            splide: settings.splide,
+            class: 'lwt-media__image'
+          }) }}
+          {{ components.inline_svg('play-button') }}
+        {% endcall %}
+
+      {# Form element. #}
+      {% elif type == 'form' %}
+        {% if media.form_layout.multistep %}
+          <div class="form-multistep-progress">
+            <div class="form-multistep-progress__wrapper tabs" role="tablist" tabindex="0">
+            </div>
+          </div>
+
+          <script>
+            window.multistepFormStrings = window.multistepFormStrings || {};
+            window.multistepFormStrings[{{ name|tojson }}] = {
+              id: {{ name|tojson }},
+              form_id: {{ media.hs_form.form_id|tojson }},
+              stepText: {{ media.form_strings.step_text|tojson || "Step %" }},
+              finishText: {{ media.form_strings.finish_text|tojson || "Finish" }},
+              nextButtonText: {{ media.form_strings.next_button_text|tojson || "Continue" }}
+            }
+          </script>
+        {% endif %}
+
+        {% if form_type == 'system' %}
+          {{ caller() }}
+        {% else %}
+          {{ theme_text(media.form_heading, {
+            styles: settings.styles.form.heading,
+            style_scope: settings.style_scope ~ " .lwt-media--form"
+          }) }}
+          {{ fields.form_field(media, settings.embed_id) }}
+        {% endif %}
+      {% endif %}
+    </div>
+
+    {# Add a caption, if there is one. #}
+    {% if type != 'form' %}
+      {% set caption_classes = 'lwt-media__caption' %}
+
+      {% if settings.caption_styles.overlap %}
+        {% set caption_classes = caption_classes ~ ' lwt-media__caption--overlap' %}
+      {% endif %}
+
+      {{ theme_text(media.caption, {
+        classes: 'lwt-caption'
+      }) }}
+    {% endif %}
+  </{{ settings.element }}>
+
+  {# Render the video modal outside the main element. #}
+  {% if type == 'video' %}
+    {{ video_modal(media.video, settings.embed_id~'-'~settings.id_suffix, settings.styles.video) }}
+  {% endif %}
+{% endmacro %}
+
+{# Render a group of theme button links/CTAs and handle alignment. #}
+{% macro buttons_wrapper(buttons, module_styles = {}, full = false, row = true) %}
+  {% set classes = [
+    'buttons-wrapper'
+  ] %}
+
+  {% for breakpoint in styles.breakpoints %}
+    {% if module_styles.alignment[breakpoint].text_align %}
+      {% do classes.append('lwt-align') %}
+      {% do classes.append('lwt-align__'~breakpoint~'--'~module_styles.alignment[breakpoint].text_align|lower) %}
+    {% endif %}
+  {% endfor %}
+
+  {% if full %}
+    {% do classes.append('buttons-wrapper--full-width') %}
+  {% endif %}
+  {% unless row %}
+    {% do classes.append('buttons-wrapper--column') %}
+  {% endunless %}
+
+  {% if type(buttons) != "list" %}
+    {% set buttons = [buttons] %}
+  {% endif %}
+
+  <div class="{{ classes|join(' ') }}">
+    {% for button in buttons %}
+      {% set button_class = button.style %}
+      {% if button.narrow %}
+        {% set button_class = button_class ~ ' button--narrow' %}
+      {% endif %}
+
+      {% if button.arrow %}
+        {% set button_class = button_class ~ ' button--arrow' %}
+      {% endif %}
+
+      {% if button.button_type == 'cta' %}
+        {{ cta(button.cta) }}
+      {% elif button.button_type == 'video' %}
+        {% call video_modal_button(name~'-'~loop.index, false, button_class) %}
+          {{ button.text }}
+          {{ components.inline_svg('play') }}
+        {% endcall %}
+
+        {{ video_modal(button, name~'-'~loop.index) }}
+      {% elif button.button_type == 'anchor' %}
+        {% set link = {
+          "url": {
+            "href": button.anchor
+          }
+        } %}
+
+        {{ fields.link_field(link, button.text, button_class) }}
+      {% else %}
+        {{ fields.link_field(button.link, button.text, button_class) }}
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endmacro %}
+
+{#
+  Render a video modal using the modal_dialog component. The video should
+  be an embed field, and you can add a video_description as well.
+  This should be used in conjunction with the video_modal_button macro below.
+#}
+{% macro video_modal(video, embed_id, args) %}
+  {% set video_label = video.video.source_type == 'oembed' %}
+
+  {% call components.modal_dialog({
+    modal_id: embed_id,
+    label: 'Video Player',
+    close_label: 'Close Video Player'
+  }) %}
+    <figure class="lwt-video-embed">
+      <template class="lwt-video-embed__embed">
+        {% if video.video.source_type == 'oembed' %}
+          {{ video.video.oembed_response.html }}
+        {% elif video.video.source_type == 'html' %}
+          {{ video.video.embed_html }}
+        {% endif %}
+      </template>
+      <div class="hs-responsive-embed lwt-video-embed__screen"></div>
+
+      {% if video.description %}
+        <figcaption class="lwt-video-embed__description lwt-text {% if args.description.alignment.text_align %}lwt-text-align--{{ args.description.alignment.text_align|lower }}{% endif %}">
+          {{ video.description }}
+        </figcaption>
+      {% endif %}
+    </figure>
+  {% endcall %}
+{% endmacro %}
+
+{# Render the trigger button for a video_modal. #}
+{% macro video_modal_button(embed_id, thumbnail = false, additional_classes = "") %}
+  <button aria-controls="{{ embed_id }}"
+    class="lwt-video__modal-control {{ 'lwt-video__thumbnail' if thumbnail }} {{ additional_classes }}"
+    aria-label="Open video in dialog window.">
+    {{ caller() }}
+  </button>
+{% endmacro %}
+
+{# Render breadcrumbs given a list of links, including setting aria-current. #}
+{% macro breadcrumbs(items, alignment = "left") %}
+  <ol class="breadcrumbs breadcrumbs--align-{{ alignment }}">
+    {% for item in items %}
+      <li>
+        {% set attrs = {} %}
+        {% if item.link.url.href == content.absolute_url %}
+          {% do attrs.update({ 'aria-current': 'page' }) %}
+        {% endif %}
+        {{ fields.link_field(item.link, item.breadcrumb_label, "", attrs) }}
+      </li>
+    {% endfor %}
+  </ol>
+{% endmacro %}
+
+{# Render a little bio for a person, such as a post author. #}
+{% macro person(person, additional_classes = "", element = "aside", heading_element = "h2") %}
+  <{{ element }} class="person {{ additional_classes }}">
+    {% if person.portrait.src %}
+      <div class="person__portrait">
+        {{ fields.image_field(person.portrait, {
+          width: 100,
+          class: "person__portrait"
+        }) }}
+      </div>
+    {% endif %}
+
+    <div class="person__details">
+      <{{ heading_element }} class="person__name">
+        {{ person.person_name }}
+        {% if person.person_title %}
+          | <span class="person__title">{{ person.person_title }}</span>
+        {% endif %}
+      </{{ heading_element }}>
+
+      {{ person.bio }}
+    </div>
+  </{{ element }}>
+{% endmacro %}
+
+{% macro icon(group, icon_classes) %}
+  {% if (group.fontawesome_icon.name || group.image_icon.src) && group.icon_type != "none" %}
+    {% set icon_styles = "" %}
+    {% if group.icon_type == "fontawesome" %}
+      {% if group.icon_color.color %}
+        {% set icon_styles = icon_styles + "--icon-color:"~fields.color_field(group.icon_color)~";" %}
+      {% endif %}
+      {% if group.icon_size %}
+        {% set icon_styles = icon_styles + "--icon-size:"~group.icon_size~"px;" %}
+      {% endif %}
+    {% else %}
+      {% if group.image_icon.src %}
+        {% set icon_styles = icon_styles + "--icon-size:"~group.image_icon.width~"px;" %}
+      {% endif %}
+    {% endif %}
+
+    <div class="lwt-icon {{ icon_classes|join(' ') }}" style="{{ icon_styles }}">
+      {% if group.icon_type == "fontawesome" %}
+        {{ fields.icon_field(group.fontawesome_icon) }}
+      {% else %}
+        {{ fields.image_field(group.image_icon, args = {}) }}
+      {% endif %}
+    </div>
+  {% endif %}
+{% endmacro %}
+
+{% macro listing_search(group, strings, search_styles) %}
+  {% call styles.block() %}
+    .lwt-search--listing {
+      {{ styles.box_style(search_styles, 'search') }}
+      {{ styles.typography(search_styles.placeholder, 'placeholder') }}
+      {{ styles.typography(search_styles.input, 'input') }}
+      {{ styles.icon_styles(search_styles.toggle_icon, 'search-toggle') }}
+      {{ styles.icon_styles(search_styles.close_icon, 'search-close') }}
+      {{ styles.icon_styles(search_styles.submit_icon, 'search') }}
+      {{ styles.box_style(search_styles.filter_dropdown, 'filter-select') }}
+      {{ styles.typography(search_styles.filter_dropdown, 'filter-select') }}
+      {{ styles.variable(search_styles.filter_dropdown.filter_option_active.color, search_styles.filter_dropdown.filter_option_active.css, 'filter-option-active') }}
+      {{ styles.variable(search_styles.filter_dropdown.filter_option_focus.color, search_styles.filter_dropdown.filter_option_focus.css, 'filter-option-focus') }}
+    }
+  {% endcall %}
+
+  {% if group.include_search_bar && group.include_filters %}
+    {% set columns = group.filters|length + 1 %}
+  {% elif group.include_filters %}
+    {% set columns = group.filters|length %}
+  {% else %}
+    {% set columns = 1 %}
+  {% endif %}
+
+  <div class="lwt-search lwt-search--{{ search_styles.search_type || 'bar' }} lwt-search--listing {% unless search_styles.search_type == "bar" %}lwt-mode--base{% endunless %}" style="--search-listing-columns: {{ columns }};">
+    {% if search_styles.search_type == "toggle" || search_styles.search_type == "toggle-overlay" %}
+      <label
+        for="search-toggle-{{ name }}"
+        class="lwt-search__toggle">
+        <span class="screen-reader-text">
+          {{ strings.search_toggle }}
+        </span>
+      </label>
+
+      <input
+        id="search-toggle-{{ name }}"
+        type="checkbox"
+        class="lwt-search__toggle-input screen-reader-text"
+        tabindex="-1"
+      />
+
+      <span class="lwt-search__toggle-icon lwt-search__icon">
+        {{ components.inline_svg('search','lwt-search__icon-search') }}
+        {% unless search_styles.search_type == "toggle-overlay" %}
+          {{ components.inline_svg('close','lwt-search__icon-close') }}
+        {% endunless %}
+      </span>
+    {% endif %}
+
+    <form class="lwt-search__form" method="get" action="{{ group.listing_link.href }}">
+      <div class="lwt-search--listing__fields">
+        {% if group.include_filters %}
+          {% for filter in group.filters %}
+            {% if filter.filter_type == "date" %}
+              {% set date_type = filter.date_type == "month" ? "month" : "date" %}
+              <input type="text" name="{{ filter.filter_name }}" 
+                placeholder="{{ filter.filter_placeholder }}" class="lwt-search__form-input hs-input lwt-date-input"
+                {% if filter.min %}min="{{ filter.min }}"{% endif %}
+                {% if filter.max %}max="{{ filter.max }}"{% endif %}
+                onfocus="(this.type='{{ date_type }}')"
+                onblur="(this.type='text')"
+              >
+            {% else %}
+              <button type="button" class="lwt-select-nav__toggle {% if filter.make_multiselect %}lwt-select-nav__toggle--multiple{% endif %} lwt-search__form-input" aria-haspopup="true" aria-expanded="false" aria-controls="{{ name }}-{{ filter.filter_name }}" role="listbox">
+                {% if filter.make_multiselect %}{% set select_type = "checkbox" %}{% else %}{% set select_type = "radio" %}{% endif %}
+                <label class="lwt-select-nav__label" for="{{ filter.filter_name }}">
+                  <span class="lwt-select-nav__label-text">
+                    <span>{{ filter.filter_placeholder }}</span>
+                    <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="inherit" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-down">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+
+                  <div class="lwt-select-nav__options">
+                    <ul id="{{ name }}-{{ filter.filter_name }}" role="group">
+                      {% if filter.filter_type == "hubdb-column" %}
+                        {% set table_info = hubdb_table_column(filter.hubdb_table, filter.filter_name) %}
+                        {% for option in table_info.options %}
+                          <li class="lwt-select-nav__option" role="option">
+                            <label for="{{ name }}-{{ filter.filter_name }}-filter-{{ loop.index }}">
+                              <input type="{{ select_type }}" id="{{ name }}-{{ filter.filter_name }}-filter-{{ loop.index }}" name="{{ filter.filter_name }}" value="{{ option.label }}">
+                              <span>{{ option.label }}</span>
+                            </label>
+                          </li>
+                        {% endfor %}
+                      {% elif filter.filter_type == "blog-tags" %}
+                        {% for tag in filter.blog_tag_filter_options %}
+                          <li class="lwt-select-nav__option" role="option">
+                            <label for="{{ name }}-tags-filter-{{ loop.index }}">
+                              <input type="{{ select_type }}" id="{{ name }}-tags-filter-{{ loop.index }}" name="tags" value="{{ tag }}">
+                              <span>{{ tag }}</span>
+                            </label>
+                          </li>
+                        {% endfor %}
+                      {% else %}
+                        {% for option in filter.filter_options %}
+                          <li class="lwt-select-nav__option" role="option">
+                            <label for="{{ name }}-{{ filter.filter_name }}-filter-{{ loop.index }}">
+                              <input type="{{ select_type }}" id="{{ name }}-{{ filter.filter_name }}-filter-{{ loop.index }}" name="{{ filter.filter_name }}" value="{{ option }}">
+                              <span>{{ option }}</span>
+                            </label>
+                          </li>
+                        {% endfor %}
+                      {% endif %}
+                    </ul>
+                  </div>
+                </label>
+              </button>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+
+        {% if group.include_search_bar %}
+          <label class="lwt-search__form-inner" role="search">
+            <span class="screen-reader-text">{{ strings.search_label }}</span>
+
+            <input
+              type="search"
+              class="lwt-search__form-input"
+              value=""
+              name="search"
+              placeholder="{{ strings.search_placeholder }}"
+            >
+          </label>
+        {% endif %}
+      </div>
+
+      <button class="lwt-search__form-submit lwt-mode--base" type="submit" {% if group.open_in_new_tab %}formtarget="_blank"{% endif %}>
+        <span class="screen-reader-text">{{ strings.search_submit}}</span>
+
+        <span class="lwt-search__icon">
+          {{ components.inline_svg('search','lwt-search__icon-search') }}
+        </span>
+      </button>
+
+      {% if search_styles.search_type == "toggle-overlay" %}
+        <button class="lwt-search__form-close lwt-mode--base">
+          <span class="screen-reader-text">{{ strings.search_close }}</span>
+
+          <span class="lwt-close__icon">
+            {{ components.inline_svg('close','lwt-close__icon-close') }}
+          </span>
+        </button>
+      {% endif %}
+    </form>
+  </div>
+{% endmacro %}
+
+{% macro search(group, strings, search_styles, predictive_styles) %}
+  {% call styles.block() %}
+    .lwt-search--site {
+      {{ styles.box_style(search_styles, 'search') }}
+      {{ styles.typography(search_styles.placeholder, 'placeholder') }}
+      {{ styles.typography(search_styles.input, 'input') }}
+      {{ styles.icon_styles(search_styles.toggle_icon, 'search-toggle') }}
+      {{ styles.icon_styles(search_styles.close_icon, 'search-close') }}
+      {{ styles.icon_styles(search_styles.submit_icon, 'search') }}
+      {{ styles.box_style(predictive_styles, 'predictive') }}
+      {{ styles.typography(predictive_styles.predictive_results_title, 'predictive-title') }}
+      {{ styles.typography(predictive_styles.predictive_results_description, 'predictive-description') }}
+      {{ styles.typography(predictive_styles.predictive_results_tags, 'predictive-tags') }}
+      {{ styles.box_style(predictive_styles.predictive_results_image, 'predictive-image') }}
+      {{ styles.variable(predictive_styles.predictive_results_image.image_width, predictive_styles.predictive_results_image.image_width~"px", 'predictive-image-width') }}
+      {{ styles.variable(predictive_styles.predictive_results_image.image_height, predictive_styles.predictive_results_image.image_height~"px", 'predictive-image-height') }}
+      {{ styles.variable(predictive_styles.predictive_results_scrollbar.scrollbar_width, predictive_styles.predictive_results_scrollbar.scrollbar_width, 'predictive-scrollbar-width') }}
+      {{ styles.variable(predictive_styles.predictive_results_scrollbar.scrollbar_background_color.color, predictive_styles.predictive_results_scrollbar.scrollbar_background_color.css, 'predictive-scrollbar-background-color') }}
+      {{ styles.variable(predictive_styles.predictive_results_scrollbar.scrollbar_foreground_color.color, predictive_styles.predictive_results_scrollbar.scrollbar_foreground_color.css, 'predictive-scrollbar-foreground-color') }}
+      {{ styles.variable(group.predictive_layout.image_spacing, group.predictive_layout.image_spacing~"px", 'predictive-image-spacing') }}
+      {{ styles.variable(group.predictive_layout.spacing, group.predictive_layout.spacing~"px", 'predictive-tags-spacing') }}
+      {{ styles.variable(group.predictive_layout.align, group.predictive_layout.align, 'predictive-align') }}
+      {{ styles.variable(group.predictive_layout.justify, group.predictive_layout.justify, 'predictive-justify') }}
+    }
+  {% endcall %}
+
+  <div class="lwt-search lwt-search--site lwt-search--{{ search_styles.search_type || 'bar' }}">
+    {% set search_page = group.path_id ? content_by_id(group.path_id).absolute_url : site_settings.content_search_results_page_path %}
+
+    {% unless (search_page is string_containing "//") %}
+      {% set search_page = "/" ~ search_page %}
+    {% endunless %}
+
+    {% set search_page = search_page|regex_replace("http:", "") %}
+
+    {% if search_styles.search_type == "toggle" || search_styles.search_type == "toggle-overlay" %}
+      <label
+        for="search-toggle-{{ name }}"
+        class="lwt-search__toggle">
+        <span class="screen-reader-text">
+          {{ strings.search_toggle }}
+        </span>
+      </label>
+
+      <input
+        id="search-toggle-{{ name }}"
+        type="checkbox"
+        class="lwt-search__toggle-input screen-reader-text"
+        tabindex="-1"
+      />
+
+      <span class="lwt-search__toggle-icon lwt-search__icon">
+        {{ components.inline_svg('search','lwt-search__icon-search') }}
+        {% unless search_styles.search_type == "toggle-overlay" %}
+          {{ components.inline_svg('close','lwt-search__icon-close') }}
+        {% endunless %}
+      </span>
+    {% endif %}
+
+    <form class="lwt-search__form"
+          data-header-search="true"
+          action="{{ search_page }}"
+    >
+      <label class="lwt-search__form-inner {% unless search_styles.search_type == "bar" %}lwt-mode--base{% endunless %}" role="search">
+        <span class="screen-reader-text">{{ strings.search_label }}</span>
+
+        <input
+          type="search"
+          class="lwt-search__form-input"
+          value="{{ request.query_dict.term|escape }}"
+          name="term"
+          placeholder="{{ strings.search_placeholder }}"
+        >
+      </label>
+
+      {% if group.content_types is containing "website-pages" %}
+        <input type="hidden" name="type" value="SITE_PAGE">
+      {% endif %}
+      {% if group.content_types is containing "landing-pages" %}
+        <input type="hidden" name="type" value="LANDING_PAGE">
+      {% endif %}
+      {% if group.content_types is containing "blog-posts" %}
+        <input type="hidden" name="type" value="BLOG_POST">
+        <input type="hidden" name="type" value="LISTING_PAGE">
+      {% endif %}
+      {% if group.content_types is containing "knowledge-articles" %}
+        <input type="hidden" name="type" value="KNOWLEDGE_ARTICLE">
+      {% endif %}
+
+      <button class="lwt-search__form-submit lwt-mode--base" type="submit">
+        <span class="screen-reader-text">{{ strings.search_submit}}</span>
+
+        <span class="lwt-search__icon">
+          {{ components.inline_svg('search','lwt-search__icon-search') }}
+        </span>
+      </button>
+
+      {% if search_styles.search_type == "toggle-overlay" %}
+        <button class="lwt-search__form-close lwt-mode--base">
+          <span class="screen-reader-text">{{ strings.search_close }}</span>
+
+          <span class="lwt-close__icon">
+            {{ components.inline_svg('close','lwt-close__icon-close') }}
+          </span>
+        </button>
+      {% endif %}
+
+      {% if group.enable_predictive_search %}
+        <div class="lwt-search__predictive-results 
+          {% if is_in_editor %}lwt-search__predictive-results--example{% endif %} 
+          lwt-mode--{{ 'dark' if search_styles.dark_mode else 'base' }} 
+          lwt-search__predictive-results__tags-position--{{ group.predictive_layout.tags_position || 'top-of-content' }} 
+          lwt-search__predictive-results__image-position--{{ group.predictive_layout.image_position || 'left' }} 
+          {% if predictive_styles.alignment.text_align %}lwt-text-align--{{ predictive_styles.alignment.text_align|lower }}{% endif %}"
+          data-results-type-tags='{
+            "BLOG_POST": "{{ strings.blog_post || 'Article' }}",
+            "LISTING_PAGE": "{{ strings.listing_page || 'Blog' }}",
+            "SITE_PAGE": "{{ strings.site_page || 'Website' }}",
+            "LANDING_PAGE": "{{ strings.landing_page || 'Resource' }}",
+            "KNOWLEDGE_ARTICLE": "{{ strings.knowledge_article || 'Help Documentation' }}"
+          }'
+          data-results-limit="{{ group.predictive_results_limit || 3 }}"
+          data-results-elements="{{ group.predictive_results_elements|join(',') }}"
+          data-results-description-truncate="{{ group.predictive_results_description_truncate }}"
+          data-results-divider="{{ group.predictive_layout.divider }}"
+        >
+          {% if is_in_editor %}
+            <ul class="lwt-search__predictive-results__list">
+              {% for i in range(0, group.predictive_results_limit || 3) %}
+                <li id="result{{ i }}">
+                  {% if group.predictive_results_elements is containing "featured-image" %}
+                    <a href="https://themes.lyntonweb.com/" class="lwt-search__predictive-results__image">
+                      <img src="https://placehold.co/400x400" alt="" width="{{ group.predictive_results_image_width || 400 }}">
+                    </a>
+                  {% endif %}
+
+                  <span class="lwt-search__predictive-results__text">
+                    {% if group.predictive_results_elements is containing "blog-tags" || group.predictive_results_elements is containing "page-type-tag" %}
+                      <ul class="lwt-search__predictive-results__tags lwt-horizontal-list lwt-horizontal-list--{{ group.predictive_layout.divider }}">
+                        {% if group.predictive_results_elements is containing "page-type-tag" %}
+                          <li><span class="lwt-tags__tag">{{ strings.predictive_search.blog_post || 'Article' }}</span></li>
+                        {% endif %}
+
+                        {% if group.predictive_results_elements is containing "blog-tags" %}
+                          <li><span class="lwt-tags__tag">Blog Tag</span></li>
+                          <li><span class="lwt-tags__tag">Blog Tag</span></li>
+                        {% endif %}
+                      </ul>
+                    {% endif %}
+
+                    <a href="https://themes.lyntonweb.com/" class="lwt-search__predictive-results__title">
+                      Lorem Ipsum Dolor <span class="hs-search-highlight hs-highlight-title">Sit Amet</span>
+                    </a>
+                    {% if group.predictive_results_elements is containing "meta-description" %}
+                      <p class="lwt-search__predictive-results__description">
+                        {% if group.predictive_results_description_truncate %}
+                          {{ "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent erat velit, vestibulum eget eros sit amet, finibus gravida elit. In sit amet sem pretium, dapibus velit id, ornare quam. Vestibulum tortor quam, lobortis eget massa vel, volutpat vestibulum nunc. Duis a diam aliquet, tempor nulla ut, porttitor ex. Ut venenatis odio nec magna vulputate tincidunt. Aliquam urna mi, congue eget ligula vel, tristique efficitur justo. Nullam nec tellus porttitor eros placerat fermentum vel sit amet sapien. Quisque in rutrum diam. Nam diam dui, hendrerit sit amet cursus eget, tincidunt eu sapien."|truncate(group.predictive_results_description_truncate, '...') }}
+                        {% else %}
+                          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent erat velit, vestibulum eget eros sit amet, finibus gravida elit. In sit amet sem pretium, dapibus velit id, ornare quam.
+                        {% endif %}
+                      </p>
+                    {% endif %}
+                  </span>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      {% endif %}
+    </form>
+  </div>
+{% endmacro %}
+
+{% macro socials(socials, social_classes, social_styles) %}
+  {%- call styles.block() -%}
+    .lwt-social-media {
+      {{ styles.icon_styles(social_styles) }}
+    }
+  {%- endcall -%}
+
+  <div class="lwt-social-media {{ social_classes }}">
+    {% for link in socials %}
+      {% set link_content %}
+        <span class="screen-reader-text">{{ link.aria_text }}</span>
+        {{ components.inline_svg(link.service) }}
+      {% endset %}
+
+      {% set classes = ["lwt-icon"] %}
+
+      {{ fields.link_field(link.link, link_content, classes|join(' ')) }}
+    {% endfor %}
+  </div>
+{% endmacro %}
+
+{% macro blog_settings(settings) %}
+  {% require_css %}
+    <style>
+      .lwt-blog-post {
+        {{ styles.variable(settings.post_body_max_width, settings.post_body_max_width~"px", "post-body-max-width") }}
+        {{ styles.variable(settings.post_body_gap, settings.post_body_gap~"px", "post-body-gap") }}
+        {{ styles.variable(settings.post_body_gap_mobile, settings.post_body_gap_mobile~"px", "post-body-gap-mobile") }}
+      }
+
+      {% if settings.sections_to_remove is containing "socials" && settings.sections_to_remove is not containing "sidebar" %}
+        @media (min-width: 1024px) {
+          .lwt-blog-post .lwt-blog-post__body-content {
+            width: calc(75% - 30px);
+          }
+        }
+      {% endif %}
+
+      {% if settings.sections_to_remove is containing "sidebar" && settings.sections_to_remove is not containing "socials" %}
+        @media (min-width: 1024px) {
+          .lwt-blog-post .lwt-blog-post__body-content {
+            width: calc(95% - 30px);
+          }
+        }
+
+        @media (max-width: 1024px) {
+          .lwt-blog-post .lwt-blog-post__body-content {
+            width: 100%;
+          }
+        }
+      {% endif %}
+
+      {% if settings.sections_to_remove is containing "sidebar" && settings.sections_to_remove is containing "socials" %}
+        .lwt-blog-post .lwt-blog-post__body-content {
+          width: 100%;
+        }
+      {% endif %}
+    </style>
+  {% end_require_css %}
+
+  {% require_js %}
+    <script>
+      const commentsList = document.getElementById('comments-listing');
+      let commentsHeading = document.createElement("h3");
+      commentsHeading.appendChild(document.createTextNode("{{ settings.comments_heading }}"));
+
+      setTimeout(() => {
+        if (commentsList.childNodes.length) {
+          commentsList.before(commentsHeading);
+        }
+      }, 1000);
+    </script>
+  {% end_require_js %}
+{% endmacro %}

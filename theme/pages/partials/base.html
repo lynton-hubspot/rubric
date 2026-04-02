@@ -1,0 +1,137 @@
+<!--
+  templateType: none
+  isAvailableForNewContent: false
+-->
+
+{% set page_settings = widget_data.page_settings || widget_data.blog_settings_global.page_settings %}
+
+{% if page_settings.header_transparent %}
+  {% set page_classes = "site-header--transparent" %}
+{% endif %}
+
+<!doctype html>
+<html
+  class="no-js {% if theme.header.sticky && page_settings.header != "landing" %}site-header--sticky{% endif %} {% if is_in_global_content_editor %}hubspot-global-editor{% endif %} {{ page_classes }}"
+  lang="{{ html_lang }}"
+  {{ html_lang_dir }}
+>
+  <head>
+    {% include './global-head.html' %}
+
+    {# --- Override Open Graph meta for LinkedIn --- #}
+    {% if page_settings.add_social_meta &&
+          page_settings.social_meta.add_og
+    %}
+      {% set og = page_settings.social_meta.og %}
+
+      {% if og.title %}
+        <meta property="og:title" content="{{ og.title }}" />
+      {% endif %}
+      {% if og.description %}
+        <meta property="og:description" content="{{ og.description }}" />
+      {% endif %}
+      {% if og.image.src %}
+        <meta property="og:image" content="{{ og.image.src }}" />
+        <meta property="og:image:width" content="{{ og.image.width }}" />
+        <meta property="og:image:height" content="{{ og.image.height }}" />
+      {% endif %}
+    {% endif %}
+
+    {{ standard_header_includes }}
+
+    {# --- Override social meta for other platforms --- #}
+    {% if page_settings.add_social_meta %}
+      {% if page_settings.social_meta.add_twitter %}
+        {% set twitter = page_settings.seo_meta.twitter %}
+
+        <meta name="twitter:card" content="{{ twitter.card_type }}">
+        {% if twitter.title %}
+          <meta name="twitter:title" content="{{ twitter.title }}">
+        {% endif %}
+        {% if twitter.description %}
+          <meta name="twitter:description" content="{{ twitter.description }}">
+        {% endif %}
+        {% if twitter.web_attr %}
+          <meta name="twitter:site" content="{{ twitter.web_attr }}">
+        {% endif %}
+        {% if twitter.image.src %}
+          <meta name="twitter:image" content="{{ twitter.image.src }}">
+          <meta name="twitter:image:alt" content="{{ twitter.image.alt }}">
+        {% endif %}
+        {% if twitter.card_type == "player" %}
+          {% if twitter.video_url %}
+            <meta name="twitter:player" content="{{ twitter.video_url }}" />
+          {% endif %}
+          {% if twitter.width %}
+            <meta name="twitter:player:width" content="{{ twitter.width }}" />
+          {% endif %}
+          {% if twitter.height %}
+            <meta name="twitter:player:height" content="{{ twitter.height }}" />
+          {% endif %}
+        {% endif %}
+      {% endif %}
+
+      {% if page_settings.social_meta.add_og %}
+        {% set og = page_settings.social_meta.og %}
+
+        {% if og.title %}
+          <meta property="og:title" content="{{ og.title }}" />
+        {% endif %}
+        {% if og.description %}
+          <meta property="og:description" content="{{ og.description }}" />
+        {% endif %}
+        {% if og.image.src %}
+          <meta property="og:image" content="{{ og.image.src }}" />
+          <meta property="og:image:width" content="{{ og.image.width }}" />
+          <meta property="og:image:height" content="{{ og.image.height }}" />
+        {% endif %}
+      {% endif %}
+    {% endif %}
+
+    {# --- Add robots settings --- #}
+    {% if page_settings.indexing is containing 'noindex' ||
+          page_settings.indexing is containing 'nofollow' %}
+      {% set robot_settings = [] %}
+      {% if page_settings.indexing is containing 'noindex' %}
+        {% do robot_settings.append('noindex') %}
+      {% endif %}
+      {% if page_settings.indexing is containing 'nofollow' %}
+        {% do robot_settings.append('nofollow') %}
+      {% endif %}
+
+      <meta name="robots" content="{{ robot_settings|join(',') }}" />
+    {% endif %}
+
+    {% block head %}{% endblock %}
+  </head>
+  <body class="{{ builtin_body_classes }} {{ template_body_classes }}">
+    {% block header %}
+      {% if page_settings.header != "header-remove" %}
+        {% if page_settings.header == "landing" %}
+          <div class="site-header site-header--landing">
+            {% global_partial path={{ "../partials/headers/"~page_settings.landing_header~".html" }} %}
+          </div>
+        {% else %}
+          <div class="site-header site-header--not-scrolled">
+            {% global_partial path={{ "../partials/headers/"~theme.header.layout~".html" }} %}
+          </div>
+        {% endif %}
+      {% endif %}
+    {% endblock header %}
+
+    <div class="screen-reader-text" id="aria-live-polite" aria-live="polite"></div>
+    <div class="screen-reader-text" id="aria-live-assertive" aria-live="assertive"></div>
+
+    <main id="body" class="body-wrapper" tabindex="-1">
+      {% block body %}{% endblock %}
+    </main>
+
+    {% block footer %}
+      <footer class="site-footer">
+        {% global_partial path={{ "../partials/footers/"~theme.footer.layout~".html" }} %}
+      </footer>
+    {% endblock footer %}
+
+    {{ standard_footer_includes }}
+  </body>
+</html>

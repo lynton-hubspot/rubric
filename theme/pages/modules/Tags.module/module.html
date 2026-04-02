@@ -1,0 +1,93 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/styles.html' as styles %}
+
+{# --- STYLES --- #}
+{% call styles.block() %}
+  .lwt-tags {
+    {{ styles.typography(module.styles.tags, 'tag') }}
+    {% if module.style == "pill" %}{{ styles.box_style(module.styles.tags, 'tag') }}{% endif %}
+    {{ styles.variable(module.layout.spacing, module.layout.spacing~"px", 'gap') }}
+  }
+{% endcall %}
+
+{# --- CLASSES --- #}
+{% set classes = ['lwt-tags'] %}
+
+{% do classes.append('lwt-tags--'~module.style) %}
+
+{# --- ATTRIBUTES --- #}
+{% set variables = [] %}
+
+{% set attrs = {
+  "style": variables|join(';')
+} %}
+
+{% call modules.module_wrapper(module, classes|join(' '), attrs) %}
+  {% set tags = [] %}
+
+  {% for tag in module.custom_tags %}
+    {% if tag.dynamic_data %}
+      {% if tag.data_type == "blog-tags" %}
+        {% if tag.is_blog_post %}
+          {% for blog_tag in content.topic_list %}
+            {% do tags.append({
+              "tag_name": blog_tag.name,
+              "tag_link": {"url": {"href": group.absolute_url ~ "/topic/" ~ blog_tag.slug }}
+            }) %}
+          {% endfor %}
+        {% else %}
+          {% for blog_tag in tag.blog_tags %}
+            {% do tags.append({
+              "tag_name": blog_tag,
+              "tag_link": {"url": {"href": blog_tag_url(tag.blog||"default", blog_tag|lower|replace(' ','-'))}}
+            }) %}
+          {% endfor %}
+        {% endif %}
+      {% elif tag.data_type == "read-time" %}
+        {% set read_time = content.post_body|wordcount|divide(300) %}
+
+        {% do tags.append({
+          "tag_name": tag.read_time_text|replace('%', read_time)
+        }) %}
+      {% elif tag.data_type == "author-name" %}
+        {% set author_name = content.blog_post_author.display_name || content.author_name %}
+
+        {% do tags.append({
+          "tag_name": tag.author_name_text|replace('%', author_name),
+          "tag_link": {
+            "url": {
+              "href": blog_author_url("default", content.blog_post_author.slug)
+            }
+          }
+        }) %}
+      {% elif tag.data_type == "publish-date" || "updated-date" %}
+        {% set timezone = tag.date_timezone || local_time_zone %}
+        {% if tag.data_type == "publish-date" %}
+          {% set date = content.publish_date %}
+        {% else %}
+          {% set date = content.updated_date %}
+        {% endif %}
+
+        {% do tags.append({
+          "tag_name": date|format_datetime(tag.date_format, timezone, tag.date_locale)
+        }) %}
+      {% endif %}
+    {% else %}
+      {% do tags.append(tag) %}
+    {% endif %}
+  {% endfor %}
+
+  <ul class="lwt-horizontal-list {% if module.style == "simple" %}lwt-horizontal-list--{{ module.layout.divider }}{% else %}lwt-horizontal-list--none{% endif %}">
+    {% for tag in tags %}
+      <li>
+        {% if tag.tag_link.url.href %}
+          {{ fields.link_field(tag.tag_link, tag.tag_name, 'lwt-tags__tag') }}
+        {% else %}
+          <span class="lwt-tags__tag">
+            {{ tag.tag_name }}
+          </span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endcall %}

@@ -1,0 +1,42 @@
+@use "sass:map";
+
+/// Global styles for text input elements.
+@mixin input {
+  width: 100%;
+  border-radius: var(--field-radius);
+  padding: var(--field-padding);
+  height: var(--input-single-height, 50px);
+  box-shadow: none;
+  background-color: var(--field-background);
+
+  @include font-styles('input');
+  @include borders('field');
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: 0.2s border-color;
+  }
+
+  &::placeholder {
+    @include font-styles('placeholder');
+  }
+
+  &.invalid {
+    border-color: var(--field-border-error);
+    background-color: var(--field-background-error);
+
+    &::after {
+      content: '!';
+      display: block;
+      width: calc(var(--input-single-height) - (var(--input-single-height) / 3));
+      height: calc(var(--input-single-height) - (var(--input-single-height) / 3));
+      background-color: #ff0000;
+      color: #ffffff;
+      border-radius: 50%;
+    }
+  }
+
+  &:focus {
+    border-color: var(--field-border-focus);
+    background-color: var(--field-background-focus);
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "label": "System Page Content",
+  "icon": "../../../assets/icons/system-pages.svg",
+  "inline_help_text": "Content specifically for use on system pages such as email subscription pages, membership pages, and search results.",
+  "help_text": "",
+  "css_assets": [],
+  "js_assets": [
+    {
+      "path": "../../../assets/vue-components/Status.js"
+    },
+    {
+      "path": "../../../assets/vue-components/SearchResults.js"
+    }
+  ],
+  "other_assets": [],
+  "host_template_types": ["PAGE"],
+  "categories": ["functionality","forms_and_buttons"],
+  "tags": ["form","email","interaction"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": false
+}

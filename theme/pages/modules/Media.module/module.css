@@ -1,0 +1,7 @@
+/**
+ * This CSS was automatically generated from a source file.
+ * Editing this file directly isn't recommended. Modifying the styles of this module can be done
+ * with an external stylesheet attached to the page or module.
+ */
+
+.lwt-media img{background-color:var(--image-background);padding:var(--image-padding);border:var(--image-border);border-radius:var(--image-radius)}.lwt-image-grid{display:grid;grid-template-columns:repeat(var(--image-grid-columns),minmax(0,1fr));gap:var(--gap)}.lwt-image-grid__item{grid-column:span var(--column-desktop,1);grid-row:1/span var(--row-desktop,1);overflow:hidden}@media (max-width:1024px) and (min-width:768px){.lwt-image-grid__item{grid-column:span var(--column-tablet,1);grid-row:1/span var(--row-tablet)}}@media (max-width:768px){.lwt-image-grid__item{grid-column:span var(--column-mobile,1);grid-row:1/span var(--row-mobile,1)}}.lwt-image-grid__item img{-o-object-fit:cover;object-fit:cover;width:100%;height:100%;border-radius:var(--image-radius,var(--global-radius))}

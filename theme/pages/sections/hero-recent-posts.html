@@ -1,0 +1,112 @@
+<!--
+  templateType: section
+  label: Hero - Recent Posts
+  description: "A hero section featuring recent blog posts."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/hero-recent-posts.png'
+-->
+
+{% dnd_section
+  max_width="{{ theme.global.max_width_wide }}",
+  background_color="{{ theme.global.colors.backgrounds.medium_dark.color }}",
+  padding={
+    'top': 200,
+    'bottom': 100
+  }
+%}
+  {% dnd_column %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['heading'],
+        heading="{{ context.heading }}",
+        semantic_heading_level=1,
+        style_heading_level=1,
+        styles={
+          "dark_mode": true
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['heading'],
+        heading="Featured Blog Posts",
+        semantic_heading_level=2,
+        style_heading_level=2,
+        advanced={
+          "custom_classes": "screen-reader-text"
+        },
+        styles={
+          "dark_mode": true
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Resources",
+        card_style="featured",
+        data_source="blog",
+        blog_posts={
+          "post_type": "recent",
+          "include": ["thumbnail","tags","summary"],
+          "filters": {
+            "limit": 4
+          }
+        },
+        layout={
+          "text_tags_position": "top",
+          "desktop": {
+            "column_spacing": 60,
+            "image_spacing": 40,
+            "thumbnail_position": "right"
+          },
+          "tablet": {
+            "column_spacing": 60,
+            "image_spacing": 40,
+            "thumbnail_position": "hide"
+          },
+          "mobile": {
+            "thumbnail_position": "hide"
+          }
+        },
+        strings={
+          "truncate_summary": 85
+        },
+        styles={
+          "dark_mode": true,
+          "module": {
+            "spacing": {
+              "desktop": {
+                "padding": {
+                  "top": {
+                    "value": theme.global.spacing.rows * 2,
+                    "units": "px"
+                  }
+                }
+              }
+            }
+          },
+          "card": {
+            "box_shadow": {
+              "animate": "none"
+            }
+          },
+          "text_tags": {
+            "font": {
+              "size": theme.typography.body_text_small.font.size
+            }
+          },
+          "thumbnail": {
+            "aspect_ratio": "3/2"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

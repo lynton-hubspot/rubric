@@ -1,0 +1,103 @@
+<!--
+  templateType: section
+  label: Text Details
+  description: "A narrow-width section of four text blocks with headings, paragraphs, and lists to provide detailed information on people, resources, etc."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/text-details.png'
+-->
+
+{% dnd_section
+  max_width=750
+%}
+  {% dnd_column %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['heading','body-text'],
+        heading="About Me",
+        semantic_heading_level=3,
+        style_heading_level=5,
+        text="<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit.</p>",
+        styles={
+          "module": {
+            "spacing": {
+              "desktop": {
+                "padding": {
+                  "bottom": {
+                    "value": theme.global.spacing.rows * 2,
+                    "units": "px"
+                  },
+                }
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['heading','body-text'],
+        heading="Areas of Expertise",
+        semantic_heading_level=3,
+        style_heading_level=5,
+        text="<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.</p>",
+        styles={
+          "module": {
+            "spacing": {
+              "desktop": {
+                "padding": {
+                  "bottom": {
+                    "value": theme.global.spacing.rows * 2,
+                    "units": "px"
+                  },
+                }
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['heading','body-text'],
+        heading="Publications",
+        semantic_heading_level=3,
+        style_heading_level=5,
+        text="<ul><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit amet conse sadipscing</li></ul>",
+        styles={
+          "module": {
+            "spacing": {
+              "desktop": {
+                "padding": {
+                  "bottom": {
+                    "value": theme.global.spacing.rows * 2,
+                    "units": "px"
+                  },
+                }
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['heading','body-text'],
+        heading="Certifications",
+        semantic_heading_level=3,
+        style_heading_level=5,
+        text="<ul><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit amet conse sadipscing</li></ul>"
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

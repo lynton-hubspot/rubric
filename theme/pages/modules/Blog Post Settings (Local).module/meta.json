@@ -1,0 +1,15 @@
+{
+  "label": "Blog Post Settings (Local)",
+  "icon": "../../../assets/icons/blog-post-local.svg",
+  "inline_help_text": "Options to locally modify the blog post template.",
+  "help_text": "",
+  "css_assets": [],
+  "js_assets": [],
+  "other_assets": [],
+  "host_template_types": ["BLOG_POST"],
+  "categories": ["blog"],
+  "tags": ["layout","settings"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": false
+}

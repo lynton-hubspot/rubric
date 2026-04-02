@@ -1,0 +1,42 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: "../../assets/screenshots/templates/event-listing.png"
+  label: "Event Listing"
+-->
+
+{% module
+  'page_settings'
+  path="../modules/Page Settings",
+  label="Page Settings",
+  export_to_template_context=True
+%}
+
+{% extends '../partials/base.html' %}
+
+{% block body %}
+  {% dnd_area "rubric_event_listing_6" %}
+    {% include_dnd_partial path='../sections/hero-simple.html'
+      context={
+        "heading": "Upcoming Events"
+      }
+    %}
+
+    {% include_dnd_partial path='../sections/featured-event-slider.html' %}
+
+    {% dnd_section padding={'top': 0} %}
+      {% dnd_module
+        path="../modules/Filterable Resources"
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/form-callout.html'
+      context={
+        "eyebrow": "Stay Updated",
+        "heading": "Don't Miss The Latest News"
+      }
+    %}
+  {% end_dnd_area %}
+{% endblock %}

@@ -1,0 +1,68 @@
+@import "src/scss/mixins/utility";
+@import "src/scss/mixins/fonts";
+
+.lwt-overview {
+  --module-radius: var(--global-radius);
+  --module-background: var(--bg-base);
+  --module-shadow: var(--global-shadow);
+  --module-desktop-padding: 50px 40px;
+
+  &__heading {
+    @include font-styles('heading', 'h3');
+
+    border-bottom: var(--heading-border-bottom, var(--global-border));
+    padding-bottom: var(--heading-margin-bottom, 16px);
+    margin-bottom: var(--heading-margin-bottom, 16px);
+  }
+
+  &__tags {
+    --gap: 8px;
+
+    display: inline-flex;
+    list-style: none;
+    margin-top: var(--tags-margin-top, 20px);
+    margin-right: 0;
+    margin-bottom: var(--tags-margin-bottom, 20px);
+    margin-left: 0;
+    padding: 0;
+
+    li {
+      @include font-styles('tags','h5',false);
+    }
+  }
+
+  &__info {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      @include font-styles('overview-info', 'base', false);
+
+      font-size: var(--overview-info-size, var(--medium-font-size));
+
+      &:not(:first-child) {
+        margin-top: var(--overview-info-margin-top, 0);
+      }
+
+      &:not(:last-child) {
+        margin-bottom: var(--overview-info-margin-bottom, 30px);
+      }
+
+      .h5 {
+        @include font-styles('overview-info-heading', 'h5', false);
+
+        margin-top: var(--overview-info-heading-margin-top, 0);
+        margin-bottom: var(--overview-info-heading-margin-bottom, 0);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+    }
+  }
+
+  .buttons-wrapper {
+    margin-top: var(--buttons-margin-top, 50px);
+    margin-bottom: var(--buttons-margin-bottom, 0);
+  }
+}

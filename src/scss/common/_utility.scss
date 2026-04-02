@@ -1,0 +1,9 @@
+@each $side in (left, center, right, justify) {
+  .text-#{$side} {
+    text-align: $side !important;
+  }
+}
+
+.screen-reader-text {
+  @include visually-hidden;
+}

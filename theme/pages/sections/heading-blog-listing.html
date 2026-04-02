@@ -1,0 +1,81 @@
+<!--
+  templateType: section
+  label: Heading - Blog Listing
+  description: "A two column heading with H2 and small message box."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/heading-blog-listing.png'
+-->
+
+{% dnd_section full_width={{ context.full_width || false }}, vertical_alignment="MIDDLE" %}
+  {% dnd_column width=5 %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['heading'],
+        heading="{{ context.heading || 'Latest Articles' }}",
+        semantic_heading_level=2,
+        style_heading_level=2
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+
+  {% dnd_column width=7, offset=5, margin={'top': 10, 'bottom': 10} %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['body-text'],
+        text_size="small",
+        styles={
+          "module": {
+            "max_width": 450,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "RIGHT"
+              },
+              "mobile": {
+                "horizontal_align": "LEFT"
+              }
+            },
+            "background": {
+              "background_color": {
+                "color": "#FFECE9"
+              }
+            },
+            "spacing": {
+              "desktop": {
+                "padding": {
+                  "left": {
+                    "value": 20,
+                    "units": "px"
+                  },
+                  "right": {
+                    "value": 20,
+                    "units": "px"
+                  },
+                  "top": {
+                    "value": 13,
+                    "units": "px"
+                  },
+                  "bottom": {
+                    "value": 13,
+                    "units": "px"
+                  }
+                }
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "CENTER"
+            }
+          }
+        }
+      %}
+        {% module_attribute "text" %}
+          {{ context.message || "<p>Showing articles labeled "~contents_topics|selectattr('slug', 'equalto', tag)|first~". <a href='"~group.absolute_url~"/all'>Show All Articles</a></p>" }}
+        {% end_module_attribute %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

@@ -1,0 +1,40 @@
+.person {
+  display: flex;
+  align-items: center;
+
+  @include bp(tablet-portrait, true) {
+    flex-direction: column;
+  }
+
+  &__portrait {
+    width: 100px;
+    height: 100px;
+    overflow: hidden;
+    border-radius: 1000px;
+
+    @include bp(tablet-portrait) {
+      flex-shrink: 0;
+      margin-right: 2rem;
+    }
+
+    @include bp(tablet-portrait, true) {
+      margin-bottom: 2rem;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__name {
+    font-size: 1rem;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    text-transform: none;
+    font-weight: normal;
+  }
+}

@@ -1,0 +1,323 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/styles.html' as styles %}
+{% import '../../macros/functions.html' as functions %}
+
+{# --- STYLES --- #}
+{% set grid = module.layout %}
+{% macro grid(breakpoint) %}
+  .lwt-cards {
+    {% if module.card_style == "grid" %}
+      {{ styles.variable(grid[breakpoint].columns, grid[breakpoint].columns, 'grid-total') }}
+      {{ styles.variable(grid[breakpoint].justify, grid[breakpoint].justify, 'grid-justify') }}
+      {{ styles.variable(layout[breakpoint].align, layout[breakpoint].align, 'grid-align') }}
+      {{ styles.variable(grid[breakpoint].max_width, grid[breakpoint].max_width~"px", 'grid-column-max') }}
+    {% endif %}
+
+    {% unless module.card_style == "slider" %}
+      {% unless module.card_style == "list" %}
+        {{ styles.variable(grid[breakpoint].column_spacing, grid[breakpoint].column_spacing~"px", 'grid-column') }}
+      {% endunless %}
+
+      {{ styles.variable(grid[breakpoint].row_spacing, grid[breakpoint].row_spacing~"px", 'grid-row') }}
+    {% endunless %}
+
+    {{ styles.variable(grid[breakpoint].image_spacing, grid[breakpoint].image_spacing~"px", 'image-spacing') }}
+  }
+{% endmacro %}
+
+{% call styles.block() %}
+  {% for breakpoint in styles.breakpoints %}
+    {% if breakpoint == "desktop" %}
+      {{ grid(breakpoint) }}
+    {% elif breakpoint == "tablet" %}
+      @media (max-width: 1024px) {
+        {{ grid(breakpoint) }}
+      }
+    {% elif breakpoint == "mobile" %}
+      @media (max-width: 768px) {
+        {{ grid(breakpoint) }}
+      }
+    {% endif %}
+  {% endfor %}
+
+  .lwt-cards {
+    {{ styles.box_style(module.styles.card, 'card', true) }}
+    {{ styles.borders_group(module.styles.thumbnail.borders, 'thumbnail') }}
+    {{ styles.variable(module.styles.thumbnail.width, module.styles.thumbnail.width~'px', 'thumbnail-width') }}
+    {{ styles.variable(module.styles.thumbnail.aspect_ratio, module.styles.thumbnail.aspect_ratio, 'aspect-ratio') }}
+    {{ styles.variable(module.styles.thumbnail.aspect_ratio_main, module.styles.thumbnail.aspect_ratio_main, 'aspect-ratio-main') }}
+    {{ styles.box_style(module.styles.date, 'date', true) }}
+    {{ styles.typography(module.styles.date.month, 'month') }}
+    {{ styles.typography(module.styles.date.day, 'day') }}
+    {{ styles.typography(module.styles.eyebrow, 'eyebrow') }}
+    {{ styles.typography(module.styles.title, 'heading') }}
+    {{ styles.typography(module.styles.summary, 'summary') }}
+    {{ styles.typography(module.styles.pill_tags, 'pill') }}
+    {{ styles.typography(module.styles.text_tags, 'tag') }}
+    {{ styles.padding(module.styles.pill_tags.spacing, 'pill') }}
+    {{ styles.variable(module.styles.pill_tags.width, module.styles.pill_tags.width~"px", 'pill-width') }}
+    {{ styles.variable(module.styles.pill_tags.gap, module.styles.pill_tags.gap~"px", 'pill-gap') }}
+  }
+{% endcall %}
+
+{# --- CLASSES --- #}
+{% set classes = ['lwt-cards'] %}
+{% set list_classes = ['lwt-cards--'~module.card_style] %}
+
+{# -- Set grid classes -- #}
+{% unless module.card_style == "slider" %}
+  {% do list_classes.append('lwt-grid') %}
+
+  {% if module.card_style != 'list' %}
+    {% for breakpoint in styles.breakpoints %}
+      {% do list_classes.append('lwt-grid__'~breakpoint~'-'~grid[breakpoint].width_type) %}
+    {% endfor %}
+  {% endif %}
+{% endunless %}
+
+{% if module.data_source == "blog" && module.blog_posts.post_type == "listing" && module.blog_posts.navigation_type is string_containing 'infinite' %}
+  {% do list_classes.append('lwt-cards--listing-infinite') %}
+
+  {% set page_url = group.absolute_url %}
+
+  {% if tag %}
+    {% set page_url = group.absolute_url~"/tag/"~tag %}
+  {% elif blog_author %}
+    {% set page_url = group.absolute_url~"/author/"~blog_author.slug %}
+  {% endif %}
+
+  {% set list_attrs = {
+    "data-page-url": page_url,
+    "data-page-num": current_page_num,
+    "data-total-num": contents.total_page_count,
+    "data-infinite-load": true if module.blog_posts.navigation_type == "infinite-load" else false
+  } %}
+{% endif %}
+
+{# --- HTML --- #}
+{# -- Set wrapper element -- #}
+{% call modules.module_wrapper(module, classes|join(' '), animation = false) %}
+  {% set resources = [] %}
+  {{ functions.get_resources(module, resources) }}
+
+  {% macro cards(resource, card_element) %}
+    {% set thumbnail_position = module.layout.thumbnail_position %}
+
+    {% if module.card_style == 'featured' && card_element == 'div' %}
+      {% set thumbnail_position = module.layout.thumbnail_position_main %}
+    {% endif %}
+
+    {% set card_classes = ['lwt-cards__card'] %}
+
+    {% if module.card_style == "slider" %}
+      {% do card_classes.append('splide__slide') %}
+    {% endif %}
+
+    {% for breakpoint in styles.breakpoints %}
+      {% if module.card_style == 'featured' && card_element == 'div' %}
+        {% set thumbnail_position = module.layout[breakpoint].thumbnail_position_main %}
+      {% else %}
+        {% set thumbnail_position = module.layout[breakpoint].thumbnail_position %}
+      {% endif %}
+
+      {% do card_classes.append('lwt-cards__card-'~breakpoint~'--thumbnail-'~thumbnail_position) %}
+    {% endfor %}
+
+    {% if module.card_style == "grid" %}
+      {% do card_classes.append('lwt-grid__column') %}
+    {% endif %}
+
+    {% if resource.link.url.href %}
+      {% do card_classes.append('lwt-cards__card--linked') %}
+    {% endif %}
+
+    {% if module.styles.card.box_shadow.animate != "none" %}
+      {% do card_classes.append('lwt-shadow--'~module.styles.card.box_shadow.animate) %}
+    {% endif %}
+
+    {% if module.styles.thumbnail.image_hover_animation != 'none' %}
+      {% do card_classes.append('lwt-image-hover--'~module.styles.thumbnail.image_hover_animation) %}
+    {% endif %}
+
+    {% if (module.card_style == "list" || module.card_style == "featured") && module.layout.add_divider %}
+      {% do card_classes.append('lwt-cards__card--divider') %}
+    {% endif %}
+
+    <{{ card_element }} class="{{ card_classes|join(' ') }}" tabindex="-1">
+      <div class="lwt-cards__card-wrapper">
+        {% if module.styles.thumbnail.image_hover_animation != "none" %}
+          {% do imgArgs.update({class: 'lwt-image-hover__image'}) %}
+        {% endif %}
+
+        {% if resource.thumbnail.src %}
+          {% set imgArgs = {} %}
+          {% do imgArgs.update({ splide: true}) if module.card_style == "slider" %}
+
+          <div class="lwt-cards__card__thumbnail {% if module.styles.thumbnail.aspect_ratio != 'unset' %}lwt-cards__card__thumbnail-fit{% endif %}">
+            {{ fields.image_field(resource.thumbnail, imgArgs) }}
+          </div>
+        {% endif %}
+
+        <div class="lwt-cards__card__bottom">
+          {% if (module.layout.date_position == 'left' || module.layout.date_position == 'right') && resource.date && resource.show_content is containing "date" %}
+            <div class="lwt-cards__card__date lwt-cards__card__date--{{ module.layout.date_position }}">
+              <span class="lwt-cards__card__date-month">
+                {{ format_datetime(resource.date, module.strings.month_format) }}
+              </span>
+
+              <span class="lwt-cards__card__date-day">
+                {{ format_datetime(resource.date, module.strings.day_format) }}
+              </span>
+            </div>
+          {% endif %}
+
+          <div class="lwt-cards__card__text lwt-cards__card__text--tags-{{ module.layout.text_tags_position }}">
+            {% if resource.eyebrow || resource.title || resource.summary %}
+              <div class="lwt-cards__card__text-info">
+                {% if resource.eyebrow %}
+                  <p class="eyebrow">{{ resource.eyebrow }}</p>
+                {% endif %}
+
+                {% if resource.title %}
+                  <h3 class="lwt-cards__card__title">
+                    {% if resource.link.url.href %}
+                      {{ fields.link_field(resource.link, resource.title) }}
+                    {% else %}
+                      {{ resource.title }}
+                    {% endif %}
+                  </h3>
+                {% endif %}
+
+                {% if resource.summary && resource.show_content is containing "summary" %}
+                  <p class="lwt-cards__card__summary">
+                    {% set truncateNumber = module.strings.truncate_summary %}
+
+                    {% if module.card_style == 'featured' && card_element == 'div' %}
+                      {% set truncateNumber = module.strings.truncate_summary_main %}
+                    {% endif %}
+
+                    {% if truncateNumber %}
+                      {{ resource.summary|truncate(truncateNumber) }}
+                    {% else %}
+                      {{ resource.summary }}
+                    {% endif %}
+                  </p>
+                {% endif %}
+              </div>
+            {% endif %}
+
+            {% if resource.text_tags|length > 0 %}
+              <div class="lwt-cards__card__text-tags">
+                {% if (module.layout.date_position == 'right-tags' || module.layout.date_position == 'left-tags') && resource.date %}
+                  <div class="lwt-cards__card__date lwt-cards__card__date--{{ module.layout.date_position|replace('-tags','') }}">
+                    <span class="lwt-cards__card__date-month">
+                      {{ format_datetime(resource.date, module.strings.month_format) }}
+                    </span>
+
+                    <span class="lwt-cards__card__date-day">
+                      {{ format_datetime(resource.date, module.strings.day_format) }}
+                    </span>
+                  </div>
+                {% endif %}
+
+                <ul class="lwt-horizontal-list lwt-horizontal-list--{{ module.styles.text_tags.divider }}">
+                  {% if module.layout.date_position == 'in-tags' && resource.date && resource.show_content is containing "date" %}
+                    <li>
+                      <span>
+                        {{ format_datetime(resource.date, module.strings.date_format) }}
+                      </span>
+                    </li>
+                  {% endif %}
+
+                  {% for tag in resource.text_tags %}
+                    {% if tag.tag and not tag.hide %}
+                      <li>
+                        {% if tag.icon_type == "fontawesome" %}
+                        {{ fields.icon_field(tag.fontawesome_icon) }}
+                      {% elif tag.icon_type == "image" %}
+                        {{ fields.image_field(tag.image_icon) }}
+                      {% endif %}
+
+                      <span>
+                        {{ tag.tag }}
+                        </span>
+                      </li>
+                    {% endif %}
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+
+            {% if resource.pill_tags|length > 0 %}
+              <div class="lwt-cards__card__pill-tags">
+                {% for tag in resource.pill_tags %}
+                  {% if tag.tag and not tag.hide %}
+                    <span style="--pill-background-color: {{ tag.color.css }};">{{ tag.tag }}</span>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </{{ card_element }}>
+  {% endmacro %}
+
+  {% if module.card_style == "slider" %}
+    {% set args = module.layout %}
+    {% do args.update({ strings: module.slider_strings}) %}
+
+    <div class="{{ list_classes|join(' ') }}" {{ list_attrs|xmlattr }}>  
+      {% call components.slider(args, module.slider_strings.slider_label, module.styles.slider) %}
+        {% for resource in resources %}
+          {{ cards(resource, 'li') }}
+        {% endfor %}
+      {% endcall %}
+    </div>
+  {% else %}
+    {% if module.card_style == 'featured' %}
+      <div class="{{ list_classes|join(' ') }}" {{ list_attrs|xmlattr }}>
+        {% for resource in resources %}
+          {% if loop.first %}
+            <div class="lwt-cards--featured__main">
+              {{ cards(resource, 'div') }}
+            </div>
+          {% endif %}
+        {% endfor %}
+
+        <ul class="lwt-cards--featured__list">
+          {% for resource in resources %}
+            {% if not loop.first %}
+              {{ cards(resource, 'li') }}
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    {% else %}
+      <ul class="{{ list_classes|join(' ') }}" {{ list_attrs|xmlattr }}>
+        {% for resource in resources %}
+          {{ cards(resource, 'li') }}
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endif %}
+
+  {% if module.data_source == "blog" && module.blog_posts.post_type == "listing" && module.blog_posts.navigation_type is string_containing 'infinite' %}
+    <div class="lwt-page-status">
+      <div class="lwt-loading" data-loading-message="{{ module.blog_posts.strings.status_loading }}">
+        <span class="lwt-loading__dot"></span>
+      </div>
+
+      <p class="lwt-page-status--message lwt-page-status--message-end" tabindex="0">{{ module.blog_posts.strings.status_end }}</p>
+      <p class="lwt-page-status--message lwt-page-status--message-error">{{ module.blog_posts.strings.status_error }}</p>
+
+      {% if module.blog_posts.navigation_type == 'infinite-load' %}
+        <button class="lwt-page-status--more {{ module.blog_posts.load_button_style }}">
+          {{ module.blog_posts.strings.load_button_text }}
+        </button>
+      {% endif %}
+    </div>
+  {% endif %}
+
+{% endcall %}

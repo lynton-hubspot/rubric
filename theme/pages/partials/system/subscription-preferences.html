@@ -1,0 +1,54 @@
+<!--
+  templateType: global_partial
+  isAvailableForNewContent: false
+  label: System - Subscription Preferences
+-->
+
+{% dnd_area 'system_preferences_1' %}
+  {% dnd_section
+    full_width=true,
+    background_color="{{ theme.global.colors.backgrounds.base.color }}",
+    padding={
+      'top': 50,
+      'right': 50,
+      'bottom': 50,
+      'left': 50
+    }
+  %}
+    {% dnd_column %}
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Settings",
+          styles={
+            "max_width": 600,
+            "borders": {
+              "radius": theme.global.borders.radius
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Text",
+          visible_elements=['heading','body-text'],
+          heading="Set Your Email Preferences",
+          semantic_heading_level=1,
+          style_heading_level=3,
+          text="<p><strong>Email Address: {{ personalization_token('contact.email', 'username@email.com') }}</strong></p><p>I would like to receive the following types of marketing emails:</p>",
+          text_size="medium"
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/System Page Content",
+          page_type="subscription-preferences",
+          form_layout={
+            "button_position": "left"
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+  {% end_dnd_section %}
+{% end_dnd_area %}

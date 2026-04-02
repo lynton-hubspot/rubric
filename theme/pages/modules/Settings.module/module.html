@@ -1,0 +1,149 @@
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/styles.html' as styles %}
+
+{% set options = module.section_options || [] %}
+
+{# --- CLASSES --- #}
+
+{% set classes = ['lwt-settings'] %}
+
+{% for option in options %}
+  {% do classes.append('lwt-settings__'~option) %}
+{% endfor %}
+
+{% if 'sticky' in options && module.sticky_section.stick_on_scroll %}
+  {% do classes.append('lwt-settings__stick-on-scroll') %}
+{% endif %}
+
+{% if module.styles.max_width %}
+  {% do classes.append('lwt-settings__max-width') %}
+{% endif %}
+
+{# --- STYLES --- #}
+
+{%- require_css -%}
+  <style>
+    .lwt-settings__{{ name }} {
+      {{ styles.box_style(module.styles, 'section') }}
+      {{ styles.variable(module.styles.max_width, module.styles.max_width~'px', 'section-max-width') }}
+    }
+
+    {%- if 'overlay' is within options
+        && module.styles.overlay.color -%}
+      .lwt-settings__{{ name }}.lwt-settings__overlay {
+        --background-overlay: {{ module.styles.overlay.css }};
+      }
+    {%- endif -%}
+
+    {% if 'overlap' is within options -%}
+      .lwt-settings__{{ name }}.lwt-settings__overlap {
+        max-width: {{ module.overlap.max_width }}px;
+      }
+    {%- endif %}
+
+    {%- if 'two-tone-background' is within options
+        && module.styles.two_tone_bg.left_color.color
+        && module.styles.two_tone_bg.right_color.color
+        && module.styles.two_tone_bg.percent_split
+    -%}
+      @media (min-width: 768px) {
+        .lwt-settings__{{ name }}.lwt-settings__two-tone-background {
+          background: linear-gradient(to right, {{ module.styles.two_tone_bg.left_color.css }} 0%, {{ module.styles.two_tone_bg.left_color.css }} {{ module.styles.two_tone_bg.percent_split }}%,  {{ module.styles.two_tone_bg.right_color.css }}  {{ module.styles.two_tone_bg.percent_split }}%, {{ module.styles.two_tone_bg.right_color.css }} 100%);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .lwt-settings__{{ name }}.lwt-settings__two-tone-background {
+          {% set top_color = module.styles.two_tone_bg.mobile_top_color.css || module.styles.two_tone_bg.right_color.css %}
+          {% set bottom_color = module.styles.two_tone_bg.mobile_bottom_color.css || module.styles.two_tone_bg.right_color.css %}
+          background: linear-gradient(to bottom, {{ top_color }} 0%, {{ top_color }} {{ module.styles.two_tone_bg.mobile_percent_split }}%,  {{ bottom_color }}  {{ module.styles.two_tone_bg.mobile_percent_split }}%, {{ bottom_color }} 100%);
+        }
+      }
+    {%- endif -%}
+
+    {%- if 'custom-columns' is within options
+        && module.custom_columns|length > 0
+    -%}
+      {%- macro responsiveSettings(breakpoint) -%}
+        {%- set marginField = column.margin[breakpoint] -%}
+
+        {%- set sides = ['top','bottom','left','right'] -%}
+        {%- for side in sides -%}
+          {%- if marginField[side] is defined -%}
+            margin-{{ side }}: {{ marginField[side] }}px;
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if column.order[breakpoint] -%}
+          order: {{ column.order[breakpoint] }};
+        {%- endif -%}
+
+        {%- if column.width[breakpoint].fit_content -%}
+            min-width: fit-content;
+          {%- if column.width[breakpoint].width-%}
+            max-width: {{ column.width[breakpoint].width }}{{ column.width[breakpoint].unit }};
+          {%- endif -%}
+        {%- else -%}
+          {%- if column.width[breakpoint].width -%}
+            width: {{ column.width[breakpoint].width }}{{ column.width[breakpoint].unit }};
+          {%- endif -%}
+        {%- endif -%}
+      {%- endmacro -%}
+
+      {%- for column in module.custom_columns -%}
+        {%- set column_class = '.lwt-settings__'~ name ~'.lwt-settings__custom-columns .dnd-column:nth-child('~ column.number ~')' -%}
+
+        {%- if responsiveSettings('desktop') -%}
+          {{ column_class }} {
+            {{ responsiveSettings('desktop') }}
+          }
+        {%- endif -%}
+
+        {%- if responsiveSettings('tablet') -%}
+          @media (max-width: 1280px) {
+            {{ column_class }} {
+              {{ responsiveSettings('tablet') }}
+            }
+          }
+        {%- endif -%}
+
+        {%- if responsiveSettings('mobile') -%}
+          @media (max-width: 768px) {
+            {{ column_class }} {
+              {{ responsiveSettings('mobile') }}
+            }
+          }
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+  </style>
+{%- end_require_css -%}
+
+{# -- VARIABLES -- #}
+{% set variables = [] %}
+
+{% if module.overlap.section != "none" and module.overlap.max_width > 0 %}
+  {% do variables.append('--section-max-width:' ~module.overlap.max_width~'px') %}
+{% endif %}
+
+{# -- ATTRIBUTES -- #}
+{% set attrs = {
+  "class": classes|join(' '),
+  "styles": variables|join(';'),
+  "data-id": name
+} %}
+
+{% if 'overlap' is within options %}
+  {% do attrs.update({
+    "overlap-distance": module.overlap.distance,
+    "overlap-direction": module.overlap.section
+  }) %}
+{% endif %}
+
+<div {{ attrs|xmlattr }}></div>
+
+{% if is_in_page_editor %}
+  <p class="in-editor-notice">
+    Click here to open Section settings.<br><span>This notice only appears in the page editor.</span>
+  </p>
+{% endif %}

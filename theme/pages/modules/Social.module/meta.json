@@ -1,0 +1,15 @@
+{
+  "label": "Socials",
+  "icon": "../../../assets/icons/social-share.svg",
+  "inline_help_text": "Social media buttons for following or sharing.",
+  "help_text": "",
+  "css_assets": [],
+  "js_assets": [],
+  "other_assets": [],
+  "host_template_types": ["PAGE","BLOG_POST","BLOG_LISTING"],
+  "categories": ["social"],
+  "tags": ["buttons","icon","social"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": true
+}

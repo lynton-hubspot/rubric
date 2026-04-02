@@ -1,0 +1,67 @@
+<!--
+  templateType: section
+  label: Form Callout
+  description: "A simple callout for a form call to action."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/form-callout.png'
+-->
+
+{% dnd_section background_color="{{ context.background_color || theme.global.colors.backgrounds.light.color }}" %}
+  {% dnd_column %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['eyebrow','heading','subheading'],
+        eyebrow={{ context.eyebrow || '/ Grab Your Spot Today' }},
+        heading={{ context.heading || "Download Your Resource" }},
+        semantic_heading_level=2,
+        style_heading_level=2,
+        subheading="Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr, Sed Diam Nonumy Eirmod Tempor Invidunt Ut",
+        styles={
+          "module": {
+            "max_width": 750,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            },
+            "spacing": {
+              "desktop": {
+                "padding": {
+                  "bottom": {
+                    "value": theme.global.spacing.rows * 2,
+                    "units": "px"
+                  }
+                }
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "CENTER"
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Media",
+        media_type="form",
+        styles={
+          "module": {
+            "max_width": 500,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

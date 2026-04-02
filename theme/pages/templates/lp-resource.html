@@ -1,0 +1,34 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: "../../assets/screenshots/templates/resources.png"
+  label: "Resource"
+-->
+
+{% module
+  'page_settings'
+  path="../modules/Page Settings",
+  label="Page Settings",
+  export_to_template_context=True
+%}
+
+{% extends '../partials/base.html' %}
+
+{% block body %}
+  {% dnd_area "rubric_resource_lp_6" %}
+    {% include_dnd_partial path='../sections/hero-resource.html' %}
+    {% include_dnd_partial path='../sections/text-intro.html', context={"heading": "About This Resource"} %}
+
+    {% dnd_section %}
+      {% dnd_module path="../modules/People", content_type="single-blurb" %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/featured-items-callout.html' %}
+    {% include_dnd_partial path='../sections/text-informational.html', context={
+      "eyebrow": "/ Is This Right For Me?",
+      "heading": "Reasons to Download"
+    } %}
+    {% include_dnd_partial path='../sections/form-callout.html' %}
+  {% end_dnd_area %}
+{% endblock body %}

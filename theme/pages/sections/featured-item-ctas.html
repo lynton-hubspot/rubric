@@ -1,0 +1,97 @@
+<!--
+  templateType: section
+  label: Featured Items - Call to Actions
+  description: "A row of 3 icons, text, and button."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/featured-items-cta.png'
+-->
+
+{% dnd_section padding={'top': theme.global.spacing.sections} %}
+  {% dnd_module
+    path="../modules/Icon Text",
+    items=[
+      {
+        "icon": {
+          "icon_type": "image",
+          "image_icon": {
+            "src": "https://placehold.co/100x100",
+            "width": 100,
+            "height": 100
+          }
+        },
+        "visible_elements": ['heading','body-text'],
+        "heading": "Apply Now",
+        "semantic_heading_level": 3,
+        "text": "<p>Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr</p>",
+        "buttons": [
+          {
+            "button_type": "content",
+            "link": {
+              "url": {
+                "href": "https://themes.lyntonweb.com"
+              }
+            },
+            "text": "Apply",
+            "style": "button button--tertiary",
+            "arrow": true
+          }
+        ]
+      },
+      {
+        "icon": {
+          "icon_type": "image",
+          "image_icon": {
+            "src": "https://placehold.co/100x100",
+            "width": 100,
+            "height": 100
+          }
+        },
+        "visible_elements": ['heading','body-text'],
+        "heading": "Financial Aid",
+        "semantic_heading_level": 3,
+        "text": "<p>Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr</p>",
+        "buttons": [
+          {
+            "button_type": "content",
+            "link": {
+              "url": {
+                "href": "https://themes.lyntonweb.com"
+              }
+            },
+            "text": "Learn More",
+            "style": "button button--tertiary",
+            "arrow": true
+          }
+        ]
+      },
+      {
+        "icon": {
+          "icon_type": "image",
+          "image_icon": {
+            "src": "https://placehold.co/100x100",
+            "width": 100,
+            "height": 100
+          }
+        },
+        "visible_elements": ['heading','body-text'],
+        "heading": "Take a Tour",
+        "semantic_heading_level": 3,
+        "text": "<p>Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr</p>",
+        "buttons": [
+          {
+            "button_type": "content",
+            "link": {
+              "url": {
+                "href": "https://themes.lyntonweb.com"
+              }
+            },
+            "text": "Contact Us",
+            "style": "button button--tertiary",
+            "arrow": true
+          }
+        ]
+      }
+    ]
+  %}
+  {% end_dnd_module %}
+{% end_dnd_section %}

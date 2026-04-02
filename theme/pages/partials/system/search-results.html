@@ -1,0 +1,64 @@
+<!--
+  templateType: global_partial
+  isAvailableForNewContent: false
+  label: System - Search Results
+-->
+
+{% dnd_area 'system_search_results_2' %}
+  {% dnd_section padding={'top': theme.global.spacing.sections / 1.5} %}
+    {% dnd_column %}
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Text",
+          visible_elements=['heading'],
+          heading='Search results for: "{{ request.query_dict.term|escape }}"',
+          semantic_heading_level=1,
+          style_heading_level=2,
+          styles={
+            "module": {
+              "spacing": {
+                "desktop": {
+                  "margin": {
+                    "bottom": {
+                      "value": theme.global.spacing.sections / 1.5,
+                      "units": "px"
+                    }
+                  }
+                }
+              }
+            },
+            "text": {
+              "margin": {
+                "margin": {
+                  "top": {
+                    "value": 0,
+                    "units": "px"
+                  }
+                }
+              }
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/System Page Content",
+          page_type="site-search-results",
+          search_results={
+            "strings": {
+              "status_no_results": "There are no results matching your query."
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+  {% end_dnd_section %}
+
+  {% include_dnd_partial path='../../sections/form-callout.html'
+    context={
+      "eyebrow": "/ Stay Updated",
+      "heading": "Don't Miss The Latest News"
+    }
+  %}
+{% end_dnd_area %}

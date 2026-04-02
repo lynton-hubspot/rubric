@@ -1,0 +1,395 @@
+{#
+  Common functions for use throughout the theme. Put any macros here that either
+  don't directly render anything to the page, or that only do simple string formatting.
+#}
+
+{# Set tags for data resources #}
+{%- macro set_tags(resource, map, pill_tags, text_tags) -%}
+  {% for pill_tag in map.pill_tags %}
+    {% set color = pill_tag.color %}
+    {% set tag_color = {index: 1} %}
+
+    {% if pill_tag.color_setting  == 'alternate-by-card' %}
+      {% if card_color.index == (pill_tag.alternating_colors|length - 1) %}
+        {% set color = pill_tag.alternating_colors[0] %}
+        {% do card_color.update({index: 0}) %}
+      {% else %}
+        {% set newIndex = card_color.index + 1 %}
+        {% set color = pill_tag.alternating_colors[newIndex] %}
+        {% do card_color.update({index: newIndex}) %}
+      {% endif %}
+    {% endif %}
+
+    {% if type(resource[pill_tag.tag]) == "list" %}
+      {% set tag_color = {index: 0} %}
+
+      {% for tag in resource[pill_tag.tag] %}
+        {% if pill_tag.color_setting  == 'alternate-by-tag' %}
+          {% if tag_color.index == (pill_tag.alternating_colors|length - 1) %}
+            {% set color = pill_tag.alternating_colors[0] %}
+            {% do tag_color.update({index: 0}) %}
+          {% else %}
+            {% set newIndex = tag_color.index + 1 %}
+            {% set color = pill_tag.alternating_colors[newIndex] %}
+            {% do tag_color.update({index: newIndex}) %}
+          {% endif %}
+        {% endif %}
+
+        {% do pill_tags.append({
+          tag: tag.name,
+          color: color,
+          filter: pill_tag.tag,
+          hide: pill_tag.hide
+        }) %}
+      {% endfor %}
+    {% else %}
+      {% do pill_tags.append({
+        tag: resource[pill_tag.tag].name || resource[pill_tag.tag],
+        color: color,
+        filter: pill_tag.tag,
+        hide: pill_tag.hide
+      }) %}
+    {% endif %}
+  {% endfor %}
+
+  {% for text_tag in map.text_tags %}
+    {% if type(resource[text_tag.tag]) == "list" %}
+      {% for tag in resource[text_tag.tag] %}
+        {% do text_tags.append({
+          icon_type: tag.icon_type,
+          fontawesome_icon: tag.fontawesome_icon,
+          image_icon: tag.image_con,
+          tag: tag.name,
+          filter: text_tag.tag,
+          hide: text_tag.hide
+        }) %}
+      {% endfor %}
+    {% else %}
+      {% do text_tags.append({
+        icon_type: tag.icon_type,
+        fontawesome_icon: tag.fontawesome_icon,
+        image_icon: tag.image_icon,
+        tag: resource[text_tag.tag].name || resource[text_tag.tag],
+        filter: text_tag.tag,
+        hide: text_tag.hide
+      }) %}
+    {% endif %}
+  {% endfor %}
+{%- endmacro -%}
+
+{# Set query for data call #}
+{%- macro set_query(module, query_strings) -%}
+  {% if module.query.limit > 100 %}
+    {% set limit = 100 %}
+  {% elif module.data_source == 'crm-objects' %}
+    {% set limit = module.query.limit || 1000 %}
+  {% else %}
+    {% set limit = module.query.limit %}
+  {% endif %}
+
+  {% if limit %}
+    {% do query_strings.append('limit=' ~ limit) %}
+  {% endif %}
+
+  {% if module.query.order %}
+    {% if module.query.reverse_order %}
+      {% do query_strings.append('order=-' ~ module.query.order) %}
+    {% else %}
+      {% do query_strings.append('order=' ~ module.query.order) %}
+    {% endif %}
+  {% endif %}
+
+  {% if module.query.filter|length > 0 %}
+    {% for filter in module.query.filter %}
+      {% do query_strings.append(filter.column ~ "__" ~ filter.query_type ~ '=' ~ filter.value) %}
+    {% endfor %}
+  {% endif %}
+{%- endmacro -%}
+
+{# Get resources from Blog, HubDB, or manual #}
+{%- macro get_resources(module, resources) -%}
+  {% if module.data_source == "manual" %}
+    {% for resource in module.manual_resources %}
+      {% do resource.put('id', name ~ '-' ~ loop.index) %}
+      {% do resource.put('show_content', ['thumbnail','date','tags','read-time','summary','author']) %}
+      {% do resources.append(resource) %}
+    {% endfor %}
+  {% endif %}
+
+  {% if module.data_source == 'crm-objects' %}
+    {% set objectsMap = module.crm_objects %}
+    {% set source = objectsMap.crmobject_source %}
+    {% if source == 'custom' %}
+      {% set source = objectsMap.custom_object_name %}
+    {% endif %}
+
+    {% set fields = [objectsMap.thumbnail,objectsMap.date,objectsMap.eyebrow,objectsMap.title,objectsMap.summary,objectsMap.details.text,objectsMap.aside,objectsMap.link,objectsMap.pill_tags|map('tag')|join(','),objectsMap.text_tags|map('tag')|join(',')]|join(',') %}
+    {% for tags in objectsMap.pills_tags|merge(objectsMap.text_tags) %}
+      {% set fields = fields|merge([tags.tag]) %}
+    {% endfor %}
+
+    {% set query_strings = [] %}
+    {{ set_query(module, query_strings) }}
+    {% set query = query_strings|join('&') %}
+
+    {% set objects = crm_objects(source, query, fields) %}
+
+    {% if module.query.limit > 100 || !module.query.limit %}
+      {% set repeat = (module.query.limit || 1000) / 100 %}
+
+      {% set currentLoop = {loop: 1} %}
+      {% set results = objects.results %}
+      {% set hasMore = {boolean: true} %}
+
+      {% for x in range(1, repeat|int) %}
+        {% set new_query = query ~ '&offset=' ~ (x * 100) %}
+        {% if hasMore.boolean == true %}
+          {% set batch = crm_objects(source, new_query, fields) %}
+          {% do results.extend(batch.results) %}
+
+          {% if batch.has_more == false %}
+            {% do hasMore.update({'boolean': false}) %}
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+
+      {% do objects.update({"results": results}) %}
+    {% endif %}
+
+    {% set card_color = {index: 0} %}
+
+    {% for object in objects.results %}
+      {% set pill_tags = [] %}
+      {% set text_tags = [] %}
+      {% set tags = set_tags(object, objectsMap, pill_tags, text_tags) %}
+
+      {% set details = {
+        text: object[objectsMap.details.text],
+        text_size: objectsMap.details.text_size,
+        lists_icon: objectsMap.details.lists_icon,
+        lists_columns: objectsMap.details.lists_columns,
+        lists_column_count_desktop: objectsMap.details.lists_column_count_desktop,
+        lists_column_count_tablet: objectsMap.details.lists_column_count_tablet,
+        lists_column_count_mobile: objectsMap.details.lists_column_count_mobile
+      } %}
+
+      {% set resource_data = {
+        id: 'object-' ~ object.id,
+        date: object[objectsMap.date]|strtodate('M/d/yy'),
+        summary: object[objectsMap.summary]|striptags,
+        details: details,
+        aside: object[objectsMap.aside],
+        link: {
+          url: {
+            href: object[objectsMap.link]
+          }
+        },
+        pill_tags: pill_tags,
+        text_tags: text_tags,
+        thumbnail: {
+          src: object[objectsMap.thumbnail]
+        },
+        title: object[objectsMap.title],
+        eyebrow: object[objectsMap.eyebrow],
+        show_content: ['thumbnail','date','tags','read-time','summary','author']
+      } %}
+
+      {% do resources.append(resource_data) %}
+    {% endfor %}
+  {% endif %}
+
+  {% if module.data_source == "hubdb" %}
+    {% set card_color = {index: 0} %}
+
+    {% set query_strings = [] %}
+    {{ set_query(module, query_strings) }}
+    {% set query = query_strings|join('&') %}
+
+    {% for resource in hubdb_table_rows(module.hubdb_resources.table, query) %}
+      {% set pill_tags = [] %}
+      {% set text_tags = [] %}
+      {% set tags = set_tags(resource, module.hubdb_resources, pill_tags, text_tags) %}
+
+      {% set details = {
+        text: resource[module.hubdb_resources.details.text],
+        text_size: module.hubdb_resources.details.text_size,
+        lists_icon: module.hubdb_resources.details.lists_icon,
+        lists_columns: module.hubdb_resources.details.lists_columns,
+        lists_column_count_desktop: module.hubdb_resources.details.lists_column_count_desktop,
+        lists_column_count_tablet: module.hubdb_resources.details.lists_column_count_tablet,
+        lists_column_count_mobile: module.hubdb_resources.details.lists_column_count_mobile
+      } %}
+
+      {% set resource_data = {
+        id: 'hubdb-' ~ resource.hs_id,
+        date: resource[module.hubdb_resources.date],
+        summary: resource[module.hubdb_resources.summary]|striptags,
+        details: details,
+        aside: resource[module.hubdb_resources.aside],
+        link: {
+          url: {
+            href: resource[module.hubdb_resources.link]
+          }
+        },
+        pill_tags: pill_tags,
+        text_tags: text_tags,
+        thumbnail: {
+          src: resource[module.hubdb_resources.thumbnail].url,
+          width: resource[module.hubdb_resources.thumbnail].width,
+          height: resource[module.hubdb_resources.thumbnail].height,
+          alt: resource[module.hubdb_resources.thumbnail].altText
+        },
+        title: resource[module.hubdb_resources.title],
+        eyebrow: resource[module.hubdb_resources.eyebrow],
+        show_content: ['thumbnail','date','tags','read-time','summary','author']
+      } %}
+
+      {% do resources.append(resource_data) %}
+    {% endfor %}
+  {% endif %}
+
+  {% if module.data_source == "blog" %}
+    {% set blog_posts = [] %}
+    {% set blog = module.blog_posts.blog || "default" %}
+    {% set operator = module.blog_posts.query.tag_logic|tojson %}
+    {% set tag_filter = module.blog_posts.query.tags || [] %}
+    {% set limit = module.blog_posts.query.limit %}
+
+    {% if module.blog_posts.query.pull_tags && content.topic_list %}
+      {% for tag in content.topic_list %}
+        {% do tag_filter.append(tag.slug) %}
+      {% endfor %}
+    {% endif %}
+
+    {% macro posts_to_array(post) %}
+      {% set tags = [] %}
+
+      {% for tag in post.topic_list %}
+        {% do tags.append({
+          tag: tag.name,
+          filter: 'tags',
+          filter_type: 'tag',
+          hide: module.blog_posts.include is not containing "tags"
+        }) %}
+      {% endfor %}
+
+      {% do tags.append({
+        tag: post.blog_author.display_name,
+        filter: 'authors',
+        filter_type: 'author',
+        hide: module.blog_posts.include is not containing "author"
+      }) %}
+
+      {% set read_time = post.post_body|wordcount|divide(300) %}
+      {% set read_time_text = " " + module.strings.read_time_text if module.strings.read_time_text else "" %}
+
+      {% do tags.append({
+        tag: read_time_text|replace('%', read_time),
+        hide: module.blog_posts.include is not containing "read-time"
+      }) %}
+
+      {% set resource_data = {
+        id: 'post-' ~ post.id,
+        date: post.publish_date,
+        summary: post.meta_description,
+        link: {
+          url: {
+            href: post.absolute_url
+          }
+        },
+        text_tags: tags,
+        pill_tags: [],
+        thumbnail: {
+          src: post.featured_image,
+          alt: post.featured_image_alt_text
+        },
+        title: post.name,
+        show_content: module.blog_posts.include
+      } %}
+
+      {% do resources.append(resource_data) %}
+    {% endmacro %}
+
+    {% if module.blog_posts.post_type == 'related' %}
+      {% related_blog_posts
+        limit=limit,
+        blog_ids="{{ blog }}",
+        tags="{{ tag_filter|join(',') }}",
+        blog_authors="{{ module.blog_posts.query.authors|join(',') }}"
+        start_date="{{ format_datetime(module.blog_posts.query.start_date, 'yyyy-MM-dd') if module.blog_posts.query.start_date }}",
+        end_date="{{ format_datetime(module.blog_posts.query.end_date, 'yyyy-MM-dd') if module.blog_posts.query.end_date}}",
+        blog_post_ids="{{ module.blogs.relevant_posts|join(',') }}",
+        blog_post_override="{{ module.blog_posts.override|join(',') }}",
+        post_formatter="posts_to_array",
+        no_wrapper=true
+      %}
+    {% else %}
+      {% if module.blog_posts.post_type == 'recent' %}
+        {% set operator = module.blog_posts.query.recent_tag_logic %}
+        {% set tag_filter = module.blog_posts.query.recent_tags %}
+        {% set author_filter = module.blog_posts.query.author %}
+
+        {% if module.blog_posts.query.recent_pull_tags && content.topic_list %}
+          {% for tag in content.topic_list %}
+            {% do tag_filter.append(tag.slug) %}
+          {% endfor %}
+        {% endif %}
+
+        {% if module.blog_posts.query.query_by == 'tags' %}
+          {% set blog_posts = blog_recent_tag_posts(blog, tag_filter, limit, operator) %}
+        {% elif module.blog_posts.query.query_by == 'author' %}
+          {% set blog_posts = blog_recent_author_posts(blog, author_filter, limit) %}
+        {% else %}
+          {% set blog_posts = blog_recent_posts(blog, limit) %}
+        {% endif %}
+      {% elif module.blog_posts.post_type == 'popular' %}
+        {% set blog_posts = blog_popular_posts(blog, limit, tag_filter, module.blog_posts.time_frame|tojson, operator) %}
+      {% elif module.blog_posts.post_type == 'listing' %}
+        {% if module.blog_posts.query.query_by == 'tags' %}
+          {% set blog_posts = [] %}
+
+          {% for content in contents %}
+            {% set add = {'add_to_array': false} %}
+
+            {% for tag in module.blog_posts.query.tags %}
+              {% if tag in content.topic_list|map('slug') %}
+                {% do add.update({'add_to_array': true}) %}
+              {% endif %}
+            {% endfor %}
+
+            {% if add.add_to_array == true %}
+              {% do blog_posts.append(content) %}
+            {% endif %}
+          {% endfor %}
+        {% elif module.blog_posts.query.query_by == 'author' %}
+          {% set blog_posts = [] %}
+
+          {% for content in contents %}
+            {% set add = {'add_to_array': false} %}
+
+            {% for author in module.blog_posts.query.authors %}
+              {% if content.blog_author.display_name == author %}
+                {% do add.update({'add_to_array': true}) %}
+              {% endif %}
+            {% endfor %}
+
+            {% if add.add_to_array == true %}
+              {% do blog_posts.append(content) %}
+            {% endif %}
+          {% endfor %}
+        {% else %}
+          {% set blog_posts = contents %}
+        {% endif %}
+      {% endif %}
+
+      {% for post in blog_posts %}
+        {{ posts_to_array(post) }}
+      {% endfor %}
+    {% endif %}
+  {% endif %}
+{%- endmacro -%}
+
+{# Take a string and convert it to snake_case. #}
+{%- macro to_snake_case(str) -%}
+  {{ str|lower|regex_replace('[^\\s\\w]', '')|regex_replace('\\s+', '-') }}
+{%- endmacro -%}

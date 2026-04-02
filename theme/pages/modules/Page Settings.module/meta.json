@@ -1,0 +1,15 @@
+{
+  "label": "Page Settings",
+  "icon": "../../../assets/icons/page-settings.svg",
+  "inline_help_text": "Settings that effect global elements or the page as a whole such as header options, custom social meta, and index settings.",
+  "help_text": "",
+  "css_assets": [],
+  "js_assets": [],
+  "other_assets": [],
+  "host_template_types": ["PAGE","BLOG_POST","BLOG_LISTING"],
+  "categories": ["functionality"],
+  "tags": ["settings","layout"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": false
+}

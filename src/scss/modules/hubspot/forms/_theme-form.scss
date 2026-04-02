@@ -1,0 +1,274 @@
+.lwt-media--form {
+  $block: &;
+
+  background-color: var(--form-background);
+
+  @include borders('form');
+
+  &--button {
+    &-left {
+      .actions {
+        text-align: left;
+      }
+
+      .hs-button {
+        display: block;
+        max-width: fit-content;
+        margin-left: 0;
+        margin-right: auto;
+      }
+    }
+
+    &-center {
+      .actions {
+        text-align: center;
+      }
+
+      .hs-button {
+        display: block;
+        max-width: fit-content;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    &-right {
+      .actions {
+        text-align: right;
+      }
+
+      .hs-button {
+        display: block;
+        max-width: fit-content;
+        margin-left: auto;
+        margin-right: 0;
+      }
+    }
+
+    &-full {
+      .hs-button,
+      .button {
+        width: 100%;
+      }
+    }
+  }
+
+  &--single-line {
+    position: relative;
+
+    --input-padding: 30px;
+
+    form,
+    .hs-form {
+      display: flex;
+      padding-top: 1rem;
+    }
+
+    .hs_error_rollup {
+      display: none;
+    }
+
+    .hs-form-field {
+      flex-grow: 1;
+
+      > label {
+        position: absolute;
+        bottom: 100%;
+        margin: 0 0 var(--label-margin-bottom);
+      }
+    }
+
+    .hs-input,
+    #hs-pwd-widget-password {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+      border-top-left-radius: var(--button-radius);
+      border-bottom-left-radius: var(--button-radius);
+    }
+
+    .hs-button {
+      margin-top: 0;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+      white-space: nowrap !important;
+    }
+
+    .actions {
+      margin: 0;
+    }
+
+    .hs-input,
+    #hs-pwd-widget-password,
+    .hs-button {
+      height: var(--input-single-height);
+      padding-top: var(--field-padding-top);
+      padding-bottom: var(--field-padding-bottom);
+      font-size: var(--input-size);
+    }
+
+    .hs_recaptcha {
+      position: absolute;
+      top: 100%;
+    }
+  }
+
+  &--inset-labels {
+    .hs-form.hs-form.hs-form {
+      > .hs-form-field + .hs-form-field,
+      [class*=form-columns] + [class*=form-columns] {
+        margin-top: calc(var(--row-spacing) + var(--help-size));
+      }
+    }
+
+    .hs-fieldtype-text,
+    .hs-fieldtype-textarea,
+    .hs-fieldtype-number,
+    .hs-fieldtype-phonenumber,
+    .hs-fieldtype-date {
+      display: flex;
+      flex-direction: column;
+
+      > label {
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 0 var(--field-padding-left);
+        transition: 0.2s;
+        cursor: text;
+        pointer-events: none;
+        white-space: nowrap;
+        width: 100%;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        line-height: 1;
+        color: var(--placeholder-color);
+        height: var(--input-single-height);
+        display: flex;
+        align-items: center;
+      }
+
+      &.hs-input-focused {
+        > label {
+          font-size: var(--help-size);
+          padding: 0;
+          margin-top: 0;
+          top: calc(0px - (var(--input-single-height) / 2));
+          color: var(--labels-color);
+          align-items: flex-start;
+        }
+
+        + .hs-fieldtype-text,
+        + .hs-fieldtype-textarea,
+        + .hs-fieldtype-number,
+        + .hs-fieldtype-phonenumber,
+        + .hs-fieldtype-date {
+          &:not(.hs-input-focused) {
+            > label {
+              top: calc(var(--field-padding-top));
+            }
+          }
+        }
+      }
+
+      .hs-field-desc {
+        order: 1;
+        margin-top: var(--help-margin-bottom);
+        margin-bottom: 0;
+        text-align: right;
+      }
+    }
+  }
+
+  &-multistep {
+    &--form-added {
+      opacity: 0;
+      height: 0;
+    }
+
+    .hs_submit {
+      display: none;
+    }
+
+    .form-multistep-progress {
+      max-width: 90%;
+      margin-right: auto;
+      margin-left: auto;
+      margin-bottom: calc(var(--space-section) * 1.5);
+
+      &::before {
+        content: '';
+        display: block;
+        width: 100%;
+        height: var(--progress-height, 2px);
+        background-color: var(--progress-color, var(--accent-secondary));
+      }
+
+      &__wrapper {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        width: calc(100% + (var(--step-size, 20px) * 2.5));
+        margin-left: calc(0px - (var(--step-size, 20px) * 2.5) / 2);
+      }
+
+      &__step {
+        @include un-button;
+
+        @include font-styles('step-label', 'base', false);
+
+        font-size: var(--step-label-size, var(--small-font-size));
+        max-width: calc(var(--step-size, 20px) * 2.5);
+        text-align: center;
+
+        @include bp(tablet, true) {
+          font-size: var(--step-label-mobile-size, var(--small-font-size));
+        }
+
+        &::before {
+          content: '';
+          display: block;
+          width: var(--step-size, 20px);
+          height: var(--step-size, 20px);
+          border: var(--step-next-border, 2px solid var(--accent-secondary));
+          background-color: var(--step-next-color, var(--bg-base));
+          border-radius: var(--step-radius, 100%);
+          margin: calc(0px - ((var(--step-size, 20px)  / 2) + var(--step-next-border-width, 2px))) auto 10px;
+        }
+
+        &--active,
+        &--previous {
+          &::before {
+            border: var(--step-border, 2px solid var(--accent-secondary));
+            background-color: var(--step-color, var(--accent-secondary));
+            margin: calc(0px - ((var(--step-size, 20px)  / 2) + var(--step-border-width, 2px))) auto 10px;
+          }
+        }
+
+        &--invalid {
+          color: var(--alerts-errors);
+
+          &:not(.form-multistep-progress__step--active) {
+            &::before {
+              border-color: var(--alerts-errors);
+              background-color: var(--alerts-errors);
+            }
+          }
+        }
+
+        &:disabled {
+          cursor: not-allowed;
+        }
+      }
+    }
+
+    .form-multistep-section {
+      &:not(.form-multistep-section--current) {
+        display: none;
+      }
+
+      .form-multistep-section__heading {
+        margin-bottom: var(--space-section);
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "label": "Blog Listing Settings",
+  "icon": "../../../assets/icons/blog-list-show-hide.svg",
+  "inline_help_text": "Show/hide sections in the blog listing and choose which blog listing view you want to edit (main, simple, tag, author).",
+  "help_text": "",
+  "css_assets": [],
+  "js_assets": [],
+  "other_assets": [],
+  "host_template_types": ["BLOG_LISTING"],
+  "categories": ["blog","functionality"],
+  "tags": ["layout"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": false
+}

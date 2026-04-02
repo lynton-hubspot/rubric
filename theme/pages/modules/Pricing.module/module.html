@@ -1,0 +1,149 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/styles.html' as styles %}
+
+{# --- STYLES --- #}
+{% set default = module.styles.default_box %}
+{% set featured = module.styles.featured_box %}
+
+{% set layout = module.layout %}
+{% macro layout(breakpoint) %}
+  .lwt-grid {
+    {{ styles.variable(layout[breakpoint].columns, layout[breakpoint].columns, 'grid-total') }}
+    {{ styles.variable(layout[breakpoint].row_spacing, layout[breakpoint].row_spacing~"px", 'grid-row') }}
+    {{ styles.variable(layout[breakpoint].column_spacing, layout[breakpoint].column_spacing~"px", 'grid-column') }}
+    {{ styles.variable(layout[breakpoint].justify, layout[breakpoint].justify, 'grid-justify') }}
+    {{ styles.variable(layout[breakpoint].align, layout[breakpoint].align, 'grid-align') }}
+  }
+{% endmacro %}
+
+{% call styles.block() %}
+  {% for breakpoint in styles.breakpoints %}
+    {% if breakpoint == "desktop" %}
+      {{ layout(breakpoint) }}
+    {% elif breakpoint == "tablet" %}
+      @media (max-width: 1024px) {
+        {{ layout(breakpoint) }}
+      }
+    {% elif breakpoint == "mobile" %}
+      @media (max-width: 768px) {
+        {{ layout(breakpoint) }}
+      }
+    {% endif %}
+  {% endfor %}
+
+  .lwt-pricing__box {
+    {{ styles.typography(default.title, 'title') }}
+    {{ styles.borders(default.title.border_style, 'divider') }}
+    {{ styles.typography(default.price, 'price') }}
+    {{ styles.typography(default.price.cents, 'price-cents') }}
+    {{ styles.typography(default.price.description, 'price-description') }}
+    {{ styles.box_style(default, 'box') }}
+    {{ styles.borders(default.title, 'divider') }}
+  }
+
+  .lwt-pricing__box--featured {
+    {{ styles.typography(featured.title, 'title') }}
+    {{ styles.borders(featured.title.border_style, 'divider') }}
+    {{ styles.typography(featured.feature_label, 'feature-label') }}
+    {{ styles.box_style(featured.feature_label, 'feature-label') }}
+    {{ styles.typography(featured.price, 'price') }}
+    {{ styles.typography(featured.price.cents, 'price-cents') }}
+    {{ styles.typography(featured.price.description, 'price-description') }}
+    {{ styles.box_style(featured, 'box') }}
+  }
+{% endcall %}
+
+{# --- CLASSES --- #}
+{% set classes = ['lwt-pricing'] %}
+
+{# --- ATTRIBUTES --- #}
+{% set variables = [] %}
+
+{% if type == "logo-grid" %}
+  {% for breakpoint in styles.breakpoints %}
+    {% if module[breakpoint].columns %}
+      {% set rows = module.logos|count // module[breakpoint].columns %}
+      {% do variables.append('--logo-grid-template-'~breakpoint~': repeat('~module[breakpoint].columns~', 1fr)') %}
+    {% endif %}
+
+    {% if module[breakpoint].spacing %}
+      {% do variables.append('--logo-grid-spacing-'~breakpoint~':'~module[breakpoint].spacing~'px') %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+{% set attrs = {
+  "style": variables|join(';')
+} %}
+
+{% call modules.module_wrapper(module, classes|join(' '), attrs) %}
+  <ul class="lwt-pricing__boxes lwt-grid">
+    {% for box in module.boxes %}
+      {% set box_classes = ['lwt-pricing__box','lwt-grid__column'] %}
+      {% if box.featured %}
+        {% do box_classes.append('lwt-pricing__box--featured') %}
+
+        {% if module.styles.featured_box.dark_mode %}
+          {% do box_classes.append('lwt-mode--dark') %}
+        {% else %}
+          {% do box_classes.append('lwt-mode--base') %}
+        {% endif %}
+      {% else %}
+        {% if module.styles.default_box.dark_mode %}
+          {% do box_classes.append('lwt-mode--dark') %}
+        {% else %}
+          {% do box_classes.append('lwt-mode--base') %}
+        {% endif %}
+      {% endif %}
+
+      {% set box_styles = featured if box.featured else default %}
+
+      <li class="{{ box_classes|join(' ') }}">
+        <div class="lwt-pricing__box-wrapper">
+          {% if box.title || box.featured_label %}
+            <h3 class="lwt-pricing__box__heading">
+              {{ box.title }}
+
+              {% if box.featured %}
+                <span class="lwt-pricing__box__feature-label">{{ box.featured_label }}</span>
+              {% endif %}
+            </h3>
+
+            <hr/>
+          {% endif %}
+
+          {% if box.price || box.price_superscript || box.price_descriptor %}
+            <div class="lwt-pricing__box__price-wrapper">
+              <span class="screen-reader-text">{{ box.price_aria }}</span>
+              {% if box.price || box.price_superscript %}
+                <span class="lwt-pricing__box__price" aria-hidden="true">
+                  {{ box.price }}
+                  {% if box.price_superscript %}
+                    <span class="lwt-pricing__box__price-cents">
+                      {{ box.price_superscript }}
+                    </span>
+                  {% endif %}
+                </span>
+              {% endif %}
+
+              {% if box.price_descriptor %}
+                <span class="lwt-pricing__box__price-description">
+                  {{ box.price_descriptor }}
+                </span>
+              {% endif %}
+            </div>
+          {% endif %}
+
+          {% set text_scope = 'lwt-pricing__box--featured' if box.featured else 'lwt-pricing__box' %}
+          {{ modules.theme_text(box.additional_info, args = {
+            styles: box_styles.additional_info,
+            styles_scope: text_scope
+          }) }}
+
+        </div>
+
+        {{ modules.buttons_wrapper(box.buttons, box_styles.buttons) }}
+      </li>
+    {% endfor %}
+  </ul>
+{% endcall %}

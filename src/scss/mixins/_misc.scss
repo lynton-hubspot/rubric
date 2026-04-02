@@ -1,0 +1,47 @@
+/// Styles for a general close button
+@mixin close-button {
+  @include un-button;
+
+  cursor: pointer;
+  height: 20px;
+  width: 20px;
+  position: relative;
+  right: 0;
+  margin: 0;
+  margin-left: 1.5em;
+
+  @include hover-state {
+    &::after,
+    &::before {
+      background-color: var(--mobile-menu-close-color);
+    }
+  }
+
+  &::after,
+  &::before {
+    @include stick;
+
+    content: "";
+    width: 100%;
+    height: 1px;
+    margin: auto;
+    background-color: var(--body-text-color);
+    transform: rotate(45deg);
+    transition: 0.2s background-color;
+  }
+
+  &::after {
+    transform: rotate(-45deg);
+  }
+}
+
+/// Styles for a dropdown arrow.
+///
+/// @param {number} $size [11px] - The size of the arrow.
+@mixin dropdown-arrow() {
+  width: var(--dropdown-arrow-size);
+  height: var(--dropdown-arrow-size);
+  border-right: 3px solid var(--base-color, var(--dropdown-arrow-color));
+  border-bottom: 3px solid var(--base-color, var(--dropdown-arrow-color));
+  transform: rotate(45deg) translateY(-50%);
+}

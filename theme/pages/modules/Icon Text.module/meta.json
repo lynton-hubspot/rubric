@@ -1,0 +1,15 @@
+{
+  "label": "Icon Text",
+  "icon": "../../../assets/icons/icons-with-text.svg",
+  "inline_help_text": "Content block with optional icon, text, and buttons.",
+  "help_text": "",
+  "css_assets": [],
+  "js_assets": [],
+  "other_assets": [],
+  "host_template_types": ["PAGE","BLOG_POST","BLOG_LISTING"],
+  "categories": ["text"],
+  "tags": ["text","rich_text","buttons","cta","icon","image","interaction"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": true
+}

@@ -1,0 +1,331 @@
+.lwt-filters {
+  $block: &;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 30px;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+
+    > li {
+      @include bp(tablet, true) {
+        display: block;
+        width: 100%;
+      }
+    }
+  }
+
+  &__styles {
+    display: flex;
+    align-items: center;
+  }
+
+  &__item {
+    @include bp(tablet, true) {
+      &.lwt-select-nav {
+        display: block;
+        border: var(--filter-select-border, var(--global-border));
+        border-radius: var(--filter-select-radius, var(--global-radius));
+        background: var(--filter-select-background, var(--bg-base));
+        padding: 15px 5%;
+
+        .lwt-select-nav__options {
+          border: none;
+          background: none;
+          box-shadow: none;
+        }
+
+        &--active {
+          .lwt-select-nav__options {
+            position: static;
+          }
+        }
+      }
+    }
+
+    &--style {
+      @include un-button;
+
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--style-icon-size, 45px);
+      height: var(--style-icon-size, 45px);
+      border: var(--style-icon-border, none);
+      border-radius: var(--style-icon-border-radius, 100%);
+      background-color: var(--style-icon-background, transparent);
+      padding: var(--style-icon-padding, 12px);
+
+      + .lwt-filters__item--style {
+        margin-left: 5px;
+      }
+
+      svg {
+        --filter-style-color: var(--style-icon-color, var(--accent-tertiary));
+
+        max-height: 100%;
+        max-width: 100%;
+        transition: all 0.3s;
+      }
+
+      @include hover-state('&.lwt-filters__item--active') {
+        --filter-style-color-hover: var(--style-icon-color-hover, var(--style-icon-color, var(--accent-primary)));
+
+        background-color: var(--style-icon-background-hover, var(--style-icon-background, var(--bg-light)));
+        border-color: var(--style-icon-border-hover, var(--style-icon-border-color));
+      }
+    }
+  }
+}
+
+.lwt-select-nav {
+  $block: &;
+
+  position: relative;
+
+  &__label {
+    @include font-styles('filter-label','h6', false);
+  }
+
+  &__selected-option {
+    @include font-styles('filter-placeholder', 'base', false);
+
+    font-size: var(--filter-placeholder-size, var(--h6-size));
+    color: var(--filter-placeholder-color, var(--h6-color));
+
+    @include bp(tablet, true) {
+      font-size: var(--filter-placeholder-mobile-size, var(--h6-mobile-size));
+    }
+  }
+
+  @include hover-state() {
+    #{$block}__label {
+      @include font-styles-min('filter-label', 'h6');
+    }
+
+    #{$block}__selected-option {
+      @include font-styles-hover('filter-placeholder','base');
+
+      color: var(--filter-placeholder-hover-color, var(--filter-placeholder-color, var(--h6-color)));
+    }
+  }
+
+  &__toggle {
+    @include un-button;
+
+    font-weight: normal;
+    font-size: 1em;
+    width: 100%;
+    display: flex;
+    align-items: center;
+
+    span {
+      white-space: nowrap;
+      overflow: hidden;
+      max-width: 250px;
+      text-overflow: ellipsis;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      vertical-align: middle;
+      line-height: 1.1em;
+
+      + span {
+        margin-left: 6px;
+      }
+
+      + svg {
+        margin-left: 6px;
+
+        @include bp(tablet, true) {
+          position: absolute;
+          right: 5%;
+        }
+      }
+
+      img,
+      svg {
+        width: auto;
+        height: var(--filter-icon-size, var(--filter-label-size, var(--h6-size)));
+        fill: var(--filter-icon-color, var(--accent-tertiary));
+        stroke: var(--filter-icon-color, var(--accent-tertiary));
+        background: var(--filter-icon-background);
+        border: var(--filter-icon-border);
+        border-radius: var(--filter-icon-radius);
+        padding: var(--filter-icon-padding);
+      }
+    }
+
+    > svg {
+      width: var(--filter-label-size, var(--h6-size));
+    }
+  }
+
+  &__options {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    margin: 0;
+    margin-top: 10px;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s;
+    transition-property: opacity, transform;
+    z-index: layer(top);
+    text-align: left;
+    background-color: var(--filter-select-background, var(--bg-base));
+    max-height: 200px;
+    overflow-y: auto;
+    width: 100%;
+    border: var(--filter-select-border, var(--global-border));
+    border-radius: var(--filter-select-border-radius, var(--global-radius));
+    box-shadow: var(--filter-select-shadow, none);
+    scrollbar-width: var(--filter-select-scrollbar-width, thin);
+    scrollbar-color: var(--filter-select-scrollbar-foreground-color, var(--bg-medium-dark)) var(--filter-select-scrollbar-background-color, var(--bg-light));
+
+    @include bp(tablet-portrait) {
+      width: 100%;
+      min-width: fit-content;
+    }
+
+    #{$block}--active &,
+    #{$block}__toggle[aria-expanded="true"] & {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    ul,
+    ol {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #{$block}__option {
+      letter-spacing: 0;
+      display: flex;
+      width: 100%;
+      white-space: nowrap;
+
+      label,
+      button:not(.lwt-filters__item--reset) {
+        @include un-button;
+        @include font-styles('filter-select','base', false);
+
+        font-size: var(--filter-select-size,var(--medium-font-size));
+        cursor: pointer;
+        width: 100%;
+
+        @include bp(tablet, true) {
+          font-size: var(--filter-select-mobile-size,var(--medium-font-size));
+        }
+      }
+
+      label,
+      button {
+        padding: var(--filter-select-padding, 10px 15px) !important;
+      }
+
+      label {
+        input {
+          &:not(:last-child) {
+            @include visually-hidden;
+          }
+
+          + span {
+            display: flex;
+            align-items: center;
+
+            &::before {
+              content: "";
+              display: block;
+              width: var(--input-choice-height, 1em);
+              height: var(--input-choice-height, 1em);
+              flex-shrink: 0;
+              margin-right: 0.5em;
+              background-color: var(--input-choice-background);
+
+              @include borders('input-choice');
+            }
+          }
+
+          &:checked {
+            + span {
+              &::before {
+                box-shadow: 0 0 0 3px var(--input-choice-background) inset;
+                background-color: var(--input-choice-background-focus, var(--input-choice-background));
+                border-color: var(--input-choice-border-focus, var(--input-choice-border-color));
+              }
+            }
+          }
+        }
+      }
+
+      &--active {
+        background-color: var(--filter-option-active, var(--bg-light));
+      }
+
+      &:focus-within {
+        background-color: var(--filter-option-focus, var(--bg-medium));
+      }
+    }
+  }
+
+  li {
+    margin: 0;
+  }
+
+  &--date {
+    #{$block}__selected-option {
+      position: relative;
+      max-width: 100%;
+      white-space: unset;
+      overflow: visible;
+
+      input[type="date"],
+      input[type="month"] {
+        @include font-styles('filter-placeholder', 'base');
+
+        position: absolute;
+        z-index: -1;
+        left: 0;
+        border: none;
+        padding: 0;
+        color: rgba(0,0,0,0);
+        cursor: pointer;
+        background: transparent;
+
+        &:focus {
+          border: none;
+          outline: none;
+        }
+
+        &::-webkit-calendar-picker-indicator {
+          position: absolute;
+          top: 0;
+          right: 0;
+          width: 100%;
+          height: 100%;
+          padding: 0;
+          color: transparent;
+          background: transparent;
+        }
+
+        &::-webkit-datetime-edit,
+        &::-webkit-datetime-edit-day-field:focus,
+        &::-webkit-datetime-edit-month-field:focus,
+        &::-webkit-datetime-edit-year-field:focus,
+        &::-webkit-datetime-edit-year-field,
+        &::-webkit-datetime-edit-month-field,
+        &::-webkit-datetime-edit-day-field {
+          background: transparent;
+          color: rgba(0,0,0,0);
+        }
+      }
+    }
+  }
+}

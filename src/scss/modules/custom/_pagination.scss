@@ -1,0 +1,96 @@
+.lwt-pagination {
+  width: 100%;
+  background: var(--pagination-background);
+  border: var(--pagination-border);
+  border-radius: var(--pagination-radius);
+  padding: var(--pagination-padding);
+
+  &__wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  &-item {
+    display: flex;
+    align-items: center;
+
+    &__number,
+    &__arrow {
+      @include un-button;
+    }
+
+    &__number {
+      @include font-styles('pagination-number','base',false);
+
+      font-size: var(--pagination-number-size, var(--small-font-size));
+      margin: 0 var(--pagination-spacing, 5px);
+      transition: all 0.3s;
+
+      @include bp(tablet, true) {
+        font-size: var(--pagination-number-mobile-size, var(--small-font-size));
+      }
+
+      &:disabled {
+        @include font-styles('pagination-current', 'base', false);
+
+        font-size: var(--pagination-current-size, var(--pagination-size, var(--small-font-size)));
+        font-weight: var(--pagination-current-variant, bold);
+        text-decoration: var(--pagination-current-decoration, underline);
+        text-underline-offset: 3px;
+
+        @include bp(tablet, true) {
+          font-size: var(--pagination--current-mobile-size, var(--small-font-size));
+        }
+      }
+
+      @include hover-state('&:focus-visible') {
+        @include font-styles-min('pagination-number-hover','hyperlink-hover');
+        text-underline-offset: 3px;
+      }
+    }
+
+    &__arrow {
+      border: var(--pagination-arrow-border, var(--global-border));
+      border-radius: var(--pagination-arrow-border-radius, 100%);
+      background: var(--pagination-arrow-background, var(--bg-base));
+      width: var(--pagination-arrow-size, var(--pagination-number-size, var(--h6-size)));
+      height: var(--pagination-arrow-size, var(--pagination-number-size, var(--h6-size)));
+      padding: var(--pagination-arrow-padding, 5px);
+      box-sizing: content-box;
+      transition: all 0.3s;
+
+      svg {
+        height: 100%;
+        width: auto;
+      }
+
+      &-prev {
+        margin-right: calc(var(--pagination-spacing, 5px) * 2);
+
+        svg {
+          transform: rotate(90deg);
+        }
+      }
+
+      &-next {
+        margin-left: calc(var(--pagination-spacing, 5px) * 2);
+
+        svg {
+          transform: rotate(-90deg);
+        }
+      }
+
+      @include hover-state('&:focus-visible') {
+        --pagination-arrow-color: var(--pagination-arrow-color-hover, white);
+
+        border-color: var(--pagination-arrow-border-hover, var(--accent-primary));
+        background: var(--pagination-arrow-background-hover, var(--accent-primary));
+      }
+    }
+  }
+}

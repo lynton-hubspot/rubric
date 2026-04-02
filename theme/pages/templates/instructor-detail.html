@@ -1,0 +1,37 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: "../../assets/screenshots/templates/instructor-detail.png"
+  label: "Instructor Detail"
+-->
+
+{% module
+  'page_settings'
+  path="../modules/Page Settings",
+  label="Page Settings",
+  export_to_template_context=True
+%}
+
+{% extends '../partials/base.html' %}
+
+{% block body %}
+  {% dnd_area "rubric_instructor_5" %}
+    {% include_dnd_partial path='../sections/hero-simple.html'
+      context={
+        "heading": "Faculty & Staff",
+        "subheading": " "
+      }
+    %}
+
+    {% include_dnd_partial path='../sections/personal-details.html' %}
+
+    {% dnd_section padding={'top': 0, 'bottom': 0} %}
+      {% dnd_module path="../modules/Decoration" %}{% end_dnd_module %}
+    {% end_dnd_section %}
+
+    {% include_dnd_partial path='../sections/text-details.html' %}
+
+    {% include_dnd_partial path='../sections/resource-slider.html' %}
+  {% end_dnd_area %}
+{% endblock body %}

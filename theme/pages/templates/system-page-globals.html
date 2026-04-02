@@ -1,0 +1,237 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  label: System Page Globals
+  screenshotPath: "../../assets/screenshots/templates/system-globals.png"
+  label: "System Page Globals"
+-->
+
+{% set template_body_classes = "system-page system-page--subscription system-page--membership system-page--unsubscribe system-page--preferences system-page--confirmation system-page--search-results system-page--password system-page--reset-password system-page--reset-password system-page--register system-page--membership-login system-page--error" %}
+
+{% module
+  'page_settings'
+  path="../modules/Page Settings",
+  label="Page Settings",
+  header_transparent=false,
+  export_to_template_context=True
+%}
+
+{% block header %}
+{% endblock %}
+
+{% extends '../partials/base.html' %}
+
+{% block body %}
+  <div style="padding-top: 50px; padding-bottom: 100px; max-width: 1200px; margin: 0 auto;">
+    {% module
+      'text'
+      path="../modules/Text",
+      visible_elements=['heading','subheading'],
+      heading="Edit System Page Globals",
+      semantic_heading_level=1,
+      style_heading_level=2,
+      subheading="This template is purely for a simple way of accessing and editing system page content. Create a page using this template (do not publish the page) and click into the sections below to edit and publish the global content."
+    %}
+  </div>
+
+  <div style="padding-bottom: 50px; max-width: 1400px; margin: 0 auto;">
+    {% module
+      'text'
+      path="../modules/Text",
+      visible_elements=['heading'],
+      heading="404 Error",
+      styles={
+        "alignment": {
+          "desktop": {
+            "text_align": "CENTER"
+          }
+        }
+      }
+    %}
+  </div>
+
+  {% global_partial path="../partials/system/404.html" %}
+
+  <div style="padding-top: 75px; padding-bottom: 50px; max-width: 1400px; margin: 0 auto;">
+    {% module
+      'text'
+      path="../modules/Text",
+      visible_elements=['heading'],
+      heading="500 Error",
+      styles={
+        "alignment": {
+          "desktop": {
+            "text_align": "CENTER"
+          }
+        }
+      }
+    %}
+  </div>
+
+  {% global_partial path="../partials/system/500.html" %}
+
+  <div style="padding-top: 75px; padding-bottom: 50px; max-width: 1400px; margin: 0 auto;">
+    {% module
+      'text'
+      path="../modules/Text",
+      visible_elements=['heading'],
+      heading="Membership Login",
+      styles={
+        "alignment": {
+          "desktop": {
+            "text_align": "CENTER"
+          }
+        }
+      }
+    %}
+  </div>
+
+  {% global_partial path="../partials/system/membership-login.html" %}
+
+  <div style="padding-top: 75px;  padding-bottom: 50px; max-width: 1400px; margin: 0 auto;">
+    {% module
+      'text'
+      path="../modules/Text",
+      visible_elements=['heading'],
+      heading="Membership Registration",
+      styles={
+        "alignment": {
+          "desktop": {
+            "text_align": "CENTER"
+          }
+        }
+      }
+    %}
+  </div>
+
+  {% global_partial path="../partials/system/membership-registration.html" %}
+
+  <div style="padding-top: 75px;  padding-bottom: 50px; max-width: 1400px; margin: 0 auto;">
+    {% module
+      'text'
+      path="../modules/Text",
+      visible_elements=['heading'],
+      heading="Membership Reset Password Request",
+      styles={
+        "alignment": {
+          "desktop": {
+            "text_align": "CENTER"
+          }
+        }
+      }
+    %}
+  </div>
+
+  {% global_partial path="../partials/system/membership-reset-password-request.html" %}
+
+  <div style="padding-top: 75px;  padding-bottom: 50px; max-width: 1400px; margin: 0 auto;">
+    {% module
+      'text'
+      path="../modules/Text",
+      visible_elements=['heading'],
+      heading="Membership Reset Password",
+      styles={
+        "alignment": {
+          "desktop": {
+            "text_align": "CENTER"
+          }
+        }
+      }
+    %}
+  </div>
+
+  {% global_partial path="../partials/system/membership-reset-password.html" %}
+
+  <div style="padding-top: 75px;  padding-bottom: 50px; max-width: 1400px; margin: 0 auto;">
+    {% module
+      'text'
+      path="../modules/Text",
+      visible_elements=['heading'],
+      heading="Password Prompt",
+      styles={
+        "alignment": {
+          "desktop": {
+            "text_align": "CENTER"
+          }
+        }
+      }
+    %}
+  </div>
+
+  {% global_partial path="../partials/system/password-prompt.html" %}
+
+  <div style="padding-top: 75px;  padding-bottom: 50px; max-width: 1400px; margin: 0 auto;">
+    {% module
+      'text'
+      path="../modules/Text",
+      visible_elements=['heading'],
+      heading="Site Search  Results",
+      styles={
+        "alignment": {
+          "desktop": {
+            "text_align": "CENTER"
+          }
+        }
+      }
+    %}
+  </div>
+
+  {% global_partial path="../partials/system/search-results.html" %}
+
+  <div style="padding-top: 75px;  padding-bottom: 50px; max-width: 1400px; margin: 0 auto;">
+    {% module
+      'text'
+      path="../modules/Text",
+      visible_elements=['heading'],
+      heading="Subscription Unknown Contact",
+      styles={
+        "alignment": {
+          "desktop": {
+            "text_align": "CENTER"
+          }
+        }
+      }
+    %}
+  </div>
+
+  {% global_partial path="../partials/system/subscription-unknown-contact.html" %}
+
+  <div style="padding-top: 75px;  padding-bottom: 50px; max-width: 1400px; margin: 0 auto;">
+    {% module
+      'text'
+      path="../modules/Text",
+      visible_elements=['heading'],
+      heading="Subscription Preferences",
+      styles={
+        "alignment": {
+          "desktop": {
+            "text_align": "CENTER"
+          }
+        }
+      }
+    %}
+  </div>
+
+  {% global_partial path="../partials/system/subscription-preferences.html" %}
+
+  <div style="padding-top: 75px;  padding-bottom: 50px; max-width: 1400px; margin: 0 auto;">
+    {% module
+      'text'
+      path="../modules/Text",
+      visible_elements=['heading'],
+      heading="Subscription Confirmation",
+      styles={
+        "alignment": {
+          "desktop": {
+            "text_align": "CENTER"
+          }
+        }
+      }
+    %}
+  </div>
+
+  {% global_partial path="../partials/system/subscription-confirmation.html" %}
+{% endblock %}
+
+{% block footer %}
+{% endblock %}

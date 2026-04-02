@@ -1,0 +1,14 @@
+.theme-text {
+  max-width: var(--text-max-width, none);
+  background-color: var(--text-background-color, transparent);
+  margin-left: auto;
+  margin-right: auto;
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}

@@ -1,0 +1,550 @@
+<!--
+  templateType: section
+  label: Course Listing
+  description: "A detailed resource listing with pagination."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/course-listing.png'
+-->
+
+{% dnd_section
+  padding={
+    'top': theme.global.spacing.sections / 2,
+    'bottom': theme.global.spacing.sections / 2
+  }
+%}
+  {% dnd_module
+    path="../modules/Filterable Resources",
+    listing_styles=['list'],
+    list_style="detailed",
+    manual_resources=[
+      {
+        'title': 'Intro To Lorem Ipsum Dolor',
+        'details': {
+          'text': '<p>Lorem ipsum dolor sit amet consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat sed diam voluptua. At vero eos et accusam et justo duo</p><ul><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li></ul>',
+          'text_size': 'medium',
+          'lists_columns': true,
+          'lists_column_count_desktop': 2,
+          'lists_column_count_tablet': 1,
+          'lists_column_count_mobile': 1
+        },
+        'aside': '24 Total Hrs / 6 - 8 Weeks',
+        'pill_tags': [
+          {
+            'tag': 'Business & Finance',
+            'filter': 'interest'
+          }
+        ],
+        'text_tags': [
+          {
+            'tag': 'Bachelor',
+            'filter': 'program_level',
+            'hide': true
+          },
+          {
+            'tag': 'Science',
+            'filter': 'study',
+            'hide': true
+          },
+          {
+            'tag': 'Bachelor of Science'
+          },
+          {
+            'tag': 'On Campus'
+          }
+        ],
+        'link': {
+          'url': {
+            'href': 'https://themes.lyntonweb.com'
+          }
+        }
+      },
+      {
+        'title': 'Communication 101',
+        'details': {
+          'text': '<p>Lorem ipsum dolor sit amet consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat sed diam voluptua. At vero eos et accusam et justo duo</p><ul><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li></ul>',
+          'text_size': 'medium',
+          'lists_columns': true,
+          'lists_column_count_desktop': 2,
+          'lists_column_count_tablet': 1,
+          'lists_column_count_mobile': 1
+        },
+        'aside': '24 Total Hrs / 6 - 8 Weeks',
+        'pill_tags': [
+          {
+            'tag': 'Personal Development',
+            'filter': 'interest'
+          }
+        ],
+        'text_tags': [
+          {
+            'tag': 'Certificate',
+            'filter': 'program_level'
+          },
+          {
+            'tag': 'Virtual'
+          }
+        ],
+        'link': {
+          'url': {
+            'href': 'https://themes.lyntonweb.com'
+          }
+        }
+      },
+      {
+        'title': 'Business Management',
+        'details': {
+          'text': '<p>Lorem ipsum dolor sit amet consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat sed diam voluptua. At vero eos et accusam et justo duo</p><ul><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li></ul>',
+          'text_size': 'medium',
+          'lists_columns': true,
+          'lists_column_count_desktop': 2,
+          'lists_column_count_tablet': 1,
+          'lists_column_count_mobile': 1
+        },
+        'aside': '24 Total Hrs / 6 - 8 Weeks',
+        'pill_tags': [
+          {
+            'tag': 'Business & Finance',
+            'filter': 'interest'
+          }
+        ],
+        'text_tags': [
+          {
+            'tag': 'Bachelor',
+            'filter': 'program_level',
+            'hide': true
+          },
+          {
+            'tag': 'Business Administration',
+            'filter': 'study',
+            'hide': true
+          },
+          {
+            'tag': 'Bachelor of Business Administration'
+          },
+          {
+            'tag': 'On Campus'
+          }
+        ],
+        'link': {
+          'url': {
+            'href': 'https://themes.lyntonweb.com'
+          }
+        }
+      },
+      {
+        'title': 'Game Design And Development',
+        'details': {
+          'text': '<p>Lorem ipsum dolor sit amet consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat sed diam voluptua. At vero eos et accusam et justo duo</p><ul><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li></ul>',
+          'text_size': 'medium',
+          'lists_columns': true,
+          'lists_column_count_desktop': 2,
+          'lists_column_count_tablet': 1,
+          'lists_column_count_mobile': 1
+        },
+        'aside': '24 Total Hrs / 6 - 8 Weeks',
+        'pill_tags': [
+          {
+            'tag': 'Gaming & Coding',
+            'filter': 'interest'
+          }
+        ],
+        'text_tags': [
+          {
+            'tag': 'Associate',
+            'filter': 'program_level',
+            'hide': true
+          },
+          {
+            'tag': 'Science',
+            'filter': 'study',
+            'hide': true
+          },
+          {
+            'tag': 'Associate of Science'
+          },
+          {
+            'tag': 'Virtual'
+          }
+        ],
+        'link': {
+          'url': {
+            'href': 'https://themes.lyntonweb.com'
+          }
+        }
+      },
+      {
+        'title': 'Intro To Lorem Ipsum Dolor',
+        'details': {
+          'text': '<p>Lorem ipsum dolor sit amet consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat sed diam voluptua. At vero eos et accusam et justo duo</p><ul><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li></ul>',
+          'text_size': 'medium',
+          'lists_columns': true,
+          'lists_column_count_desktop': 2,
+          'lists_column_count_tablet': 1,
+          'lists_column_count_mobile': 1
+        },
+        'aside': '24 Total Hrs / 6 - 8 Weeks',
+        'pill_tags': [
+          {
+            'tag': 'Business & Finance',
+            'filter': 'interest'
+          }
+        ],
+        'text_tags': [
+          {
+            'tag': 'Bachelor',
+            'filter': 'program_level',
+            'hide': true
+          },
+          {
+            'tag': 'Science',
+            'filter': 'study',
+            'hide': true
+          },
+          {
+            'tag': 'Bachelor of Science'
+          },
+          {
+            'tag': 'On Campus'
+          }
+        ],
+        'link': {
+          'url': {
+            'href': 'https://themes.lyntonweb.com'
+          }
+        }
+      },
+      {
+        'title': 'Communication 101',
+        'details': {
+          'text': '<p>Lorem ipsum dolor sit amet consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat sed diam voluptua. At vero eos et accusam et justo duo</p><ul><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li></ul>',
+          'text_size': 'medium',
+          'lists_columns': true,
+          'lists_column_count_desktop': 2,
+          'lists_column_count_tablet': 1,
+          'lists_column_count_mobile': 1
+        },
+        'aside': '24 Total Hrs / 6 - 8 Weeks',
+        'pill_tags': [
+          {
+            'tag': 'Personal Development',
+            'filter': 'interest'
+          }
+        ],
+        'text_tags': [
+          {
+            'tag': 'Certificate',
+            'filter': 'program_level'
+          },
+          {
+            'tag': 'Virtual'
+          }
+        ],
+        'link': {
+          'url': {
+            'href': 'https://themes.lyntonweb.com'
+          }
+        }
+      },
+      {
+        'title': 'Business Management',
+        'details': {
+          'text': '<p>Lorem ipsum dolor sit amet consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat sed diam voluptua. At vero eos et accusam et justo duo</p><ul><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li></ul>',
+          'text_size': 'medium',
+          'lists_columns': true,
+          'lists_column_count_desktop': 2,
+          'lists_column_count_tablet': 1,
+          'lists_column_count_mobile': 1
+        },
+        'aside': '24 Total Hrs / 6 - 8 Weeks',
+        'pill_tags': [
+          {
+            'tag': 'Business & Finance',
+            'filter': 'interest'
+          }
+        ],
+        'text_tags': [
+          {
+            'tag': 'Bachelor',
+            'filter': 'program_level',
+            'hide': true
+          },
+          {
+            'tag': 'Business Administration',
+            'filter': 'study',
+            'hide': true
+          },
+          {
+            'tag': 'Bachelor of Business Administration'
+          },
+          {
+            'tag': 'On Campus'
+          }
+        ],
+        'link': {
+          'url': {
+            'href': 'https://themes.lyntonweb.com'
+          }
+        }
+      },
+      {
+        'title': 'Game Design And Development',
+        'details': {
+          'text': '<p>Lorem ipsum dolor sit amet consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat sed diam voluptua. At vero eos et accusam et justo duo</p><ul><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li></ul>',
+          'text_size': 'medium',
+          'lists_columns': true,
+          'lists_column_count_desktop': 2,
+          'lists_column_count_tablet': 1,
+          'lists_column_count_mobile': 1
+        },
+        'aside': '24 Total Hrs / 6 - 8 Weeks',
+        'pill_tags': [
+          {
+            'tag': 'Gaming & Coding',
+            'filter': 'interest'
+          }
+        ],
+        'text_tags': [
+          {
+            'tag': 'Associate',
+            'filter': 'program_level',
+            'hide': true
+          },
+          {
+            'tag': 'Science',
+            'filter': 'study',
+            'hide': true
+          },
+          {
+            'tag': 'Associate of Science'
+          },
+          {
+            'tag': 'Virtual'
+          }
+        ],
+        'link': {
+          'url': {
+            'href': 'https://themes.lyntonweb.com'
+          }
+        }
+      },
+      {
+        'title': 'Intro To Lorem Ipsum Dolor',
+        'details': {
+          'text': '<p>Lorem ipsum dolor sit amet consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat sed diam voluptua. At vero eos et accusam et justo duo</p><ul><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li></ul>',
+          'text_size': 'medium',
+          'lists_columns': true,
+          'lists_column_count_desktop': 2,
+          'lists_column_count_tablet': 1,
+          'lists_column_count_mobile': 1
+        },
+        'aside': '24 Total Hrs / 6 - 8 Weeks',
+        'pill_tags': [
+          {
+            'tag': 'Business & Finance',
+            'filter': 'interest'
+          }
+        ],
+        'text_tags': [
+          {
+            'tag': 'Bachelor',
+            'filter': 'program_level',
+            'hide': true
+          },
+          {
+            'tag': 'Science',
+            'filter': 'study',
+            'hide': true
+          },
+          {
+            'tag': 'Bachelor of Science'
+          },
+          {
+            'tag': 'On Campus'
+          }
+        ],
+        'link': {
+          'url': {
+            'href': 'https://themes.lyntonweb.com'
+          }
+        }
+      },
+      {
+        'title': 'Communication 101',
+        'details': {
+          'text': '<p>Lorem ipsum dolor sit amet consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat sed diam voluptua. At vero eos et accusam et justo duo</p><ul><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li></ul>',
+          'text_size': 'medium',
+          'lists_columns': true,
+          'lists_column_count_desktop': 2,
+          'lists_column_count_tablet': 1,
+          'lists_column_count_mobile': 1
+        },
+        'aside': '24 Total Hrs / 6 - 8 Weeks',
+        'pill_tags': [
+          {
+            'tag': 'Personal Development',
+            'filter': 'interest'
+          }
+        ],
+        'text_tags': [
+          {
+            'tag': 'Certificate',
+            'filter': 'program_level'
+          },
+          {
+            'tag': 'Virtual'
+          }
+        ],
+        'link': {
+          'url': {
+            'href': 'https://themes.lyntonweb.com'
+          }
+        }
+      },
+      {
+        'title': 'Business Management',
+        'details': {
+          'text': '<p>Lorem ipsum dolor sit amet consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat sed diam voluptua. At vero eos et accusam et justo duo</p><ul><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li></ul>',
+          'text_size': 'medium',
+          'lists_columns': true,
+          'lists_column_count_desktop': 2,
+          'lists_column_count_tablet': 1,
+          'lists_column_count_mobile': 1
+        },
+        'aside': '24 Total Hrs / 6 - 8 Weeks',
+        'pill_tags': [
+          {
+            'tag': 'Business & Finance',
+            'filter': 'interest'
+          }
+        ],
+        'text_tags': [
+          {
+            'tag': 'Bachelor',
+            'filter': 'program_level',
+            'hide': true
+          },
+          {
+            'tag': 'Business Administration',
+            'filter': 'study',
+            'hide': true
+          },
+          {
+            'tag': 'Bachelor of Business Administration'
+          },
+          {
+            'tag': 'On Campus'
+          }
+        ],
+        'link': {
+          'url': {
+            'href': 'https://themes.lyntonweb.com'
+          }
+        }
+      },
+      {
+        'title': 'Game Design And Development',
+        'details': {
+          'text': '<p>Lorem ipsum dolor sit amet consetetur sadipscing elitr sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat sed diam voluptua. At vero eos et accusam et justo duo</p><ul><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li></ul>',
+          'text_size': 'medium',
+          'lists_columns': true,
+          'lists_column_count_desktop': 2,
+          'lists_column_count_tablet': 1,
+          'lists_column_count_mobile': 1
+        },
+        'aside': '24 Total Hrs / 6 - 8 Weeks',
+        'pill_tags': [
+          {
+            'tag': 'Gaming & Coding',
+            'filter': 'interest'
+          }
+        ],
+        'text_tags': [
+          {
+            'tag': 'Associate',
+            'filter': 'program_level',
+            'hide': true
+          },
+          {
+            'tag': 'Science',
+            'filter': 'study',
+            'hide': true
+          },
+          {
+            'tag': 'Associate of Science'
+          },
+          {
+            'tag': 'Virtual'
+          }
+        ],
+        'link': {
+          'url': {
+            'href': 'https://themes.lyntonweb.com'
+          }
+        }
+      }
+    ],
+    filters_manual=[
+      {
+        'filter_type': 'tag',
+        'filter_name': 'program_level',
+        'filter_multiselect': true,
+        'filter_label': 'Select Program Level',
+        'filter_options': [
+          'Certificate',
+          'Associate',
+          'Bachelor',
+          'Master'
+        ]
+      },
+      {
+        'filter_type': 'tag',
+        'filter_name': 'interest',
+        'filter_multiselect': true,
+        'filter_label': 'Select Interests',
+        'filter_options': [
+          'Business & Finance',
+          'Gaming & Coding',
+          'Personal Development'
+        ]
+      },
+      {
+        'filter_type': 'tag',
+        'filter_name': 'study',
+        'filter_multiselect': true,
+        'filter_label': 'Select Field of Study',
+        'filter_options': [
+          'Science',
+          'Business Administration'
+        ]
+      }
+    ],
+    strings={
+      "search_placeholder": "Search Courses"
+    },
+    layout={
+      "navigation_type": "pagination",
+      "per_page": 8,
+      "list": {
+        "desktop": {
+          "row_spacing": 50
+        },
+        "tablet": {
+          "row_spacing": 50
+        }
+      }
+    },
+    styles={
+      "list": {
+        "card": {
+          "box_shadow": {
+            "animate": "none"
+          }
+        },
+        "text_tags": {
+          "divider": "vertical-bar"
+        }
+      }
+    }
+  %}
+  {% end_dnd_module %}
+{% end_dnd_section %}

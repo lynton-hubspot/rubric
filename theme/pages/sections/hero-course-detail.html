@@ -1,0 +1,168 @@
+<!--
+  templateType: section
+  label: Hero - Detailed
+  description: "A two column hero with text, call to action, popup video, and overview to provide a detailed summary of a resource."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/hero-course-details.png'
+-->
+
+{% dnd_section
+  padding={
+    'top': 160,
+    'bottom': 85
+  },
+  background_image={
+    'backgroundPosition': 'MIDDLE_CENTER',
+    'backgroundSize': 'cover',
+    'imageUrl': 'https://placehold.co/1920x825/777/999'
+  }
+%}
+  {% dnd_column width=6 %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['eyebrow','heading','body-text'],
+        eyebrow="/&nbsp; Personal Development",
+        heading="Communication Skills 101",
+        semantic_heading_level=1,
+        style_heading_level=1,
+        text="<p>Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr, Sed Diam Nonumy Eirmod Tempor Invidunt Ut Labore Et Dolore Magna Aliquyam Erat, Sed Diam Voluptua. At Vero Eos Et Accusam Et Justo Duo Dolores Et Ea Rebum. Stet Clita Kasd Gubergren, No Sea Takimata Sanctus Est Lorem Ipsum Dolor Sit Amet.</p>",
+        styles={
+          "dark_mode": true
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Utility",
+        utility_items=[
+          {
+            "utility_type": "button",
+            "buttons": [
+              {
+                "button_type": "content",
+                "link": {
+                  "url": {
+                    "href": "https://themes.lyntonweb.com"
+                  }
+                },
+                "text":"Get Started",
+                "style":"button button--tertiary"
+              },
+              {
+                "button_type": "video",
+                "text":"Watch Video",
+                "style":"button button--text-dark",
+                "video": {
+                  "source_type": "html",
+                  "embed_html": '<iframe width="560" height="315" src="https://www.youtube.com/embed/yQcbs5itR5M?si=dG_Nf2YR_sXrcHSC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>'
+                },
+                video_description: "<p><a href='#' target='_blank'>Open video transcript in new window.</a></p>"
+              }
+            ]
+          }
+        ],
+        styles={
+          "module": {
+            "spacing": {
+              "desktop": {
+                "padding": {
+                  "top": {
+                    "value": 60,
+                    "units": "px"
+                  },
+                  "bottom": {
+                    "value": 60,
+                    "units": "px"
+                  }
+                }
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Icon Text",
+        items=[
+          {
+            "icon": {
+              "icon_type": "fontawesome",
+              "fontawesome_icon": {
+                name: "user",
+                type: "REGULAR",
+                unicode: "f007"
+              },
+              "icon_color": {
+                "color": "#ffffff"
+              },
+              "icon_size": 18
+            },
+            "visible_elements": ['body-text'],
+            "text": "<p>Over 12K Users Currently Enrolled</p>",
+            "text_size": "small"
+          }
+        ],
+        layout={
+          "icon_position": "left",
+          "desktop": {
+            "columns": 1,
+            "justify": "start"
+
+          },
+          "tablet": {
+            "columns": 1,
+            "justify": "start"
+          },
+          "mobile": {
+            "columns": 1,
+            "justify": "start"
+          }
+        },
+        styles={
+          "dark_mode": true,
+          "alignment": {
+            "desktop": "LEFT"
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+
+  {% dnd_column width=6, offset=6 %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Overview",
+        buttons=[
+          {
+            "button_type": "anchor",
+            "text": "View Course Schedule",
+            "anchor": "#get-started",
+            "style": "button button--text",
+            "arrow": true
+          }
+        ],
+        styles={
+          "module": {
+            "max_width": 400,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "RIGHT"
+              },
+              "tablet": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

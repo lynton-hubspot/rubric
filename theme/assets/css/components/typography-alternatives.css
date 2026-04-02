@@ -1,0 +1,23 @@
+{% include '../macros.css' %}
+
+.lwt-text--medium {
+  {{ typography_alt(theme.typography.body_text_medium, 'base', false) }}
+}
+.lwt-text--small {
+  {{ typography_alt(theme.typography.body_text_small, 'base', false) }}
+}
+.lwt-text--tiny {
+  {{ typography_alt(theme.typography.body_text_tiny, 'base', false) }}
+}
+.lwt-text--medium ol:not(.inputs-list),
+.lwt-text--medium  ul:not(.inputs-list) {
+  {{ typography_alt(theme.typography.body_text_medium, 'lists', false) }}
+}
+.lwt-text--small ol:not(.inputs-list),
+.lwt-text--small ul:not(.inputs-list){
+  {{ typography_alt(theme.typography.body_text_small, 'lists', false) }}
+}
+.lwt-text--tiny ol:not(.inputs-list),
+.lwt-text--tiny ul:not(.inputs-list) {
+  {{ typography_alt(theme.typography.body_text_tiny, 'lists', false) }}
+}

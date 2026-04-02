@@ -1,0 +1,65 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/components.html' as components %}
+{% import '../../macros/styles.html' as styles %}
+
+{# --- STYLES --- #}
+{% call styles.block() %}
+  .lwt-overview {
+    {{ styles.typography(module.styles.heading, 'heading') }}
+    {{ styles.borders(module.styles.heading.border_style, 'heading') }}
+    {{ styles.typography(module.styles.tags, 'tags') }}
+    {{ styles.typography(module.styles.info.heading, 'overview-info-heading') }}
+    {{ styles.typography(module.styles.info.text, 'overview-info') }}
+    {{ styles.margin(module.styles.info.margin, 'overview-info') }}
+
+    {{ styles.typography(module.styles.info.tooltip, 'tooltip') }}
+    {{ styles.box_style(module.styles.info.tooltip, 'tooltip') }}
+    {{ styles.variable(module.styles.info.tooltip.borders.border_style.top.width.value, module.styles.info.tooltip.borders.border_style.top.width.value~"px", 'tooltip-border-width')}}
+
+    {{ styles.margin(module.styles.buttons.margin, 'buttons') }}
+  }
+{% endcall %}
+
+{# --- CLASSES --- #}
+{% set classes = ['lwt-overview'] %}
+
+{% call modules.module_wrapper(module, classes|join(' '), attrs) %}
+  <h{{ module.semantic_heading_level }} class="lwt-overview__heading h{{ module.style_heading_level }}">
+    {% set heading_text = text.heading|replace('\n', '<br>') %}
+    {{ module.heading }}
+  </h{{ module.semantic_heading_level }}>
+
+  {% if module.tags|length > 0 %}
+    <ul class="lwt-overview__tags lwt-horizontal-list lwt-horizontal-list--{{ module.layout.divider }}">
+      {% for tag in module.tags %}
+        <li>{{ tag }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <ul class="lwt-overview__info">
+    {% for item in module.items %}
+      <li>
+        {% if item.heading %}
+          {% set heading_level = (module.semantic_heading_level + 1) if (module.semantic_heading_level < 6) else 6 %}
+          <h{{ heading_level }} class="h5">
+            {{ item.heading }}
+
+            {% if item.tooltip %}
+              <span class="lwt-tooltip" tabindex="0">
+                {{ components.inline_svg('info') }}
+                <span class="lwt-tooltip__text">
+                  {{ item.tooltip }}
+                </span>
+              </span>
+            {% endif %}
+          </h{{ heading_level }}>
+        {% endif %}
+
+        {{ item.text }}
+      </li>
+    {% endfor %}
+  </ul>
+
+  {{ modules.buttons_wrapper(module.buttons) }}
+{% endcall %}

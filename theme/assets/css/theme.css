@@ -1,0 +1,86 @@
+{% include './macros.css' %}
+{% include './fontawesome.css' %}
+
+:root,
+.lwt-mode--base {
+  /* ---- GLOBAL SETTINGS ---- */
+  --sticky-header-height: {{ theme.header.sticky_header.height }}px;
+
+  --container-width: {{ theme.global.max_width }}px;
+  --container-width-wide: {{ theme.global.max_width_wide }}px;
+  --container-width-narrow: {{ theme.global.max_width_narrow }}px;
+
+  /* Colors */
+  --accent-primary: {{ theme.primary_color.color }};
+  --accent-secondary: {{ theme.secondary_color.color }};
+  --accent-tertiary: {{ theme.global.colors.accents.tertiary.color }};
+  --accent-quaternary: {{ theme.global.colors.accents.quaternary.color }};
+  --focus-color: {{ theme.global.colors.alerts.keyboard_focus.color }};
+
+  --bg-base: {{ theme.global.colors.backgrounds.base.color }};
+  --bg-light: {{ theme.global.colors.backgrounds.light.color }};
+  --bg-medium: {{ theme.global.colors.backgrounds.medium.color }};
+  --bg-medium-dark: {{ theme.global.colors.backgrounds.medium_dark.color }};
+  --bg-dark: {{ theme.global.colors.backgrounds.dark.color }};
+
+  --text-body: {{ theme.global.colors.text.body_text.color }};
+  --text-heading: {{ theme.global.colors.text.headings.color }};
+  --text-alternative: {{ theme.global.colors.text.alternative.color }};
+  --text-body-dark: {{ theme.global.colors.text.dark_mode.body_text.color }};
+  --text-heading-dark: {{ theme.global.colors.text.dark_mode.headings.color }};
+  --text-decoration-thickness: 3px;
+
+  --alerts-errors: {{ theme.global.colors.alerts.error.color }};
+  --alerts-success: {{ theme.global.colors.alerts.success.color }};
+  --alerts-focus: {{ theme.global.colors.alerts.keyboard_focus.color }};
+
+  /* Fonts */
+  --primary-font: {{ font_stack(theme.body_font.font, theme.body_font.fallback) }};
+  --secondary-font: {{ font_stack(theme.heading_font.font, theme.heading_font.fallback) }};
+
+  /* Spacing */
+  --space-section: {{ (theme.global.spacing.sections || 0) // 2 }}px;
+  --space-row: {{ theme.global.spacing.rows }}px;
+  --gutter: {{ theme.global.spacing.columns.desktop }}px;
+
+  /* Borders */
+  --global-border: {{ theme.global.borders.border_style.top.style }} {{ theme.global.borders.border_style.top.width.value }}px {{ color_field(theme.global.borders.border_style.top) }};
+  --global-border-top: {{ theme.global.borders.border_style.top.style }} {{ theme.global.borders.border_style.top.width.value }}px {{ color_field(theme.global.borders.border_style.top) }};
+  --global-border-right: {{ theme.global.borders.border_style.right.style }} {{ theme.global.borders.border_style.right.width.value }}px {{ color_field(theme.global.borders.border_style.right) }};
+  --global-border-bottom: {{ theme.global.borders.border_style.bottom.style }} {{ theme.global.borders.border_style.bottom.width.value }}px {{ color_field(theme.global.borders.border_style.bottom) }};
+  --global-border-left: {{ theme.global.borders.border_style.left.style }} {{ theme.global.borders.border_style.left.width.value }}px {{ color_field(theme.global.borders.border_style.left) }};
+  --global-border-style: {{ theme.global.borders.border_style.top.style }};
+  --global-border-color: {{ color_field(theme.global.borders.border_style.top) }};
+  --global-border-width: {{ theme.global.borders.border_style.top.width.value }}px;
+  --global-radius: {{ theme.global.borders.radius }}px;
+
+  /* Box Shadow */
+  --global-shadow: {{ box_shadow(theme.global.box_shadows) }};
+
+  /* ---- GLOBAL COMPONENTS ---- */
+  {% include './components/typography.css' %}
+  {% include './components/lists.css' %}
+  {% include './components/icons.css' %}
+  {% include './components/forms.css' %}
+  {% include './components/sliders.css' %}
+  {% include './components/tabs.css' %}
+}
+
+@media (max-width: 1024px) {
+  :root,
+  .lwt-mode--base {
+    --gutter: {{ theme.global.spacing.columns.tablet }}px;
+  }
+}
+
+/* ---- LOCAL COMPONENTS ---- */
+{% include './components/buttons.css' %}
+{% include './components/typography-alternatives.css' %}
+{% include './components/header.css' %}
+{% include './components/footer.css' %}
+{% include './components/blog.css' %}
+
+/* ---- DARK MODE ---- */
+{% include './components/dark-mode.css' %}
+
+{% include './theme-style.css' %}

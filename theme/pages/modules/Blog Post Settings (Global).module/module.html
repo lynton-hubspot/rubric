@@ -1,0 +1,6 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/styles.html' as styles %}
+
+{% unless widget_data.blog_settings_local.overwrite %}
+  {{ modules.blog_settings(module.post_template_settings) }}
+{% endunless %}

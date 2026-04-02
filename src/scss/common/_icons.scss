@@ -1,0 +1,33 @@
+.lwt-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: content-box;
+  color: var(--icon-color);
+  width: var(--icon-size);
+  height: fit-content;
+  background-color: var(--icon-background);
+  padding: var(--icon-padding);
+  color: var(--icon-color);
+  border: var(--icon-border);
+  border-color: var(--icon-border-color);
+  border-radius: var(--icon-radius);
+
+  svg,
+  img {
+    width: var(--icon-size);
+    height: auto
+  }
+
+  svg {
+    fill: var(--icon-color);
+    stroke: var(--icon-color);
+    height: var(--icon-size);
+  }
+
+  @include hover-state('&:focus') {
+    color: var(--icon-color-hover, var(--icon-color));
+    background-color: var(--icon-background-hover, var(--icon-background));
+    border-color: var(--icon-border-hover, var(--icon-border-color));
+  }
+}

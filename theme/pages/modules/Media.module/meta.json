@@ -1,0 +1,22 @@
+{
+  "label": "Media",
+  "icon": "../../../assets/icons/media.svg",
+  "inline_help_text": "Display images, a video (in a modal popup), or a form.",
+  "help_text": "",
+  "css_assets": [],
+  "js_assets": [
+    {
+      "path": "../../../assets/js/components/ModalDialog.js"
+    },
+    {
+      "path": "../../../assets/js/components/FormModifications.js"
+    }
+  ],
+  "other_assets": [],
+  "host_template_types": ["PAGE","BLOG_POST","BLOG_LISTING"],
+  "categories": ["body_content","media"],
+  "tags": ["image","logo","slider","gallery"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": true
+}

@@ -1,0 +1,131 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/styles.html' as styles %}
+
+{# --- STYLES --- #}
+{%- call styles.block() -%}
+  .lwt-collapsible .lwt-collapsible__content__title-wrapper {
+    {{ styles.typography(module.styles.summary.title, 'heading') }}
+    {{ styles.typography(module.styles.summary.dropdown.dropdown_label, 'dropdown') }}
+    {{ styles.typography(module.styles.summary.tags, 'tags') }}
+    {{ styles.borders(module.styles.summary.border, 'collapsible') }}
+    {{ styles.variable(module.styles.summary.dropdown.size, module.styles.summary.dropdown.size~"px", "dropdown-arrow-size") }}
+    {{ styles.variable(module.styles.summary.dropdown.color.color, module.styles.summary.dropdown.color.css, "dropdown-arrow-color") }}
+  }
+
+  {% macro layout(breakpoint) %}
+    .lwt-collapsible {
+      {{ styles.variable(module.layout[breakpoint].column_spacing, module.layout[breakpoint].column_spacing~"px", "item-gap") }}
+    }
+  {% endmacro %}
+
+  {% for breakpoint in styles.breakpoints %}
+    {% if breakpoint == "desktop" %}
+      {{ layout(breakpoint) }}
+    {% elif breakpoint == "tablet" %}
+      @media (max-width: 1024px) {
+        {{ layout(breakpoint) }}
+      }
+    {% elif breakpoint == "mobile" %}
+      @media (max-width: 768px) {
+        {{ layout(breakpoint) }}
+      }
+    {% endif %}
+  {% endfor %}
+{% endcall %}
+
+{# --- CLASSES --- #}
+{% set classes = [
+  'lwt-collapsible',
+  'lwt-collapsible--'~module.style
+] %}
+
+{% if module.styles.summary.borders.remove_top_border %}
+  {% do classes.append('lwt-collapsible--remove-top-border') %}
+{% endif %}
+
+{% if module.styles.summary.borders.remove_bottom_border %}
+  {% do classes.append('lwt-collapsible--remove-bottom-border') %}
+{% endif %}
+
+{% macro accordion_columns(breakpoint, count) %}
+  <div class="lwt-collapsible-columns lwt-collapsible-columns--{{ breakpoint }}">
+    {% if module.items|length > 1 %}
+      {% set items_per_column = (module.items|length / count)|round(0, 'ceil') %}
+    {% else %}
+      {% set items_per_column = 1 %}
+    {% endif %}
+
+    {% for column in module.items|batch(items_per_column, false) %}
+      <div class="lwt-collapsible-columns__column">
+        {% for item in column %}
+          <details class="lwt-collapsible__content"{% if item.open %}open{% endif %}>
+            <summary class="lwt-collapsible__content__title-wrapper">
+              <span class="lwt-collapsible__content__title">
+                <span class="lwt-collapsible__content__title-content">
+                  <h{{ module.semantic_heading_level }} class="h{{ module.style_heading_level }}">{{ item.item_title }}</h{{ module.semantic_heading_level }}>
+
+                  {% if item.item_tags|length > 0 %}
+                    <ul class="lwt-collapsible__content__title-tags lwt-horizontal-list lwt-horizontal-list--{{ module.layout.divider }}">
+                      {% for tag in item.item_tags %}
+                        <li>{{ tag }}</li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </span>
+
+                <span class="lwt-collapsible__content__title-dropdown">
+                  {{ module.dropdown_label }}
+                </span>
+              </span>
+            </summary>
+
+            <div class="lwt-collapsible__content__text">
+              {{ theme_text(item, {
+                styles: module.styles.content,
+                scope: '.lwt-collapsible__content__text'
+              }) }}
+            </div>
+          </details>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+{% endmacro %}
+
+{% call modules.module_wrapper(module, classes, attr) %}
+  {{ accordion_columns('desktop', module.layout.desktop.columns) }}
+  {{ accordion_columns('tablet', module.layout.tablet.columns) }}
+  {{ accordion_columns('mobile', module.layout.mobile.columns) }}
+{% endcall %}
+
+{% if module.include_schema and module.items|count > 0 %}
+	{% set questions = [] %}
+  {% for item in module.items %}
+    {% set text %}
+      {{ item.eyebrow }}
+      {{ item.heading }}
+      {{ item.subheading }}
+      {{ item.text }}
+    {% endset %}
+
+    {% do questions.append({
+      "@type": "Question",
+      "name": item.item_title,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": text|striptags|trim
+      }
+    }) %}
+  {% endfor %}
+  {% if questions|count > 0 %}
+    {%- set schema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      'mainEntity': questions
+    } %}
+    <script type='application/ld+json'>
+      {{ schema|tojson }}
+    </script>
+  {% endif %}
+{% endif %}

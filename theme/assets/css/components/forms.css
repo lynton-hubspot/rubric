@@ -1,0 +1,44 @@
+{% include '../macros.css' %}
+
+{# Form box styling #}
+{{ borders_group(theme.forms.borders, 'form') }}
+{{ backgrounds_group(theme.forms.background, 'form') }}
+{{ padding(theme.forms.spacing, 'form') }}
+
+{# Typography #}
+{% set f = theme.forms.fields.global %}
+{% set typography_types = [
+  {"font": f.field_label, "slug": "label"},
+  {"font": f.help_text, "slug": "help"},
+  {"font": f.input_text, "slug": "input"},
+  {"font": f.input_placeholder, "slug": "placeholder"},
+  {"font": theme.forms.legal, "slug": "legal"},
+  {"font": theme.forms.errors, "slug": "error"},
+  {"font": theme.forms.fields.file_upload.text, "slug": "upload"}
+] %}
+
+{% for type in typography_types %}
+  {{ typography(type.font, type.slug, false) }}
+{% endfor %}
+
+{# Fields box styling #}
+{{ borders_group(theme.forms.fields.global.borders, 'field') }}
+{{ backgrounds_group(theme.forms.fields.global.background, 'field') }}
+{{ padding(theme.forms.fields.global.spacing, 'field') }}
+
+{# File upload button styling #}
+{{ borders_group(theme.forms.fields.file_upload.borders, 'upload') }}
+{{ backgrounds_group(theme.forms.fields.file_upload.background, 'upload') }}
+{{ padding(theme.forms.fields.file_upload.spacing, 'upload') }}
+
+{# Input heights #}
+--input-single-height: {{ theme.forms.fields.single.height }}px;
+--input-multi-height: {{ theme.forms.fields.multiline.height }}px;
+--input-choice-height: {{ theme.forms.fields.choice.height }}px;
+--input-choice-legal-height: {{ theme.forms.legal.choice_height }}px;
+{{ backgrounds_group(theme.forms.fields.choice.background, 'input-choice') }}
+{{ borders_group(theme.forms.fields.choice.borders, 'input-choice') }}
+
+{# Select dropdown arrow #}
+--dropdown-arrow-color: {{ theme.forms.fields.select_arrow.color.css }};
+--dropdown-arrow-size: {{ theme.forms.fields.select_arrow.size }}px;

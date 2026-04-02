@@ -1,0 +1,43 @@
+{
+  "label": "Filterable Resources",
+  "icon": "../../../assets/icons/filter.svg",
+  "inline_help_text": "A complex list of resource cards that can be pulled from blog posts, from HubDB, or manually-populated. Other options include filters, search, list/grid view, and different navigational types.",
+  "help_text": "",
+  "css_assets": [],
+  "js_assets": [
+    {
+      "path": "../../../assets/vue-components/SelectNav.js"
+    },
+    {
+      "path": "../../../assets/vue-components/SelectDate.js"
+    },
+    {
+      "path": "../../../assets/vue-components/SelectStyle.js"
+    },
+    {
+      "path": "../../../assets/vue-components/LinkCard.js"
+    },
+    {
+      "path": "../../../assets/vue-components/DetailedCard.js"
+    },
+    {
+      "path": "../../../assets/vue-components/SearchForm.js"
+    },
+    {
+      "path": "../../../assets/vue-components/Status.js"
+    },
+    {
+      "path": "../../../assets/vendor/fuse.js"
+    },
+    {
+      "path": "../../../assets/vue-components/ResourceListing.js"
+    }
+  ],
+  "other_assets": [],
+  "host_template_types": ["PAGE", "BLOG_POST", "BLOG_LISTING"],
+  "categories": ["blog","functionality"],
+  "tags": ["feed","lists","interaction","blog"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": true
+}

@@ -1,0 +1,479 @@
+{# --- IMPORTS --- #}
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/styles.html' as styles %}
+
+{# --- GLOBAL VARIABLES --- #}
+{% set nav_type = module.nav_type %}
+{% set menu_type = module.menu_type %}
+
+{% set main_links = module.styles.main_links %}
+{% set child_links = module.styles.child_links %}
+{% set dropdown = module.styles.dropdown %}
+
+{# --- STYLES --- #}
+{%- call styles.block() -%}
+  .navigation-lynton {
+    {# Module #}
+    {{ styles.spacing(module.styles.module.spacing, 'module-padding') }}
+    {{ styles.variable(module.styles.module.max_width, module.styles.module.max_width~'px', 'module-max-width') }}
+
+    {# Main Links #}
+    {{ styles.variable(main_links.text.text_alignment.desktop.text_align, main_links.text.text_alignment.desktop.text_align|lower, 'main-links-align') }}
+    {{ styles.variable(main_links.text.text_alignment.tablet.text_align, main_links.text.text_alignment.tablet.text_align|lower, 'main-links-align-tablet') }}
+    {{ styles.variable(main_links.text.text_alignment.mobile.text_align, main_links.text.text_alignment.mobile.text_align|lower, 'main-links-align-mobile') }}
+    {{ styles.background_color(main_links.background, 'main-links', true) }}
+    {{ styles.borders_group(main_links.borders, 'main-links') }}
+    {%- if main_links.borders.remove_ends %}
+      {{ styles.variable(main_links.borders.border_style.right.width.value, main_links.borders.border_style.right.width.value~main_links.borders.border_style.right.width.units, 'main-links-border-right-width') }}
+      {{ styles.variable(main_links.borders.border_style.left.width.value, main_links.borders.border_style.left.width.value~main_links.borders.border_style.left.width.units, 'main-links-border-left-width') }}
+    {%- endif  %}
+    {{ styles.padding(main_links.padding, 'main-links') }}
+    {{ styles.variable(main_links.spacing, main_links.spacing~"px", 'main-links-spacing') }}
+
+    {# Child Links #}
+    {{ styles.variable(child_links.text.text_alignment.desktop.text_align, child_links.text.text_alignment.desktop.text_align|lower, 'child-links-align') }}
+    {{ styles.variable(child_links.text.text_alignment.tablet.text_align, child_links.text.text_alignment.tablet.text_align|lower, 'child-links-align-tablet') }}
+    {{ styles.variable(child_links.text.text_alignment.mobile.text_align, child_links.text.text_alignment.mobile.text_align|lower, 'child-links-align-mobile') }}
+    {{ styles.background_color(child_links.background, 'child-links', true) }}
+    {{ styles.borders_group(child_links.borders, 'child-links') }}
+    {{ styles.variable(child_links.spacing, child_links.spacing~"px", 'child-links-spacing') }}
+    {{ styles.padding(child_links.padding, 'child-links') }}
+
+    {% if nav_type == "hamburger" || "flyout" %}
+      {{ styles.variable(module.styles.toggle_size, module.styles.toggle_size~"px", 'dropdown-toggle-size')}}
+
+      {# Dropdown #}
+      {{ styles.box_style(dropdown, 'dropdown') }}
+      {{ styles.margin(dropdown.margin, 'dropdown') }}
+      {{ styles.variable(dropdown.spacing_columns, dropdown.spacing_columns~"px", "mega-menu-column-spacing") }}
+      {{ styles.variable(dropdown.spacing_rows, dropdown.spacing_rows~"px", "mega-menu-row-spacing") }}
+    {% endif %}
+
+    {% if nav_type == "flyout" %}
+      {{ styles.variable(main_links.min_width, main_links.min_width~"px", 'main-links-min-width') }}
+    {% endif %}
+
+    {% if nav_type == "static" %}
+      {{ styles.variable(main_links.spacing_rows >= 0, main_links.spacing_rows~"px", 'main-links-spacing-rows') }}
+    {% endif %}
+  }
+
+  {%- if nav_type == "hamburger" -%}
+    .navigation-lynton__hamburger {
+      {{ styles.toggle(module.styles.hamburger_toggle, 'hamburger-toggle') }}
+      {{ styles.toggle(dropdown.close, 'dropdown-close') }}
+
+      {% set hamburger_width = module.hamburger_max_width~"px" %}
+      {% if module.hamburger_max_width == 0 %}
+        {% set hamburger_width = 100~"vw" %}
+      {% endif %}
+
+      {{ styles.variable(module.hamburger_max_width > -1, hamburger_width, 'hamburger-max-width') }}
+    }
+
+    .navigation-lynton__collapsible,
+    .navigation-lynton__paged,
+    .navigation-lynton__static {
+      {{ styles.typography(main_links.text, 'main-links') }}
+      {{ styles.typography(child_links.text, 'child-links') }}
+    }
+  {% else %}
+    .navigation-lynton .navigation-lynton__depth-1 {
+      {{ styles.typography(main_links.text, 'main-links') }}
+    }
+    .navigation-lynton .navigation-lynton__children-wrapper {
+      {{ styles.typography(child_links.text, 'child-links') }}
+    }
+  {%- endif -%}
+
+  {# Descriptive Links #}
+  {% if nav_type == "hamburger" || "flyout" %}
+    .navigation-lynton__item-descriptive {
+      {{ styles.typography(module.styles.descriptive_links.link, 'descriptive-link') }}
+      {{ styles.typography(module.styles.descriptive_links.description, 'descriptive-description') }}
+    }
+  {% endif %}
+{% endcall %}
+
+{# --- MACROS --- #}
+{# ---- Accessible Flyouts/Dropdowns --- #}
+{% macro parse_children(items, link_classes) %}
+  {# Add active-branch class if one of item's child links is the current url #}
+  {% for child in items %}
+    {% set children = child.children || child.menu_children || [] %}
+
+    {% unless link_classes is containing 'navigation-lynton__active-branch' %}
+      {# Checking url to url instead of id or activeNode so that it works no matter the menu type #}
+      {% if child.url == request.full_url %}
+        {% do link_classes.append('navigation-lynton__active-branch') %}
+      {% else %}
+        {% if children and children|count > 0 %}
+          {% do parse_children(children, link_classes) %}
+        {% endif %}
+      {% endif %}
+    {% endunless %}
+  {% endfor %}
+{% endmacro %}
+
+{% macro menu_link(item, item_id, is_descriptive = false) %}
+  {% set label = item.label || item.linkLabel %}
+  {% set link_classes = ['navigation-lynton__item-wrapper'] %}
+
+  {# Add active and active-branch class if item's url is the current url #}
+  {% if item.url == request.full_url %}
+    {% do link_classes.append('navigation-lynton__active') %}
+    {% do link_classes.append('navigation-lynton__active-branch') %}
+    {% do link_attrs.update({ 'aria-current': 'page' }) %}
+  {% elif children and children|count > 0 %}
+    {% do parse_children(children, link_classes) %}
+  {% endif %}
+
+  {% if is_descriptive %}
+    <div class="navigation-lynton__item-descriptive">
+      {{ modules.icon(item.icon, "navigation-lynton__item-descriptive-icon") }}
+  {% endif %}
+    <span class="{{ link_classes|join(' ') }}">
+      {% if item.url.url.href || (item.url && item.url is string && item.type != "NO_LINK") || item.linkParams %}
+        {% set url = "" %}
+
+        {% if item.url.url.href %}
+          {% set url = item.url.url.href %}
+
+          {% if item.url.url.type is equalto "EMAIL_ADDRESS" %}
+            {% set url = "mailto:" + url %}
+          {% endif %}
+        {% elif item.url && item.url is string && item.type != "NO_LINK" %}
+          {% set url = item.url %}
+        {% endif %}
+
+        <a 
+          href="{{ url }}{{ item.linkParams }}"
+          class="navigation-lynton__link"
+          data-menu-label="{{ label }}"
+          {% if item.url.open_in_new_tab || item.linkTarget %}target="_blank"{% endif %}
+          {% if item.url.rel %}rel="{{ item.url.rel }}"{% endif %}
+        >
+          <span class="navigation-lynton__label">{{ label }}</span>
+        </a>
+      {% else %}
+        <span class="navigation-lynton__link" {{ link_attrs|xmlattr }}>
+          <span class="navigation-lynton__label">{{ label }}</span>
+        </span>
+      {% endif %}
+
+      {% if is_descriptive %}
+        <p>{{ item.linkDescription }}</p>
+      {% endif %}
+
+      {% if children|count > 0 and !is_descriptive %}
+        <button
+          class="navigation-lynton__toggle"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="{{ item_id }}"
+        >
+          <span class="screen-reader-text">
+            {{ module.strings.item_toggle|replace('%label%', label) }}
+          </span>
+
+          {{ components.inline_svg('chevron-down') }}
+        </button>
+      {% endif %}
+    </span>
+    {{ '</div>' if is_descriptive }}
+{% endmacro %}
+
+{% macro mega_content(content) %}
+  {% set gridTemplate = [] %}
+  {% for column in content %}
+    {% do gridTemplate.append(column.column_width~"fr") %}
+  {% endfor %}
+
+  <div class="navigation-lynton navigation-lynton__mega-menu"
+      style="--grid-template: {{ gridTemplate|join(' ') }};"
+  >
+    {% for column in content %}
+      {% set column_index = loop.index %}
+
+      {% set column_classes = [
+        'navigation-lynton__mega-menu-column'
+      ] %}
+
+      {% set breakpoints = ['desktop','tablet','mobile'] %}
+
+      {% for breakpoint in breakpoints %}
+        {% if column.alignment[breakpoint] %}
+          {% do column_classes.append('lwt-align__'~breakpoint~'--'~column.alignment[breakpoint]|lower) %}
+        {% endif %}
+      {% endfor %}
+
+      <div class="{{ column_classes|join(' ') }}"
+          style="{{ styles.box_style_content(column, 'mega-column')|trim }}"
+      >
+        {% for row in column.row %}
+          <div class="lwt-module navigation-lynton__mega-menu-row"
+              style="{{ styles.box_style_content(row, 'mega-row')|trim }}"
+          >
+            {% if row.content_type == "text" %}
+              {{ modules.theme_text(row.text, args={styles: module.styles.text}) }}
+            {% elif row.content_type == "image" %}
+              {{ fields.image_field(row.image) }}
+            {% elif row.content_type == "buttons" %}
+              {{ modules.buttons_wrapper(row.buttons, full = row.full_width, row = row.buttons_row) }}
+            {% elif row.content_type == "socials" %}
+              {{ modules.socials(row.social_media, '', module.styles.socials) }}
+            {% elif row.content_type == "descriptive-link" %}
+              {{ menu_link(row, row.index, is_descriptive = true) }}
+            {% elif row.content_type == "search" %}
+              {{ modules.search(row, row.strings, module.styles.search, module.styles.predictive_results) }}
+            {% else %}
+              {% set row_menu = row.simple_menu %}
+
+              {% if row.menu_type == "hubspot-navigation" %}
+                {% set row_menu = menu(row.hubspot_nav) %}
+              {% elif row.menu_type == "custom" %}
+                {% set row_menu = row.custom_nav %}
+              {% endif %}
+
+              {% set menu_style = [] %}
+
+              <div class="navigation-lynton navigation-lynton__{{ row.content_type|replace('-menu','') }}">
+                <ul class="navigation-lynton__wrapper {% if row.columns.desktop == 0 %}navigation-lynton__wrapper-desktop-flex{% endif %} {% if row.columns.tablet == 0 %}navigation-lynton__wrapper-tablet-flex{% endif %} {% if row.columns.mobile == 0 %}navigation-lynton__wrapper-mobile-flex{% endif %}" style="{{ menu_style|join(';') }}">
+                  {% if row.content_type == "static" %}
+                    {% if row.columns.desktop %}
+                      {% do menu_style.append('--column-count:'~row.columns.desktop) %}
+                    {% endif %}
+                    {% if row.columns.tablet %}
+                      {% do menu_style.append('--column-count-tablet:'~row.columns.tablet) %}
+                    {% endif %}
+                    {% if row.columns.mobile %}
+                      {% do menu_style.append('--column-count:'~row.columns.mobile) %}
+                    {% endif %}
+
+                    {{ fields.simple_menu_field((row_menu.children || row_menu), "navigation-lynton__wrapper", depth = 3) }}
+                  {% else %}
+                      {{ menu_level(row_menu, 3, parent_id~"-column-"~column_index~"-row-"~loop.index, style = row.content_type|replace('-menu','')) }}
+                  {% endif %}
+                </ul>
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+{% endmacro %}
+
+{% macro menu_level(menu_tree, ancestors = [], depth = 1, parent_id = module.strings.menu_id, is_mega = false, style = null) %}
+  {% set items = menu_tree.children || menu_tree.menu_children || menu_tree %}
+
+  {% for item in items %}
+    {# Menu variables #}
+    {% set children = item.children || item.menu_children || [] %}
+    {% set item_id = parent_id ~ '-link-' ~ loop.index %}
+    {% if is_mega %}{% set mega = item.mega_menu_settings %}{% endif %}
+
+    {# Set classes #}
+    {% set item_classes = [
+      'navigation-lynton__item',
+      'navigation-lynton__depth-' ~ depth
+    ] %}
+
+    {% do item_classes.append('navigation-lynton__item-has-children close') if children|count > 0 %}
+
+    {% if item.mega_menu %}
+      {% do item_classes.append('navigation-lynton__mega-menu-wrapper') %}
+    {% endif %}
+
+    {% if is_mega %}
+      {% do item_classes.append('hs-mega-menu-item') %}
+
+      {% if item.icon.src %}
+        {% do item_classes.append('navigation-lynton__has-icon') %}
+      {% endif %}
+    {% endif %}
+
+    {# Set styles #}
+    {% set item_styles = [] %}
+
+    {% if item.mega-menu %}
+      {% set mega_max_width = item.max_width > 0 ? item.max_width~'px' : '100%' %}
+
+      {% do item_styles.append('--dropdown-mega-max-width:'~mega_max_width) %}
+    {% endif %}
+
+    <li class="{{ item_classes|join(' ') }}"
+        style="{{ item_styles|join(';') }}"
+    >
+      {{ menu_link(item, item_id) }}
+
+      {% if children|count > 0 && style != "toc" %}
+        {% set item_ancestors = [item] %}
+        {% if ancestors is iterable %}
+          {% do item_ancestors.extend(ancestors) %}
+        {% endif %}
+
+        <div class="navigation-lynton__children-wrapper" id="{{ item_id }}">
+          {% if style == "paged" %}
+            <button class="navigation-lynton__return">
+              {{ components.inline_svg('chevron-down') }}
+              {% if item_ancestors[1] %}
+                {{ item_ancestors[1].linkLabel }}
+              {% else %}
+                Main Menu
+              {% endif %}
+              <span class="screen-reader-text">(Press to Return)</span>
+            </button>
+          {% endif %}
+
+          {% if !is_mega and !item.mega_menu %}
+            <ul class="navigation-lynton__wrapper navigation-lynton__children-list">
+              {{ menu_level(item, item_ancestors, depth + 1, item_id, is_mega or item.mega_menu) }}
+            </ul>
+          {% else %}
+            {{ mega_content(item.menu_children || item) }}
+          {% endif %}
+        </div>
+      {% endif %}
+    </li>
+  {% endfor %}
+{% endmacro %}
+
+{# --- MODULE SETTINGS -- #}
+{% set classes = [
+  'navigation-lynton',
+  'navigation-lynton__'~nav_type
+] %}
+
+{# Set alignment classes #}
+{% set module_alignment = module.styles.module.alignment %}
+{% for breakpoint in ['desktop','tablet','mobile'] %}
+  {% if module_alignment[breakpoint].horizontal_align %}
+    {% do classes.append('lwt-align') %}
+    {% do classes.append('lwt-align__'~breakpoint~'--'~module_alignment[breakpoint].horizontal_align|lower) %}
+  {% endif %}
+{% endfor %}
+
+{% set attrs = {} %}
+
+{# --- Set where to pull menu items from dependent on menu_type and nav_type --- #}
+{% set menu_items = module.simple_menu %}
+
+{% if nav_type == "hamburger" %}
+  {% set menu_items = module.mega_menu %}
+{% elif menu_type == "hubspot-navigation" %}
+  {% set menu_items = menu(module.hubspot_nav) %}
+{% elif menu_type == "custom" %}
+  {% set menu_items = module.custom_nav %}
+{% endif %}
+
+{# --- Set classes and attributes --- #}
+{% if nav_type == "static" %}
+  {% do classes.append('navigation-lynton__'~module.styles.orientation) %}
+
+  {# Set responsive column style variables #}
+  {% do attrs.update({
+    "style":"--column-count:"~module.columns.desktop~";--column-count-tablet:"~module.columns.tablet~";--column-count-mobile:"~module.columns.mobile~";"
+  }) %}
+  {% if module.columns.desktop == 0 %}
+    {% do classes.append('navigation-lynton__desktop-flex') %}
+  {% endif %}
+  {% if module.columns.tablet == 0 %}
+    {% do classes.append('navigation-lynton__tablet-flex') %}
+  {% endif %}
+  {% if module.columns.mobile == 0 %}
+    {% do classes.append('navigation-lynton__mobile-flex') %}
+  {% endif %}
+{% elif nav_type == "flyout" %}
+  {% do classes.append('navigation-lynton__dropdown-align--'~dropdown.alignment.horizontal_align|lower) %}
+{% elif nav_type == "hamburger" %}
+  {% do classes.append('navigation-lynton__dropdown-align--'~module.position) %}
+{% endif %}
+
+{# Add classes to remove border ends of a link list #}
+{% do classes.append('navigation-lynton__remove-ends__main') if main_links.borders.remove_ends %}
+{% do classes.append('navigation-lynton__remove-ends__child') if child_links.borders.remove_ends %}
+
+{# --- MAIN CONTENT -- #}
+<nav {% if module.strings.nav_aria_label %}aria-label="{{ module.strings.nav_aria_label }}"{% endif %} >
+  {% call modules.module_wrapper(module, classes, attrs) %}
+    {% if nav_type == "static" %}
+      {{ fields.simple_menu_field(menu_items, "navigation-lynton__wrapper") }}
+    {% elif nav_type == "flyout" %}
+      <ul class="navigation-lynton__wrapper">
+        {{ menu_level(menu_items) }}
+      </ul>
+    {% elif nav_type == "hamburger" %}
+      <button 
+        class="navigation-lynton__hamburger__toggle navigation-lynton__hamburger__toggle-open {{ module.styles.dropdown.open_button }} button--narrow"
+        aria-haspopup="true"
+        aria-expanded="false"
+      >
+        <span class="screen-reader-text">
+          {{ module.strings.hamburger_button|replace('%',module.strings.menu_label) }}
+        </span>
+        {% if module.strings.menu_label %}
+          <span class="navigation-lynton__hamburger__toggle-label">
+            {{ module.strings.menu_label }}
+          </span>
+        {% endif %}
+        {% if !module.styles.hamurger_toggle.hide_icon %}
+          <span class="navigation-lynton__hamburger__toggle-lines"></span>
+        {% endif %}
+      </button>
+
+      <button 
+        class="navigation-lynton__hamburger__toggle navigation-lynton__hamburger__toggle-close {{ module.styles.dropdown.close_button || 'button' }} button--narrow"
+        aria-haspopup="true"
+        aria-expanded="false"
+      >
+        <span class="screen-reader-text">
+          {{ module.strings.close_button|replace('%',module.strings.menu_label) }}
+        </span>
+
+        {% if module.strings.close_label %}
+          <span class="navigation-lynton__hamburger__toggle-label">
+            {{ module.strings.close_label }}
+          </span>
+        {% endif %}
+
+        <span class="navigation-lynton__hamburger__toggle-lines"></span>
+      </button>
+
+      {% set hamburger_styles = [
+        'navigation-lynton__hamburger__menu'
+      ] %}
+
+      {% do hamburger_styles.append('lwt-mode--dark') if module.styles.dropdown.dark_mode %}
+
+      <div class="{{ hamburger_styles|join(' ') }}">
+        {% if !module.layout.dropdown && module.position != "dropdown" %}
+          <div class="navigation-lynton__hamburger__menu-header">
+            <button 
+              class="navigation-lynton__hamburger__toggle navigation-lynton__hamburger__toggle-close {{ module.styles.dropdown.close_button }} button--narrow"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              <span class="screen-reader-text">
+                {{ module.strings.close_button|replace('%',module.strings.menu_label) }}
+              </span>
+
+              {% if module.strings.close_label %}
+                <span class="navigation-lynton__hamburger__toggle-label">
+                  {{ module.strings.close_label }}
+                </span>
+              {% endif %}
+
+              <span class="navigation-lynton__hamburger__toggle-lines"></span>
+            </button>
+          </div>
+        {% endif %}
+
+        <ul class="navigation-lynton__wrapper">
+          {{ mega_content(menu_items) }}
+        </ul>
+      </div>
+    {% endif %}
+  {% endcall %}
+</nav>

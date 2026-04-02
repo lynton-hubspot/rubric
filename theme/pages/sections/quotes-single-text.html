@@ -1,0 +1,75 @@
+<!--
+  templateType: section
+  label: Quotes - Text Only
+  description: "A quote slider with text only."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/quotes-single-text.png'
+-->
+
+{% dnd_section
+  background_color="{{ theme.global.colors.backgrounds.light.color }}"
+%}
+  {% dnd_module
+    path="../modules/Quotes",
+    quotes=[
+      {
+        "quote": {
+          "visible_elements": ['body-text'],
+          "text": '<blockquote>"Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr, Sed Diam Nonumy Eirmod Tempor Invidunt Ut Labore Et Dolore Magna Aliquyam Erat, Sed Diam Voluptua. At Vero Eos Et Accusam Et Justo Duo Dolores."</blockquote>'
+        },
+        "portrait": null,
+        "source_name": "Edna Krabappel",
+        "source_title": "Curriculum Developer"
+      },
+      {
+        "quote": {
+          "visible_elements": ['body-text'],
+          "text": '<blockquote>"Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr, Sed Diam Nonumy Eirmod Tempor Invidunt Ut Labore Et Dolore Magna Aliquyam Erat, Sed Diam Voluptua. At Vero Eos Et Accusam Et Justo Duo Dolores."</blockquote>'
+        },
+        "portrait": null,
+        "source_name": "Edna Krabappel",
+        "source_title": "Curriculum Developer"
+      },
+      {
+        "quote": {
+          "visible_elements": ['body-text'],
+          "text": '<blockquote>"Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr, Sed Diam Nonumy Eirmod Tempor Invidunt Ut Labore Et Dolore Magna Aliquyam Erat, Sed Diam Voluptua. At Vero Eos Et Accusam Et Justo Duo Dolores."</blockquote>'
+        },
+        "portrait": null,
+        "source_name": "Edna Krabappel",
+        "source_title": "Curriculum Developer"
+      },
+      {
+        "quote": {
+          "visible_elements": ['body-text'],
+          "text": '<blockquote>"Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr, Sed Diam Nonumy Eirmod Tempor Invidunt Ut Labore Et Dolore Magna Aliquyam Erat, Sed Diam Voluptua. At Vero Eos Et Accusam Et Justo Duo Dolores."</blockquote>'
+        },
+        "portrait": null,
+        "source_name": "Edna Krabappel",
+        "source_title": "Curriculum Developer"
+      },
+      {
+        "quote": {
+          "visible_elements": ['body-text'],
+          "text": '<blockquote>"Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr, Sed Diam Nonumy Eirmod Tempor Invidunt Ut Labore Et Dolore Magna Aliquyam Erat, Sed Diam Voluptua. At Vero Eos Et Accusam Et Justo Duo Dolores."</blockquote>'
+        },
+        "portrait": null,
+        "source_name": "Edna Krabappel",
+        "source_title": "Curriculum Developer"
+      }
+    ],
+    styles={
+      "text": {
+        "alignment": {
+          "desktop": {
+            "text_align": "CENTER"
+          }
+        }
+      },
+      "slides": {
+        "max_width": 960
+      }
+    }
+  %}
+  {% end_dnd_module %}
+{% end_dnd_section %}

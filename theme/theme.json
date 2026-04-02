@@ -1,0 +1,56 @@
+{
+  "label": "Rubric",
+  "preview_path": "./pages/templates/style-guide.html",
+  "screenshot_path": "./assets/screenshots/thumbnail.png",
+  "version": "1.0",
+  "author": {
+    "name": "Lynton",
+    "email": "support@lyntonweb.com",
+    "url": "https://www.lyntonweb.com"
+  },
+  "documentation_url": "https://themes.lyntonweb.com/knowledge/rubric",
+  "example_url": "https://themes.lyntonweb.com/rubric/event-detail",
+  "responsive_breakpoints": [
+    {
+      "name": "mobile",
+      "mediaQuery": "@media (max-width: 768px)",
+      "previewWidth": {
+        "value": 600
+      }
+    }
+  ],
+  "hidden_modules": [
+    "@hubspot/button",
+    "@hubspot/header",
+    "@hubspot/linked_image",
+    "@hubspot/rich_text",
+    "@hubspot/cta",
+    "@hubspot/divider",
+    "@hubspot/gallery",
+    "@hubspot/icon",
+    "@hubspot/video",
+    "@hubspot/follow_me",
+    "@hubspot/follow_me_lp",
+    "@hubspot/image_slider_gallery",
+    "@hubspot/image_grid",
+    "@hubspot/tabbed_card",
+    "@hubspot/menu",
+    "@hubspot/simple_menu",
+    "@hubspot/search_input",
+    "@hubspot/search_results",
+    "@hubspot/text",
+    "@hubspot/social_sharing",
+    "@hubspot/section_header",
+    "@hubspot/post_listing",
+    "@hubspot/post_filter",
+    "@hubspot/pagination",
+    "@hubspot/page_footer",
+    "@hubspot/logo_grid",
+    "@hubspot/logo",
+    "@hubspot/language_switcher",
+    "@hubspot/rss_listing",
+    "@hubspot/blog_subscribe",
+    "@hubspot/horizontal_spacer"
+  ],
+  "enable_domain_stylesheets": false
+}

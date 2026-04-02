@@ -1,0 +1,14 @@
+<svg id="blog-list-show-hide" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <rect id="Rectangle_100" data-name="Rectangle 100" width="40" height="40" fill="#fff"/>
+  <g id="Group_67" data-name="Group 67" transform="translate(-135 -164)">
+    <g id="Group_11" data-name="Group 11" transform="translate(137.247 178.172)">
+      <rect id="Rectangle_2" data-name="Rectangle 2" width="23" height="23" rx="1" transform="translate(12.753 -0.172)" fill="#383e47"/>
+      <rect id="Rectangle_2-2" data-name="Rectangle 2" width="10" height="10" rx="1" transform="translate(-0.247 -0.172)" fill="#383e47"/>
+      <path id="hide" d="M16.224,10.4a.492.492,0,0,0,0-.561c-.128-.2-3.261-4.823-7.569-4.823a7.042,7.042,0,0,0-3.42.96L3.4,4.146a.512.512,0,1,0-.725.725L4.347,6.535A13.9,13.9,0,0,0,1.086,9.842a.492.492,0,0,0,0,.561c.128.2,3.261,4.823,7.569,4.823a7.042,7.042,0,0,0,3.42-.96L13.907,16.1a.524.524,0,0,0,.725,0,.514.514,0,0,0,0-.725l-1.669-1.664A13.9,13.9,0,0,0,16.224,10.4Zm-7.569,3.8c-3.19,0-5.788-3.113-6.518-4.083a13.34,13.34,0,0,1,2.95-2.848L6.159,8.352a3.06,3.06,0,0,0,4.267,4.267l.893.888A5.816,5.816,0,0,1,8.655,14.206Zm1.031-2.333A2.026,2.026,0,0,1,6.9,9.092Zm-2.062-3.5a2.026,2.026,0,0,1,2.782,2.782Zm4.6,4.6-1.072-1.077A3.06,3.06,0,0,0,6.884,7.627L5.99,6.739a5.816,5.816,0,0,1,2.664-.7c3.19,0,5.788,3.113,6.518,4.083a13.34,13.34,0,0,1-2.95,2.848Z" transform="translate(15.755 1.582)" fill="#fff" stroke="#fff" stroke-width="0.5"/>
+    </g>
+    <g id="Group_12" data-name="Group 12" transform="translate(137.247 191.462)">
+      <rect id="Rectangle_2-3" data-name="Rectangle 2" width="10" height="10" rx="1" transform="translate(-0.247 -0.462)" fill="#383e47"/>
+    </g>
+    <rect id="Rectangle_26" data-name="Rectangle 26" width="36" height="6" rx="1" transform="translate(137 168)" fill="#383e47"/>
+  </g>
+</svg>

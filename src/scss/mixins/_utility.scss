@@ -1,0 +1,160 @@
+@use "sass:math";
+@use "sass:map";
+
+@import "../variables/misc-variables";
+
+/// Turn an element into a centered container.
+///
+/// @param {number|string} $width [var(--container-width] - The maximum width of the container.
+@mixin center-container($width: var(--container-width)) {
+  max-width: 90%;
+  width: $width;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/// Stick an element to a positioned parent.
+@mixin stick {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+}
+
+/// Hide an element visually, but keep it accessible to screen readers.
+@mixin visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  width: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+}
+
+/// Un-hide an element previously hidden with the visually-hidden mixin.
+@mixin un-hidden {
+  position: static;
+  overflow: visible;
+  clip: auto;
+  height: auto;
+  width: auto;
+  margin: auto;
+}
+
+/// Make a <button> element look like normal text.
+@mixin un-button {
+  background-color: transparent;
+  background-image: none;
+  border-radius: 0;
+  border: none;
+  font-family: inherit;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  text-align: inherit;
+}
+
+@mixin borders($slug, $fallback: false) {
+  @if $fallback {
+    border: var(--#{$slug}-border, var(--#{$fallback}-border));
+    border-radius: var(--#{$slug}-radius, var(--#{$fallback}-radius));
+  } @else {
+    border: var(--#{$slug}-border);
+    border-radius: var(--#{$slug}-radius);
+  }
+}
+
+@mixin spacing($slug, $fallback: false) {
+  @if $fallback {
+    padding: var(--#{$slug}-padding, var(--#{$fallback}-padding));
+    margin-top: var(--#{$slug}-margin-top, var(--#{$fallback}-margin-top));
+    margin-bottom: var(--#{$slug}-margin-bottom, var(--#{$fallback}-margin-bottom));
+  } @else {
+    padding: var(--#{$slug}-padding);
+    margin-top: var(--#{$slug}-margin-top);
+    margin-bottom: var(--#{$slug}-margin-bottom);
+  }
+}
+
+/// Create a selector for an element's hover and focus states.
+///
+/// @param {string} $additional-selectors [''] - Additional selectors to add
+/// @param {map} $additional-states [()] - Add active, focus, focus-visible, or focus-within as keys with booleans to indicate whether to include those. By default, focus-visible is included.
+@mixin hover-state($additional-selectors: '', $additional-states: ()) {
+  $additional-states: map.merge((
+    focus-visible: true,
+  ), $additional-states);
+  $selector: '&:hover, ';
+
+  @if (map.get($additional-states, active)) {
+    $selector: $selector + '&:active, ';
+  }
+
+  @if (map.get($additional-states, focus)) {
+    $selector: $selector + '&:focus, ';
+  }
+
+  @if (map.get($additional-states, focus-visible)) {
+    $selector: $selector + '&:focus-visible, ';
+  }
+
+  @if (map.get($additional-states, focus-within)) {
+    $selector: $selector + '&:focus-within, ';
+  }
+
+  $selector: $selector + $additional-selectors;
+
+  #{$selector} {
+    @content;
+  }
+}
+
+/// Include an asset from the HubSpot design tools.
+///
+/// @param {string} $file-path - The path to the file.
+/// @param {boolean} $theme [true] - If true, the path will be relative to the theme. If false, any design tools asset can be used (include the full raw_asset path).
+@function file($file-path, $theme: true) {
+  @if ($portal-id == 0) {
+    @error('Please set the $portal-id variable in variables/_misc-variables.scss.');
+  }
+
+  $base-path: '//cdn2.hubspot.net/hubfs/' + $portal-id + '/';
+
+  @if ($theme) {
+    @if ($theme-slug == 'theme') {
+      @error('Please set the $theme-slug variable in variables/_misc-variables.scss.');
+    }
+
+    $base-path: $base-path + 'raw_assets/public/' + $theme-slug + '/';
+  }
+
+  @return $base-path + $file-path;
+}
+
+@function triangle-side($base) {
+  @return math.div($base, math.sqrt(1));
+}
+
+/// Mimic the browser's native focus styles.
+///
+/// @link https://css-tricks.com/copy-the-browsers-native-focus-styles/
+@mixin native-focus($size: 5px) {
+  outline: $size auto Highlight;
+  outline: $size auto -webkit-focus-ring-color;
+}
+
+/// Set the theme's focus styles.
+@mixin theme-focus {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 1px;
+}
+
+/// Set the z-index using a layer from the $layers map.
+///
+/// @param {string} $layer [top] - The layer key to use.
+@function layer($layer: top) {
+  @return map.get($layers, $layer);
+}

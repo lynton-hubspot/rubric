@@ -1,0 +1,51 @@
+@import "src/scss/mixins/responsive";
+@import "src/scss/mixins/fonts";
+
+.lwt-counter {
+  &__icon {
+    .lwt-icon {
+      background: var(--icon-background);
+      border: var(--icon-border);
+      border-radius: var(--icon-radius);
+      padding: var(--icon-padding);
+    }
+
+    + .lwt-counter__count {
+      margin-top: var(--counter-number-margin-top, 15px);
+    }
+  }
+
+  &__count {
+    @include font-styles('counter-number','h2', false);
+
+    display: inline-flex;
+    align-items: center;
+    margin-top: var(--counter-number-margin-top, 0);
+    margin-bottom: var(--counter-number-margin-bottom, 0);
+  }
+
+  &__prefix {
+    @include font-styles('counter-prefix','counter-number', false);
+
+    margin-right: var(--counter-prefix-spacing);
+  }
+
+  &__suffix {
+    @include font-styles('counter-suffix','counter-number', false);
+
+    margin-left: var(--counter-suffix-spacing);
+  }
+  sup {
+    align-self: flex-start;
+  }
+
+  sub {
+    align-self: flex-end;
+  }
+
+  &__description {
+    @include font-styles('counter-description', 'base');
+
+    color: var(--counter-description-color, var(--accent-primary));
+  }
+}

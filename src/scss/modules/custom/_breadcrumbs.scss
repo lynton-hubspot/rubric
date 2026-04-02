@@ -1,0 +1,32 @@
+.breadcrumbs {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+
+  &--align-right {
+    justify-content: flex-end;
+  }
+
+  &--align-center {
+    justify-content: center;
+  }
+
+  li {
+    margin: 0;
+
+    &:not(:last-child) {
+      &::after {
+        content: '/';
+        margin: 0 0.5em;
+      }
+    }
+  }
+
+  a {
+    &:where(:not(:hover):not(:focus-visible)) {
+      text-decoration: none;
+      color: inherit;
+    }
+  }
+}

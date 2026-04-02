@@ -1,0 +1,45 @@
+<!--
+  templateType: section
+  label: Blog Listing - Infinite Load
+  description: "A blog post listing with load more button. <strong>Note:</strong> This section is meant for use on a Blog Listing page. Contents will not fill in with blog posts if placed on any other page."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/blog-listing-infinite-load.png'
+-->
+
+{% dnd_section
+  full_width={{ context.full_width || false }},
+  padding={
+    'top': context.padding_top
+  }
+%}
+  {% dnd_column %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Resources",
+        card_style="grid",
+        data_source="blog",
+        blog_posts={
+          "post_type": "listing",
+          "navigation_type": "infinite-load",
+          "include": ['tags','read-time','thumbnail']
+        },
+        layout={
+          "desktop": {
+            "columns": 3
+          },
+          "tablet": {
+            "columns": 3
+          },
+          "mobile": {
+            "columns": 1
+          }
+        },
+        styles={
+          "text_tags": {
+            "divider": "bullet"
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

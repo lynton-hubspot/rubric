@@ -1,0 +1,35 @@
+@import "blog/post";
+@import "blog/comments";
+
+.old-blog-content {
+  display: none;
+}
+
+.lwt-blog-listing {
+  width: var(--container-width-wide);
+  max-width: 90%;
+  margin: 0 auto;
+
+  @include bp(tablet-landscape) {
+    display: flex;
+    gap: 90px;
+  }
+
+  &__main {
+    width: 100%;
+
+    @include bp(tablet-landscape) {
+      &:not(:only-child) {
+        width: 78%;
+      }
+    }
+  }
+
+  &__sidebar {
+    width: 100%;
+
+    @include bp(tablet-landscape) {
+      width: 22%;
+    }
+  }
+}

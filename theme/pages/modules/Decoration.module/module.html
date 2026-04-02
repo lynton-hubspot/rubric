@@ -1,0 +1,28 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/styles.html' as styles %}
+
+{# --- STYLES --- #}
+{% call styles.block() %}
+  .lwt-decoration {
+    {% if module.direction == "horizontal" %}
+      {{ styles.variable(module.horizontal_size.width, module.horizontal_size.width~module.horizontal_size.width_unit, "divider-width") }}
+      {{ styles.variable(module.horizontal_size.height, module.horizontal_size.height~"px", "divider-height") }}
+    {% endif %}
+
+    {% if module.direction == "vertical" %}
+      {{ styles.variable(module.vertical_size.width, module.vertical_size.width~"px", "divider-width") }}
+      {{ styles.variable(module.vertical_size.height, module.vertical_size.height~"px", "divider-height") }}
+    {% endif %}
+
+    {{ styles.variable(module.styles.color.color, module.styles.color.css, "divider-color") }}
+    {{ styles.variable(module.styles.style, module.styles.style, "divider-style") }}
+  }
+{% endcall %}
+
+{% set classes = ['lwt-decoration'] %}
+
+{% do classes.append('lwt-decoration--'~module.direction) %}
+
+{% call modules.module_wrapper(module, classes|join(' '), attrs) %}
+  <hr />
+{% endcall %}

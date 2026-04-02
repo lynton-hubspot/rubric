@@ -1,0 +1,86 @@
+{%- include '../macros.css' -%}
+
+{%- set t = theme.typography -%}
+{%- set f = theme.forms.fields.global -%}
+{%- set typography_types = [
+  {"font": t.body_text, "slug": "base"},
+  {"font": t.heading_one, "slug": "h1"},
+  {"font": t.heading_two, "slug": "h2"},
+  {"font": t.heading_three, "slug": "h3"},
+  {"font": t.heading_four, "slug": "h4"},
+  {"font": t.heading_five, "slug": "h5"},
+  {"font": t.heading_six, "slug": "h6"},
+  {"font": t.eyebrow, "slug": "eyebrow"},
+  {"font": t.subheading, "slug": "subheading"},
+  {"font": t.blockquote, "slug": "blockquote"},
+  {"font": f.field_label, "slug": "label"},
+  {"font": f.help_text, "slug": "help"},
+  {"font": f.input_text, "slug": "input"},
+  {"font": f.input_placeholder, "slug": "placeholder"},
+  {"font": theme.forms.legal, "slug": "legal"},
+  {"font": theme.forms.errors, "slug": "error"},
+  {"font": theme.lists, "slug": "lists"}
+] -%}
+
+.lwt-mode--dark {
+  /* --- COLORS --- */
+  --text-body: {{ theme.global.colors.text.dark_mode.body_text.color }};
+  --text-heading: {{ theme.global.colors.text.dark_mode.headings.color }};
+  --text-alternative: {{ theme.global.colors.text.dark_mode.alternative.color }};
+  --alerts-errors: {{ theme.global.colors.alerts.dark_mode.error.color }};
+  --alerts-sucess: {{ theme.global.colors.alerts.dark_mode.success }};
+
+    /* Borders */
+    --global-border: {{ theme.global.borders.border_style.top.style }} {{ theme.global.borders.border_style.top.width.value }}px {{ theme.global.borders.dark_mode.css }};
+    --global-border-top: {{ theme.global.borders.border_style.top.style }} {{ theme.global.borders.border_style.top.width.value }}px {{ theme.global.borders.dark_mode.css }};
+    --global-border-right: {{ theme.global.borders.border_style.right.style }} {{ theme.global.borders.border_style.right.width.value }}px {{ theme.global.borders.dark_mode.css }};
+    --global-border-bottom: {{ theme.global.borders.border_style.bottom.style }} {{ theme.global.borders.border_style.bottom.width.value }}px {{ theme.global.borders.dark_mode.css }};
+    --global-border-left: {{ theme.global.borders.border_style.left.style }} {{ theme.global.borders.border_style.left.width.value }}px {{ theme.global.borders.dark_mode.css }};
+    --global-border-color: {{ theme.global.borders.dark_mode.css }};
+
+  /* --- TYPOGRAPHY --- */
+  {%- for type in typography_types -%}
+    {{ typography(type.font, type.slug, true) }}
+  {%- endfor -%}
+
+  /* Links */
+  {{ typography_minimum(theme.typography.links.font_dark, 'hyperlink') }}
+  {{ typography_minimum(theme.typography.links.font_hover_dark, 'hyperlink-hover') }}
+
+  /* Lists */
+  {{ typography(theme.lists, "lists", true) }}
+
+  --bullet-color: {{ theme.lists.bullets.color_dark.color }};
+  --number-color: {{ theme.lists.numbers.color_dark.color }};
+  --checklist-color: {{ theme.lists.checklist.color_dark.color }};
+
+  /** Icons **/
+  --icon-color: {{ theme.icons.dark_mode.color.css }};
+  --icon-color-hover: {{ theme.icons.dark_mode.color_hover.css }};
+
+  {{ backgrounds_group(theme.icons.dark_mode.background, 'icon') }}
+  {{ borders_group(theme.icons.dark_mode.borders, 'icon') }}
+
+  /** Vertical Tabs */
+  --tab-vertical-accent-hover: {{ color_field(theme.tabs.vertical.accent_hover_dark) }};
+  --tab-vertical-arrow: {{ color_field(theme.tabs.vertical.arrow_dark) }};
+
+  /** Sliders **/
+  {{ backgrounds_group(theme.sliders.pagination.dark_mode.background, 'slider-dot') }}
+  {{ borders_group(theme.sliders.pagination.dark_mode.borders, 'slider-dot') }}
+
+  --slider-arrow-color: {{ color_field(theme.sliders.arrows.dark_mode.color) }};
+  --slider-arrow-color-hover: {{ color_field(theme.sliders.arrows.dark_mode.color_hover) }};
+
+  {{ backgrounds_group(theme.sliders.arrows.dark_mode.background, 'slider-arrow') }}
+  {{ borders_group(theme.sliders.arrows.dark_mode.borders, 'slider-arrow') }}
+}
+
+.lwt-mode--dark .lwt-social-media,
+.lwt-mode--dark.lwt-social-media {
+  --icon-color: {{ theme.icons.socials.dark_mode.color.css }};
+  --icon-color-hover: {{ theme.icons.socials.dark_mode.color_hover.css }};
+
+  {{ backgrounds_group(theme.icons.socials.dark_mode.background, 'icon') }}
+  {{ borders_group(theme.icons.socials.dark_mode.borders, 'icon') }}
+}

@@ -1,0 +1,45 @@
+.style-guide {
+  .site-header,
+  .site-header__main {
+    position: static;
+  }
+
+  &__typography {
+    h1,h2,h3,h4,h5,h6,p,a {
+      margin-top: 15px;
+      margin-bottom: 15px;
+    }
+  }
+
+  .span6 {
+    @include bp(tablet) {
+      width: 50%;
+      margin-left: 0;
+    }
+  }
+
+  .style-guide-heading h2 {
+    display: inline-block;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    position: relative;
+
+    &::before,
+    &::after {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 3px;
+      background-color: var(--accent-quaternary);
+      position: absolute;
+    }
+
+    &::before {
+      top: 0;
+    }
+
+    &::after {
+      bottom: 0;
+    }
+  }
+}

@@ -1,0 +1,116 @@
+@use "sass:math";
+@use "sass:map";
+
+.dnd-section {
+  .body-wrapper & {
+    padding-top: var(--space-section);
+    padding-bottom: var(--space-section);
+
+    &[class*="-background"] {
+      padding-top: calc(var(--space-section) * 2);
+      padding-bottom: calc(var(--space-section) * 2);
+
+      + .dnd-section {
+        padding-top: calc(var(--space-section) * 2);
+      }
+    }
+
+    &:last-child {
+      padding-bottom: calc(var(--space-section) * 2);
+    }
+
+    &:not([class*="-background"]) + .dnd-section[class*="-background"] {
+      margin-top: var(--space-section);
+    }
+  }
+
+  > .row-fluid {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  &:not([class*="force-full-width-section"]) {
+    > .row-fluid {
+      width: 90%;
+      max-width: var(--container-width);
+    }
+
+    .dnd-column[class*="-background"] {
+      border-radius: var(--global-radius);
+    }
+  }
+
+  @include bp(tablet-portrait, true) {
+    .dnd-column {
+      width: 100%;
+
+      + .dnd-column {
+        margin-top: var(--space-section);
+      }
+    }
+  }
+
+  .site-header & {
+    > .row-fluid {
+      align-items: center;
+    }
+
+    @include bp(tablet, true) {
+      > .row-fluid {
+        display: flex;
+      }
+
+      .dnd-column {
+        margin-top: 0;
+      }
+
+      @for $i from 1 through 12 {
+        .span#{$i} {
+          width: math.div($i, 12) * 100%;
+        }
+      }
+    }
+  }
+}
+
+.row-fluid-wrapper,
+.widget-span {
+  margin: 0;
+}
+
+@include bp(tablet-portrait) {
+  .row-fluid {
+    display: flex;
+
+    .reverse-rows &,
+    &.reverse-rows {
+      flex-direction: row-reverse;
+    }
+  }
+
+  .widget-span {
+    flex-shrink: 1;
+    flex-grow: 0;
+    margin-left: var(--gutter);
+
+    &:first-child {
+      margin-left: 0;
+    }
+
+    .reverse-rows & {
+      &:first-child {
+        margin-left: var(--gutter);
+      }
+
+      &:last-child {
+        margin-left: 0;
+      }
+    }
+  }
+
+  @for $i from 1 through 12 {
+    .span#{$i} {
+      width: math.div($i, 12) * 100%;
+    }
+  }
+}

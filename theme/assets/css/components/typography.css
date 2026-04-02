@@ -1,0 +1,26 @@
+{% include '../macros.css' %}
+
+{% set t = theme.typography %}
+{% set typography_types = [
+  {"font": t.body_text, "slug": "base"},
+  {"font": t.heading_one, "slug": "h1"},
+  {"font": t.heading_two, "slug": "h2"},
+  {"font": t.heading_three, "slug": "h3"},
+  {"font": t.heading_four, "slug": "h4"},
+  {"font": t.heading_five, "slug": "h5"},
+  {"font": t.heading_six, "slug": "h6"},
+  {"font": t.eyebrow, "slug": "eyebrow"},
+  {"font": t.subheading, "slug": "subheading"},
+  {"font": t.blockquote, "slug": "blockquote"}
+] %}
+
+{% for type in typography_types %}
+  {{ typography(type.font, type.slug, false) }}
+{% endfor %}
+
+{{ typography_minimum(theme.typography.links.font, 'hyperlink') }}
+{{ typography_minimum(theme.typography.links.font_hover, 'hyperlink-hover') }}
+
+--medium-font-size: {{ theme.typography.body_text_medium.font.size }}px;
+--small-font-size: {{ theme.typography.body_text_small.font.size }}px;
+--tiny-font-size: {{ theme.typography.body_text_tiny.font.size }}px;

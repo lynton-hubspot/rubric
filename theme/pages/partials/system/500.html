@@ -1,0 +1,143 @@
+<!--
+  templateType: global_partial
+  isAvailableForNewContent: false
+  label: System - 500 Error
+-->
+
+{% dnd_area 'system_500_1' %}
+  {% dnd_section
+    background_color="{{ theme.global.colors.backgrounds.medium_dark.color }}",
+    padding={'top': theme.global.spacing.sections / 2}
+  %}
+    {% dnd_column %}
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Text",
+          visible_elements=['heading'],
+          heading="500",
+          semantic_heading_level=1,
+          style_heading_level=4,
+          styles={
+            "dark_mode": true,
+            "alignment": {
+              "desktop": {
+                "text_align": "CENTER"
+              }
+            },
+            "heading": {
+              "font": {
+                "size": 278,
+                "color": theme.global.colors.backgrounds.dark.color
+              },
+              "line_height": 1,
+              "mobile_font_size": 175
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Media",
+          type="image",
+          image={
+            "src": "{{ get_asset_url('../../assets/images/500-pc-broke.svg') }}",
+            "width": 422,
+            "height": 259
+          },
+          styles={
+            "module": {
+              "spacing": {
+                "desktop": {
+                  "margin": {
+                    "top": {
+                      "value": -85,
+                      "units": "px"
+                    },
+                    "bottom": {
+                      "value": 75,
+                      "units": "px"
+                    }
+                  }
+                },
+                "mobile": {
+                  "margin": {
+                    "top": {
+                      "value": -25,
+                      "units": "px"
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "desktop": {
+                "text_align": "CENTER"
+              }
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Text",
+          visible_elements=['heading'],
+          heading="Oops...Internal Server Error",
+          semantic_heading_level=2,
+          style_heading_level=4,
+          styles={
+            "dark_mode": true,
+            "alignment": {
+              "desktop": {
+                "text_align": "CENTER"
+              }
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Utility",
+          visible_elements=['heading'],
+          utility_items=[
+            {
+              "utility_type": "button",
+              "buttons": [
+                {
+                  "link": {
+                    "url": {
+                      "href": "/"
+                    }
+                  },
+                  "text": "Go Home",
+                  "style": "button button--tertiary"
+                }
+              ]
+            }
+          ],
+          styles={
+            "module": {
+              "alignment": {
+                "desktop": {
+                  "horizontal_align": "CENTER"
+                }
+              },
+              "spacing": {
+                "desktop": {
+                  "margin": {
+                    "top": {
+                      "value": 40,
+                      "units": "px"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+  {% end_dnd_section %}
+{% end_dnd_area %}

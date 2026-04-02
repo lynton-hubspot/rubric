@@ -1,0 +1,90 @@
+<!--
+  templateType: section
+  label: Text - Video
+  description: "Two column section with text, button, and popup video."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/text-video.png'
+-->
+
+{% dnd_section
+  background_color="{{ theme.global.colors.backgrounds.light.color }}"
+  vertical_alignment="MIDDLE",
+  padding={
+    'bottom': context.padding_bottom
+  }
+%}
+  {% dnd_column width=6 %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['eyebrow','heading','body-text'],
+        eyebrow="/ About The Event",
+        heading="Why You Should Attend",
+        semantic_heading_level=2,
+        style_heading_level=2,
+        text="<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquya erat, sed diam voluptua. At vero eos et accusam et justo duo dolo et ea rebum. Stet clita kasd gubergren, no</p><ul><li>Lorem ipsum dolor</li><li>Lorem ipsum dolor</li><li>Lorem ipsum dolor</li><li>Lorem ipsum dolor</li></ul>",
+        lists_icon=true,
+        lists_columns=true
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Utility",
+        utility_items=[
+          {
+            "utility_type": "button",
+            "buttons": [
+              {
+                "button_type": "content",
+                "link": {
+                  "url": {
+                    "href": "https://themes.lyntonweb.com"
+                  }
+                },
+                "text":"Learn More",
+                "style":"button button--primary"
+              }
+            ]
+          }
+        ],
+        styles={
+          "module": {
+            "spacing": {
+              "desktop": {
+                "padding": {
+                  "top": {
+                    "value": 50,
+                    "units": "px"
+                  }
+                }
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+
+  {% dnd_column width=6, offset=6 %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Media"
+        media_type="video",
+        video_image={
+          "src": "https://placehold.co/1200x1230",
+          "width": 1200,
+          "height": 1230
+        },
+        styles={
+          "module": {
+            "animation": "fade-left"
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

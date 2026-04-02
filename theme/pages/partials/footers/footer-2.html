@@ -1,0 +1,417 @@
+<!--
+  templateType: global_partial
+  isAvailableForNewContent: false
+  label: Footer - Informational
+-->
+
+{% set override = false %}
+{% set logo = "" %}
+{% if request.domain == "themes.lyntonweb.com" %}
+  {% set override = true %}
+  {% set logo = "https://74005.fs1.hubspotusercontent-na1.net/hubfs/74005/asset-marketplace/rubric/rubric-logo-color.svg" %}
+  {% set logo_width = 138 %}
+  {% set logo_alt = "Rubric" %}
+{% endif %}
+
+{% dnd_area "footer_two_7" label="Footer" %}
+  {% dnd_section padding={"top": 50, "bottom": 50} %}
+    {% dnd_module
+      path="../../modules/Decoration"
+    %}{% end_dnd_module %}
+  {% end_dnd_section %}
+
+  {% dnd_section %}
+    {% dnd_column width=3 %}
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Settings",
+          label="Settings",
+          custom_columns=[
+            {
+              "number": 1,
+              "width": {
+                "unit": "%",
+                "desktop": 40,
+                "tablet": 30
+              }
+            },
+            {
+              "number": 2,
+              "width": {
+                "unit": "%",
+                "desktop": 30,
+                "tablet": 20
+              }
+            },
+            {
+              "number": 4,
+              "width": {
+                "unit": "%",
+                "desktop": 27
+              }
+            }
+          ]
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Logos",
+          label="Logo",
+          content_type="company-logo",
+          logo_default={
+            "override_inherited_src": override,
+            "src": logo,
+            "height": 42,
+            "width": logo_width,
+            "alt": logo_alt
+          },
+          styles={
+            "module": {
+              "alignment": {
+                "mobile": {
+                  "horizontal_align": "CENTER"
+                }
+              }
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Text",
+          visible_elements=['body-text'],
+          text="<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy</p>",
+          text_size="small",
+          styles={
+            "module": {
+              "max_width": 300,
+              "alignment": {
+                "mobile": {
+                  "horizontal_align": "CENTER"
+                }
+              },
+              "spacing": {
+                "desktop": {
+                  "margin": {
+                    "top": {
+                      "value": theme.global.spacing.rows,
+                      "units": "px"
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "mobile": {
+                "text_align": "CENTER"
+              }
+            }
+          }
+        %}
+        {% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+
+    {% dnd_column width=3, offset=3 %}
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Navigation",
+          nav_type="static",
+          menu_type="simple",
+          columns={
+            "desktop": 2,
+            "tablet": 1,
+            "mobile": 2
+          },
+          simple_menu=[
+            {
+              "linkLabel": "Links",
+              "type": "NO_LINK",
+              "children": [
+                {
+                  "linkLabel": "Lorem Ipsum",
+                  "linkUrl": "https://themes.lyntonweb.com",
+                  "type": "URL_LINK"
+                },
+                {
+                  "linkLabel": "Lorem Ipsum",
+                  "linkUrl": "https://themes.lyntonweb.com",
+                  "type": "URL_LINK"
+                },
+                {
+                  "linkLabel": "Lorem Ipsum",
+                  "linkUrl": "https://themes.lyntonweb.com",
+                  "type": "URL_LINK"
+                },
+                {
+                  "linkLabel": "Lorem Ipsum",
+                  "linkUrl": "https://themes.lyntonweb.com",
+                  "type": "URL_LINK"
+                },
+                {
+                  "linkLabel": "Lorem Ipsum",
+                  "linkUrl": "https://themes.lyntonweb.com",
+                  "type": "URL_LINK"
+                }
+              ]
+            },
+            {
+              "linkLabel": "Resources",
+              "type": "NO_LINK",
+              "children": [
+                {
+                  "linkLabel": "Lorem Ipsum",
+                  "linkUrl": "https://themes.lyntonweb.com",
+                  "type": "URL_LINK"
+                },
+                {
+                  "linkLabel": "Lorem Ipsum",
+                  "linkUrl": "https://themes.lyntonweb.com",
+                  "type": "URL_LINK"
+                },
+                {
+                  "linkLabel": "Lorem Ipsum",
+                  "linkUrl": "https://themes.lyntonweb.com",
+                  "type": "URL_LINK"
+                },
+                {
+                  "linkLabel": "Lorem Ipsum",
+                  "linkUrl": "https://themes.lyntonweb.com",
+                  "type": "URL_LINK"
+                },
+                {
+                  "linkLabel": "Lorem Ipsum",
+                  "linkUrl": "https://themes.lyntonweb.com",
+                  "type": "URL_LINK"
+                }
+              ]
+            }
+          ],
+          styles={
+            "module": {
+              "alignment": {
+                "desktop": {
+                  "horizontal_align": "RIGHT"
+                },
+                "mobile": {
+                  "horizontal_align": "CENTER"
+                }
+              }
+            },
+            "main_links": {
+              "text": {
+                "text_alignment": {
+                  "mobile": {
+                    "text_align": "CENTER"
+                  }
+                }
+              },
+              "spacing": 80,
+              "spacing_rows": 25
+            },
+            "child_links": {
+              "text": {
+                "text_alignment": {
+                  "mobile": {
+                    "text_align": "CENTER"
+                  }
+                },
+                "font": {
+                  "size": theme.typography.body_text_small.font.size
+                }
+              }
+            }
+          }
+        %}
+        {% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+
+    {% dnd_column width=2, offset=7 %}
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Text",
+          visible_elements=['heading','body-text'],
+          heading="Locations",
+          semantic_heading_level=6,
+          style_heading_level=6,
+          text="<p>1234 Lorem Street<br>Consetetur, AM 12345<br>+1 (555) 123.4567</p><p>1234 Lorem Street<br>Consetetur, AM 12345<br>+1 (555) 123.4567</p>",
+          text_size="small",
+          styles={
+            "alignment": {
+              "mobile": {
+                "text_align": "CENTER"
+              }
+            }
+          }
+        %}
+        {% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+
+    {% dnd_column width=3, offset=9 %}
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Text",
+          visible_elements=['heading','body-text'],
+          heading="Stay Informed",
+          semantic_heading_level=6,
+          style_heading_level=6,
+          text="<p>Lorem ipsum dolor sit amet consetetur sadipscing elitr sed diam nonumy eirmod.</p>",
+          text_size="small",
+          styles={
+            "module": {
+              "alignment": {
+                "mobile": {
+                  "horizontal_align": "CENTER"
+                }
+              }
+            },
+            "alignment": {
+              "mobile": {
+                "text_align": "CENTER"
+              }
+            }
+          }
+        %}
+        {% end_dnd_module %}
+      {% end_dnd_row %}
+
+      {% dnd_row %}
+        {% dnd_module path="../../modules/Media",
+          media_type="form",
+          form_layout={
+            "button_position": "full"
+          },
+          styles={
+            "module": {
+              "alignment": {
+                "mobile": {
+                  "horizontal_align": "CENTER"
+                }
+              },
+              "spacing": {
+                "desktop": {
+                  "margin": {
+                    "top": {
+                      "value": theme.global.spacing.rows,
+                      "units": "px"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+  {% end_dnd_section %}
+
+  {% dnd_section vertical_alignment="MIDDLE", padding={'top': 100, 'bottom': 30} %}
+    {% dnd_column %}
+      {% dnd_row %}
+        {% dnd_module
+          path="../../modules/Social"
+          styles={
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "RIGHT"
+              },
+              "mobile": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          }
+        %}{% end_dnd_module %}
+      {% end_dnd_row %}
+    {% end_dnd_column %}
+  {% end_dnd_section %}
+{% end_dnd_area %}
+
+<div class="site-footer__legal">
+  {% dnd_area "footer_legal" label="Footer Legal" %}
+    {% dnd_section class="footer-legal" padding={"bottom": 30} %}
+      {% dnd_column width=6 %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../../modules/Text",
+            visible_elements=['body-text'],
+            text_size="tiny",
+            styles={
+              "module": {
+                "alignment": {
+                  "mobile": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              },
+              "alignment": {
+                "mobile": {
+                  "text_align": "CENTER"
+                }
+              }
+            }
+          %}
+            {% module_attribute "text" %}
+              <p>❤️ Made with Care by HubSpot Experts. &copy;Lynton. All Rights Reserved.</p>
+            {% end_module_attribute %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+
+      {% dnd_column width=6, offset=6 %}
+        {% dnd_row %}
+          {% dnd_module
+            path="../../modules/Utility",
+            utility_items=[
+              {
+                "utility_type":"link-list",
+                "links":[
+                  {
+                    "text": "Legal Notice",
+                    "link": {
+                      "url": {
+                        "href": "https://themes.lyntonweb.com"
+                      }
+                    }
+                  },
+                  {
+                    "text": "Privacy Policy",
+                    "link": {
+                      "url": {
+                        "href": "https://themes.lyntonweb.com"
+                      }
+                    }
+                  },
+                  {
+                    "text": "Site Map",
+                    "link": {
+                      "url": {
+                        "href": "https://themes.lyntonweb.com"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            styles={
+              "module": {
+                "alignment": {
+                  "desktop": {
+                    "horizontal_align": "RIGHT"
+                  },
+                  "tablet": {
+                    "horizontal_align": "CENTER"
+                  }
+                }
+              }
+            }
+          %}
+          {% end_dnd_module %}
+        {% end_dnd_row %}
+      {% end_dnd_column %}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+</div>

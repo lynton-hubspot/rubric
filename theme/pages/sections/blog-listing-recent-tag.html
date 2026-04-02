@@ -1,0 +1,93 @@
+<!--
+  templateType: section
+  label: Blog Listing - Recent Tag
+  description: "A slider of recent blog posts with a particular tag."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/blog-listing-recent-tag.png'
+-->
+
+{% dnd_section full_width=true %}
+  {% dnd_column %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['heading'],
+        heading="{{ context.heading || 'Topic Headline' }}",
+        semantic_heading_level=2,
+        style_heading_level=2,
+        styles={
+          "module": {
+            "spacing": {
+              "desktop": {
+                "padding": {
+                  "bottom": {
+                    "value": theme.global.spacing.rows,
+                    "units": "px"
+                  }
+                }
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Resources",
+        card_style="slider",
+        data_source="blog",
+        blog_posts={
+          "post_type": "recent",
+          "include": ['tags','read-time','thumbnail'],
+          "query": {
+            "limit": 15,
+            "query_by": "tags",
+            "recent_tags": context.tags
+          }
+        },
+        layout={
+          "text_tags_position": "top",
+          "carousel_rewind": false,
+          "desktop": {
+            "per_page": 3,
+            "per_move": 3,
+            "list_padding": {
+              "right": 140
+            }
+          },
+          "tablet": {
+            "per_page": 2,
+            "per_move": 2,
+            "list_padding": {
+              "right": 140
+            }
+          },
+          "mobile": {
+            "per_page": 1,
+            "per_move": 1,
+            "show_pagination": false,
+            "list_padding": {
+              "right": 140
+            }
+          }
+        },
+        styles={
+          "text_tags": {
+            "divider": "bullet",
+            "font": {
+              "size": theme.typography.body_text_small.font.size
+            }
+          },
+          "slider": {
+            "arrows": {
+              "remove_disabled_arrows": true,
+              "position": "inside"
+            }
+          }
+        }
+      %}{% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

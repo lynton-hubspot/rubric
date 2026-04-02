@@ -1,0 +1,15 @@
+{
+  "label": "Text Block",
+  "icon": "../../../assets/icons/text.svg",
+  "inline_help_text": "Block of text content with optional eyebrow, heading, subheading, body text, and lists.",
+  "help_text": "",
+  "css_assets": [],
+  "external_js": [],
+  "other_assets": [],
+  "host_template_types": ["PAGE","BLOG_POST","BLOG_LISTING"],
+  "categories": ["text","body_content"],
+  "tags": ["text","rich_text","lists"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": true
+}

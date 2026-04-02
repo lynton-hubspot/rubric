@@ -1,0 +1,69 @@
+@import "src/scss/mixins/utility";
+@import "src/scss/mixins/fonts";
+
+@mixin position() {
+  &-left {
+    .lwt-text {
+      order: 2;
+    }
+
+    .buttons-wrapper {
+      order: 1;
+    }
+  }
+
+  &-right {
+    .lwt-text {
+      order: 1;
+    }
+
+    .buttons-wrapper {
+      order: 2;
+    }
+  }
+
+  &-bottom {
+    flex-direction: column;
+
+    .lwt-text {
+      order: 1;
+    }
+
+    .buttons-wrapper {
+      order: 2;
+    }
+  }
+}
+
+.lwt-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-desktop);
+
+  @include bp(tablet-landscape, true) {
+    gap: var(--gap-tablet, var(--gap-desktop));
+  }
+
+  @include bp(tablet, true) {
+    gap: var(--gap-mobile, var(--gap-tablet, var(--gap-desktop)));
+  }
+
+  &__button-position {
+    &__desktop {
+      @include position;
+    }
+
+    &__tablet {
+      @include bp(tablet-landscape, true) {
+        @include position;
+      }
+    }
+
+    &__mobile {
+      @include bp(tablet, true) {
+        @include position;
+      }
+    }
+  }
+}

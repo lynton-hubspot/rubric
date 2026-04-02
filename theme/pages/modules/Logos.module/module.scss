@@ -1,0 +1,13 @@
+.lwt-logos {
+  display: flex;
+
+  &__company-logo {
+    img {
+      transition: all 0.3s;
+    }
+  }
+
+  &__logo-slider {
+    max-width: 100%;
+  }
+}

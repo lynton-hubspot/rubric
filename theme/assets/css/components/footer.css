@@ -1,0 +1,18 @@
+{% include '../macros.css' %}
+
+.site-footer {
+  {{ typography(theme.footer.text, "footer", false) }}
+
+  --gutter: {{ theme.footer.spacing.desktop }}px;
+  --footer-max-width: {{ theme.footer.max_width~"px" }};
+}
+
+.site-footer .site-footer__legal .lwt-module {
+  {{ typography(theme.typography.body_text_tiny, 'base', false) }}
+}
+
+@media (max-width: 1024px) {
+  .site-footer {
+    --gutter: {{ theme.footer.spacing.tablet }}px;
+  }
+}

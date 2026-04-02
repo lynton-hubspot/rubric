@@ -1,0 +1,162 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/styles.html' as styles %}
+
+{# --- STYLES --- #}
+{% set layout = module.layout %}
+{% macro layout(breakpoint) %}
+  .lwt-grid {
+    {{ styles.variable(layout[breakpoint].columns, layout[breakpoint].columns, 'grid-total') }}
+    {{ styles.variable(layout[breakpoint].row_spacing, layout[breakpoint].row_spacing~"px", 'grid-row') }}
+    {{ styles.variable(layout[breakpoint].column_spacing, layout[breakpoint].column_spacing~"px", 'grid-column') }}
+    {{ styles.variable(layout[breakpoint].justify, layout[breakpoint].justify, 'grid-justify') }}
+    {{ styles.variable(layout[breakpoint].align, layout[breakpoint].align, 'grid-align') }}
+    {{ styles.variable(layout[breakpoint].max_width, layout[breakpoint].max_width~"px", 'grid-column-max') }}
+  }
+{% endmacro %}
+
+{% call styles.block() %}
+  {% if module.content_type == 'static-listing' %}
+    {% for breakpoint in styles.breakpoints %}
+      {% if breakpoint == "desktop" %}
+        {{ layout(breakpoint) }}
+      {% elif breakpoint == "tablet" %}
+        @media (max-width: 1024px) {
+          {{ layout(breakpoint) }}
+        }
+      {% elif breakpoint == "mobile" %}
+        @media (max-width: 768px) {
+          {{ layout(breakpoint) }}
+        }
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
+  .lwt-people {
+    {{ styles.typography(module.styles.text.eyebrow, 'eyebrow') }}
+    {{ styles.typography(module.styles.text.heading, 'heading') }}
+    {{ styles.typography(module.styles.text.subheading, 'subheading') }}
+    {{ styles.typography(module.styles.text.text, 'base') }}
+    {{ styles.list_styles(module.styles.text.lists, list_type) }}
+    {% if module.blog_author %}
+      {{ styles.variable(module.blog_author_portrait_width, module.blog_author_portrait_width~'px', 'portrait-width') }}
+    {% else %}
+      {{ styles.variable(module.portrait.width, module.portrait.width~'px', 'portrait-width') }}
+    {% endif %}
+    {% if module.content_type == 'static-listing' %}
+      {{ styles.box_style(module.styles.image_hover, 'image') }}
+    {% else %}
+      {{ styles.box_style(module.styles.image_static, 'image') }}
+    {% endif %}
+  }
+
+  .lwt-people .lwt-social-media {
+    {{ styles.icon_styles(module.styles.icons) }}
+    {{ styles.variable(module.layout.icon_spacing, module.layout.icon_spacing~'px', 'icon-spacing')}}
+  }
+{% endcall %}
+
+{# --- CLASSES --- #}
+{% set classes = [
+  'lwt-people',
+  'lwt-people--'~module.content_type
+] %}
+
+{% if module.content_type == 'static-listing' %}
+  {% for breakpoint in styles.breakpoints %}
+    {% do classes.append('lwt-grid__'~breakpoint~'-'~layout[breakpoint].width_type) %}
+  {% endfor %}
+{% endif %}
+
+{% call modules.module_wrapper(module, classes|join(' '), attrs) %}
+  {% if module.content_type == "static-listing" %}
+    <div class="lwt-grid">
+      {% for person in module.people %}
+        <figure class="lwt-people__person lwt-grid__column">
+          <figcaption class="lwt-people__person__info">
+            {{ modules.theme_text(person) }}
+          </figcaption>
+
+          <div class="lwt-people__person__portrait {% if person.add_heading_link %}lwt-people__person__portrait--linked{% endif %}">
+            {% set image_classes = ['lwt-people__person__portrait-image'] %}
+
+            {% if person.text.add_heading_link && person.text.heading_link.url.href %}
+              {% do image_classes.append('lwt-people__person__portrait-image--linked') %}
+            {% endif %}
+
+            {% do image_classes.append('lwt-shadow--'~module.styles.image_hover.box_shadow.animate) %}
+
+            {{ fields.image_field(person.portrait, {
+              class: image_classes|join(' '),
+              animation: module.styles.image_hover.animation
+            }) }}
+
+            {% set social_classes = ['lwt-people__person__socials'] %}
+            {% if module.styles.socials.dark_mode %}
+              {% do social_classes.append('lwt-mode--dark') %}
+            {% else %}
+              {% do social_classes.append('lwt-mode--base') %}
+            {% endif %}
+
+            {{ modules.socials(person.social_media, social_classes|join(' ')) }}
+          </div>
+        </figure>
+      {% endfor %}
+    </div>
+  {% elif module.content_type == 'single-blurb' %}
+    {% set portrait = module.portrait %}
+    {% set text = module %}
+    {% set socials = module.social_media %}
+
+    {% if module.blog_author %}
+      {% set author = content.blog_post_author || blog_author %}
+
+      {% set portrait = {
+        src: author.avatar,
+        width: module.blog_author_portrait_width,
+      } %}
+
+      {% set text = {
+        visible_elements: ['heading','body-text'],
+        heading: author.display_name,
+        semantic_heading_level: 6,
+        style_heading_level: 6,
+        text: "<p>{{ author.bio }}</p>",
+        text_size: "medium"
+      } %}
+
+      {% set blog_author_socials = [] %}
+      {% set possible_socials = ['facebook','twitter','linkedin','email','website'] %}
+
+      {% for social in possible_socials %}
+        {% if author[social] %}
+          {% do blog_author_socials.append({
+            service: social,
+            link: {
+              url: {
+                type: "EXTERNAL",
+                href: "mailto:"~author[social] if (social == "email") else author[social]
+              },
+              open_in_new_tab: true
+            },
+            aria_text: author[social]
+          }) %}
+        {% endif %}
+      {% endfor %}
+
+      {% set socials = blog_author_socials %}
+    {% endif %}
+
+    {{ fields.image_field(portrait, {
+      class: "lwt-people--single-blurb__image",
+      animation: module.styles.image_static.animation
+    }) }}
+
+    {{ modules.theme_text(text, args={
+      classes: "lwt-people--single-blurb__info",
+      slots: {
+        in_heading: modules.socials(socials, social_classes|join(' '))
+      }
+    }) }}
+  {% endif %}
+{% endcall %}

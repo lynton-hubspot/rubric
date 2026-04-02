@@ -1,0 +1,88 @@
+{% import '../../macros/modules.html' as modules %}
+{% import '../../macros/fields.html' as fields %}
+{% import '../../macros/styles.html' as styles %}
+
+{# --- STYLES --- #}
+{% call styles.block() %}
+  {%- if module.media_type == "image" && (module.image_content_type == "single-image"|| module.image_content_type == 'featured-image') && module.displace.stretch -%}
+    @media (min-width: {{ module.displace.section_width }}px) {
+      .lwt-media {
+        margin-{{ module.displace.stretch }}: calc(0px - ((100vw - {{ module.displace.section_width }}px) / 2));
+        border-top-{{ module.displace.stretch }}-radius: 0;
+        border-bottom-{{ module.displace.stretch }}-radius: 0;
+      }
+    }
+
+    .lwt-media img {
+      width: 100%;
+    }
+  {%- endif -%}
+
+  {%- if module.media_type == "image" || module.media_type == "video" -%}
+    .lwt-media {
+      {{ styles.box_style(module.styles.image, 'image') }}
+    }
+  {%- endif -%}
+
+  {%- if module.media_type == "image" && module.image_content_type == "image-grid" -%}
+    {%- macro layout(breakpoint) -%}
+      .lwt-image-grid {
+        {{ styles.variable(module.layout[breakpoint].columns, module.layout[breakpoint].columns, 'image-grid-columns') }}
+        {{ styles.variable(module.layout[breakpoint].gap, module.layout[breakpoint].gap~"px", 'gap') }}
+      }
+    {%- endmacro -%}
+
+    {{ layout('desktop') }}
+
+    @media (max-width: 1024px) and (min-width: 768px) {
+      {{ layout('tablet') }}
+    }
+
+    @media (max-width: 768px) {
+      {{ layout('mobile') }}
+    }
+  {%- endif -%}
+{% endcall %}
+
+{% call modules.module_wrapper(module, 'lwt-media', attrs, false) %}
+  {% if module.media_type == "image" && module.image_content_type == "image-grid" %}
+    <div class="lwt-image-grid">
+      {% for image in module.images %}
+        <div
+          class="lwt-image-grid__item"
+          style="
+            --column-desktop: {{ image.desktop.column_span }};
+            --row-desktop: {{ image.desktop.row_span if image.desktop.row_span > 1 }};
+            --column-tablet: {{ image.tablet.column_span }};
+            --row-tablet: {{ image.tablet.row_span if image.tablet.row_span > 1 }};
+            --column-mobile: {{ image.mobile.column_span }};
+            --row-mobile: {{ image.mobile.row_span if image.mobile.row_span > 1 }};
+          "
+        >
+          {% if image.image_link.url.href %}
+            {{ fields.link_field(image.image_link, fields.image_field(image.image)) }}
+          {% else %}
+            {{ fields.image_field(image.image) }}
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% elif module.media_type == "image" && module.image_content_type == "featured-image" %}
+    {% set featured_image = {
+      "src": content.featured_image,
+      "alt": content.featured_image_alt_text
+    } %}
+
+    {{ fields.image_field(featured_image, args = {
+      styles: module.styles,
+      animation: module.styles.module.animation,
+      dark_mode: module.styles.dark_mode
+    })  }}
+  {% else %}
+    {{ modules.theme_media(module, {
+      styles: module.styles,
+      animation: module.styles.module.animation,
+      dark_mode: module.styles.dark_mode
+    }, module.media_type) }}
+  {% endif %}
+{% endcall %}

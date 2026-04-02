@@ -1,0 +1,26 @@
+<!--
+  templateType: email_backup_unsubscribe_page
+  isAvailableForNewContent: true
+  label: System - Subscription Unknown Contact
+-->
+
+{% set template_body_classes = "system-page system-page--subscription system-page--unsubscribe" %}
+
+{% module
+  'page_settings'
+  path="../../modules/Page Settings",
+  label="Page Settings",
+  export_to_template_context=True,
+  header="landing",
+  landing_header="header-landing-1",
+  header_transparent=false
+%}
+
+{% extends '../../partials/base.html' %}
+
+{% block body %}
+  {% global_partial path="../../partials/system/subscription-unknown-contact.html" %}
+{% endblock %}
+
+{% block footer %}
+{% endblock %}

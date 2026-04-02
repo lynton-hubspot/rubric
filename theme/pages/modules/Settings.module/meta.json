@@ -1,0 +1,15 @@
+{
+  "label": "Section Settings",
+  "icon": "../../../assets/icons/settings.svg",
+  "inline_help_text": "Settings to customize the look and layout of sections and columns. <strong>Note:</strong> Some of these settings require JavaScript to add the necessary classes. While rare, there may be users with JavaScript turned off and they will not see these settings applied.",
+  "help_text": "",
+  "css_assets": [],
+  "js_assets": [],
+  "other_assets": [],
+  "host_template_types": ["PAGE","BLOG_POST","BLOG_LISTING"],
+  "categories": ["functionality"],
+  "tags": ["settings","layout"],
+  "master_language": "en",
+  "global": false,
+  "is_available_for_new_content": true
+}

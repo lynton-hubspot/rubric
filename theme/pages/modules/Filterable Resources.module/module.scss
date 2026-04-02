@@ -1,0 +1,752 @@
+@import "src/scss/mixins/utility";
+@import "src/scss/mixins/fonts";
+
+.lwt-cards-filterable {
+  $block: &;
+
+  &__header {
+    margin-bottom: var(--space-section);
+
+    &-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: space-between;
+    }
+
+    &-bottom {
+      display: flex;
+      margin-top: var(--space-row);
+
+      .lwt-horizontal-list:not(:empty) {
+        + button {
+          margin-left: 30px;
+        }
+      }
+    }
+  }
+
+  .lwt-filters {
+    position: relative;
+
+    .skip-link {
+      top: unset;
+      bottom: 100%;
+    }
+
+    &__left,
+    &__right {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    &__left {
+      flex-grow: 1;
+      width: 60%;
+      min-width: fit-content;
+
+      @include bp(tablet, true) {
+        order: 3;
+      }
+    }
+
+    &__right {
+      justify-content: flex-end;
+      min-width: fit-content;
+      flex-shrink: 1;
+      flex-grow: 1;
+
+      @include bp(tablet, true) {
+        order: 1;
+      }
+    }
+
+    &__toggle {
+      width: 100%;
+
+      &:first-child {
+        margin-top: var(--filter-toggle-margin-top, 20px);
+      }
+
+      @include bp(tablet) {
+        display: none;
+      }
+
+      @include bp(tablet, true) {
+        order: 2;
+      }
+    }
+
+    &__styles {
+      min-width: fit-content;
+    }
+
+    &__item {
+      &--search {
+        &:not(.lwt-search--toggle) {
+          min-width: 250px;
+          flex-grow: 1;
+        }
+      }
+
+      &--reset {
+        @include un-button;
+        @include font-styles('filter-reset','base',false);
+
+        color: var(--filter-reset-color, var(--text-alternative));
+        font-size: var(--filter-reset-size, var(--tiny-font-size));
+        text-decoration: var(--filter-reset-decoration, underline);
+
+        @include bp(tablet, true) {
+          font-size: var(--filter-reset-mobile-size, var(--tiny-font-size));
+        }
+      }
+    }
+  }
+
+  &__card {
+    $card: &;
+
+    display: flex;
+    align-items: center;
+    position: relative;
+    transition: all 0.3s;
+    list-style-type: none;
+    background: var(--card-background, var(--bg-base));
+    border: var(--card-border, var(--global-border));
+    border-radius: var(--card-radius, var(--global-radius));
+    overflow: hidden;
+
+    &--linked {
+      cursor: pointer;
+    }
+
+    &__thumbnail {
+      overflow: hidden;
+      aspect-ratio: var(--aspect-ratio);
+      border: var(--thumbnail-border);
+
+      img {
+        width: 100%;
+      }
+
+      &-fit {
+        img {
+          object-fit: cover;
+          width: 100%;
+          height: 100%;
+        }
+      }
+    }
+
+    .lwt-horizontal-list li.lwt-cards-filterable__card__date {
+      display: none;
+    }
+
+    &__date {
+      $date: &;
+
+      display: none;
+
+      &-box {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: var(--date-border, none);
+        border-radius: var(--date-radius, var(--global-radius));
+        background-color: var(--date-background-color, var(--bg-light));
+        padding: var(--date-padding, 10px 15px);
+        gap: 5px;
+        transition: all 0.3s;
+        min-width: var(--date-width, 86px);
+        aspect-ratio: 1/1;
+
+        span {
+          white-space: nowrap;
+        }
+
+        #{$date}-month,
+        #{$date}-day {
+          display: block;
+          text-align: center;
+          transition: color 0.3s
+        }
+
+        #{$date}-month {
+          @include font-styles('month','h5', false);
+
+          font-size: var(--month-size, var(--small-font-size));
+          text-transform: var(--month-transform, uppercase);
+          line-height: var(--month-line-height, 1);
+
+          @include bp(tablet, true) {
+            font-size: var(--month-mobile-size, var(--small-font-size));
+          }
+        }
+
+        #{$date}-day {
+          @include font-styles('day','h2', false);
+
+          font-family: var(--day-family, var(--primary-font-family));
+          line-height: var(--day-line-height, 1);
+        }
+      }
+    }
+
+    &__pill-tags {
+      @include font-styles('pill', 'h6', false);
+
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: var(--card-padding, 20px);
+      font-size: var(--pill-size, var(--small-font-size));
+      line-height: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--pill-gap, 5px);
+
+      span {
+        display: inline-block;
+        white-space: nowrap;
+        border-radius: var(--pill-radius, var(--global-radius));
+        background-color: var(--pill-background-color, var(--accent-secondary));
+        padding: var(--pill-padding, 10px);
+        min-width: var(--pill-width, 85px);
+        text-align: center;
+      }
+    }
+
+    #{$card}__text-tags {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-top: var(--tag-margin-top, 0);
+      margin-bottom: var(--tag-margin-bottom, 20px);
+
+      li {
+        @include font-styles('tag', 'base', false);
+
+        white-space: nowrap;
+        font-size: var(--tag-size, var(--tiny-font-size));
+
+        @include bp(tablet, true) {
+          font-size: var(--tag-mobile-size, var(--tiny-font-size));
+        }
+
+        span {
+          line-height: 1em;
+        }
+      }
+
+      &__icon {
+        height: var(--tag-size,var(--tiny-font-size));
+
+        img,
+        svg {
+          margin-right: 3px;
+          height: var(--tag-size,var(--tiny-font-size));
+          vertical-align: top;
+          fill: var(--tag-color,var(--text-alternative));
+        }
+      }
+
+      #{$card}__date--right {
+        order: 2;
+      }
+    }
+
+    @mixin date-position() {
+      &--date {
+        &-left,
+        &-right {
+          #{$card}__bottom {
+            > #{$card}__date {
+              display: flex;
+            }
+          }
+        }
+
+        &-right {
+          #{$card}__bottom {
+            > #{$card}__date {
+              order: 2;
+            }
+          }
+        }
+
+        &-left-tags,
+        &-right-tags {
+          #{$card}__text-tags {
+            > #{$card}__date {
+              display: flex;
+            }
+          }
+        }
+
+        &-right-tags {
+          #{$card}__text-tags {
+            > #{$card}__date {
+              order: 2;
+            }
+          }
+        }
+
+        &-in-tags {
+          #{$card}__text-tags {
+            .lwt-horizontal-list {
+              #{$card}__date {
+                display: inline-flex;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    @mixin thumbnail-position() {
+      &--thumbnail {
+        &-right,
+        &-bottom {
+          #{$card}__thumbnail {
+            order: 2;
+          }
+
+          #{$card}__bottom {
+            order: 1;
+          }
+        }
+
+        &-top,
+        &-bottom {
+          row-gap: var(--image-spacing);
+          flex-direction: column;
+          align-items: flex-start;
+
+          #{$card}__thumbnail {
+            width: var(--thumbnail-width, 100%);
+            max-width: 100%;
+          }
+        }
+
+        &-left,
+        &-right {
+          column-gap: var(--image-spacing);
+
+          #{$card}__thumbnail {
+            flex-basis: var(--thumbnail-width);
+            min-width: var(--thumbnail-width)
+          }
+        }
+
+        &-right {
+          #{$card}__pill-tags {
+            left: auto;
+            right: 0;
+          }
+        }
+
+        &-bottom {
+          #{$card}__pill-tags {
+            top: auto;
+            bottom: 0;
+          }
+        }
+
+        &-hide {
+          #{$card}__thumbnail {
+            display: none;
+          }
+
+          #{$card}__pill-tags {
+            position: static;
+            width: 100%;
+            padding: 0;
+          }
+        }
+      }
+    }
+
+    @mixin thumbnail-radius() {
+      &--thumbnail {
+        overflow: hidden;
+
+        &-bottom {
+          #{$card}__thumbnail {
+            border-top-left-radius: var(--thumbnail-radius, 0);
+            border-top-right-radius: var(--thumbnail-radius, 0);
+            border-bottom-left-radius: var(--card-radius, var(--thumbnail-radius, 0));
+            border-bottom-right-radius: var(--card-radius, var(--thumbnail-radius, 0));
+          }
+        }
+
+        &-left {
+          #{$card}__thumbnail {
+            border-top-right-radius: var(--thumbnail-radius, 0);
+            border-bottom-right-radius: var(--thumbnail-radius, 0);
+            border-top-left-radius: var(--card-radius, var(--global-radius));
+            border-bottom-left-radius: var(--card-radius, var(--global-radius));
+          }
+        }
+
+        &-top {
+          #{$card}__thumbnail {
+            border-bottom-left-radius: var(--thumbnail-radius, 0);
+            border-bottom-right-radius: var(--thumbnail-radius, 0);
+            border-top-left-radius: var(--card-radius, var(--thumbnail-radius, 0));
+            border-top-right-radius: var(--card-radius, var(--thumbnail-radius, 0));
+          }
+        }
+
+        &-right {
+          #{$card}__thumbnail {
+            border-top-left-radius: var(--thumbnail-radius, 0);
+            border-bottom-left-radius: var(--thumbnail-radius, 0);
+            border-top-right-radius: var(--card-radius, var(--global-radius));
+            border-bottom-right-radius: var(--card-radius, var(--global-radius));
+          }
+        }
+
+        &-top {
+          #{$card}__bottom {
+            padding: var(--card-padding, 0 20px 20px);
+          }
+        }
+
+        &-right {
+          #{$card}__bottom {
+            padding: var(--card-padding, 20px 0 20px 20px);
+          }
+        }
+
+        &-bottom {
+          #{$card}__bottom {
+            padding: var(--card-padding, 20px 20px 0);
+          }
+        }
+
+        &-left {
+          #{$card}__bottom {
+            padding: var(--card-padding, 20px 20px 20px 0);
+          }
+        }
+
+        &-hide {
+          #{$card}__bottom {
+            padding: var(--card-padding, 20px);
+          }
+        }
+      }
+    }
+
+    &-desktop {
+      @include bp(tablet-landscape) {
+        @include date-position;
+        @include thumbnail-position;
+        @include thumbnail-radius;
+      }
+    }
+
+    &-tablet {
+      @include bp-between(tablet, tablet-landscape) {
+        @include date-position;
+        @include thumbnail-position;
+        @include thumbnail-radius;
+      }
+    }
+
+    &-mobile {
+      @include bp(tablet, true) {
+        @include date-position;
+        @include thumbnail-position;
+        @include thumbnail-radius;
+      }
+    }
+
+    &__bottom {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      flex-grow: 1;
+      gap: 20px;
+    }
+
+    &__summary {
+      @include font-styles('summary', 'base');
+    }
+
+    &__aside {
+      @include font-styles('aside', 'h6');
+    }
+
+    &__text {
+      display: flex;
+      flex-direction: column;
+      max-width: var(--content-width, 600px);
+
+      &--tags-bottom {
+        justify-content: space-between;
+
+        #{$card}__text-tags {
+          order: 10;
+          margin-top: var(--tag-margin-top, 20px);
+          margin-bottom: var(--tag-margin-bottom, 0);
+        }
+      }
+
+      #{$card}__title {
+        @include font-styles('heading', 'h4');
+
+        text-decoration-thickness: var(--text-decoration-thickness);
+
+        &:not(:last-child) {
+          margin-bottom: var(--heading-margin-bottom, 0);
+        }
+      }
+
+      #{$card}__summary {
+        font-size: var(--summary-size, var(--medium-font-size));
+        margin-top: var(--summary-margin-top, 5px);
+
+        @include bp(tablet, true) {
+          font-size: var(--summary-mobile-size, var(--medium-font-size));
+        }
+      }
+    }
+
+    @include hover-state {
+      background: var(--card-background-hover, var(--card-background, var(--bg-base)));
+      border-color: var(--card-border-hover, var(--card-border-color, var(--global-border-color)));
+
+      #{$card}__date {
+        &-box {
+          background-color: var(--date-background-hover, var(--date-background, var(--bg-dark)));
+          border-color: var(--date-border-hover, var(--date-border-color));
+
+          #{$card}__date-month {
+            @include font-styles-min('month','h2');
+
+            color: var(--month-hover-color, var(--text-body-dark));
+          }
+
+          #{$card}__date-day {
+            @include font-styles-min('day','h5');
+
+            color: var(--day-hover-color, var(--text-body-dark));
+          }
+        }
+      }
+
+      #{$card}__title {
+        a {
+          @include font-styles-min('heading-hover','heading',inherit);
+
+          text-decoration-thickness: var(--text-decoration-thickness);
+        }
+      }
+    }
+
+    &-details {
+      gap: 0;
+      display: block;
+      padding: var(--card-padding, 0);
+      border: var(--card-border, none);
+
+      &::after {
+        content: '';
+        display: block;
+        width: 100%;
+        border-top: var(--global-border);
+        margin-top: var(--grid-row);
+        margin-bottom: var(--grid-row);
+      }
+
+      #{$card}__date {
+        display: inline !important;
+      }
+
+      #{$card}__header,
+      #{$card}__details {
+        @include bp(tablet) {
+          display: flex;
+          justify-content: space-between;
+        }
+      }
+
+      #{$card}__header {
+        align-items: flex-end;
+        cursor: pointer;
+
+        &-left {
+          #{$card}__text-tags {
+            &:not(:last-child) {
+              margin-bottom: var(--pill-margin-bottom, 10px);
+            }
+          }
+
+          #{$card}__title {
+            @include font-styles('title', 'h4');
+          }
+        }
+
+        &-right {
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          gap: 60px;
+          flex-basis: 40%;
+
+          @include bp(tablet, true) {
+            justify-content: space-between;
+          }
+
+          #{$card}__text-tags {
+            margin-top: var(--tag-margin-top, 0);
+            margin-bottom: var(--tag-margin-bottom, 0);
+
+            .lwt-horizontal-list {
+              @include bp(tablet) {
+                justify-content: flex-end;
+              }
+            }
+
+            li {
+              color: var(--accent-primary);
+            }
+          }
+
+          #{$card}__toggle {
+            @include un-button;
+            @include font-styles('toggle','h6');
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+
+            svg {
+              height: 1.35em;
+              width: auto;
+              margin-left: 5px;
+              transition: all 0.3s ease-in-out;
+            }
+          }
+        }
+      }
+
+      #{$card}__details {
+        align-items: flex-start;
+        margin-top: 20px;
+        overflow: hidden;
+        will-change: height;
+        transition: height 0.3s ease-out;
+
+        &::after {
+          content: '';
+          display: block;
+          overflow: auto;
+        }
+
+        #{$card}__text {
+          max-width: var(--content-width, 800px)
+        }
+
+        &-right {
+          flex-grow: 1;
+
+          @include bp(tablet) {
+            text-align: right;
+          }
+
+          @include bp(tablet, true) {
+            margin-top: 2rem;
+          }
+        }
+      }
+
+      &--active {
+        #{$card}__toggle {
+          svg {
+            transform: rotate(180deg);
+          }
+        }
+      }
+    }
+  }
+
+  &--list {
+    display: block;
+
+    #{$block}__card {
+      width: 100%;
+      align-items: stretch;
+
+      + #{$block}__card {
+        margin-top: var(--grid-row);
+      }
+
+      &__bottom {
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      &__text-tags {
+        li {
+          font-size: var(--tag-size, var(--small-font-size));
+          color: var(--tag-color, var(--text-alternative));
+
+          @include bp(tablet, true) {
+            font-size: var(--tag-size-mobile, var(--small-font-size));
+          }
+
+          svg,
+          img {
+            height: var(--tag-size, var(--small-font-size));
+            width: auto;
+          }
+        }
+      }
+
+      &__text {
+        &-info {
+          p {
+            font-size: var(--summary-size, var(--medium-font-size));
+          }
+        }
+      }
+    }
+  }
+
+  &--grid {
+    #{$block}__card {
+      $card: #{$block}__card;
+
+      &__title {
+        font-size: var(--heading-size, var(--medium-font-size));
+
+        @include bp(tablet, true) {
+          font-size: var(--heading-mobile-size, var(--medium-font-size));
+        }
+      }
+
+      &__text {
+        height: 100%;
+      }
+    }
+  }
+
+  .lwt-page-status {
+    margin-top: var(--space-section);
+
+    .lwt-loading {
+      height: auto;
+      visibility: visible;
+    }
+
+    &--more {
+      margin: 0 auto;
+    }
+  }
+}

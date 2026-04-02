@@ -1,0 +1,83 @@
+// Links
+a {
+  color: var(--hyperlink-color);
+  text-decoration: var(--hyperlink-underline);
+  text-underline-offset: 3px;
+  font-style: var(--hyperlink-style);
+  font-weight: var(--hyperlink-weight);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: 0.2s ease-in-out;
+  }
+
+  &:where(:not([disabled]):not([aria-disabled="true"])) {
+    @include hover-state {
+      color: var(--hyperlink-hover-color);
+      text-decoration: var(--hyperlink-hover-underline);
+      font-style: var(--hyperlink-hover-style);
+      font-weight: var(--hyperlink-hover-weight);
+    }
+  }
+
+  &[href^="tel:"] {
+    text-decoration: none;
+  }
+}
+
+[disabled],
+[aria-disabled="true"] {
+  cursor: default;
+}
+
+br {
+  margin: 0;
+}
+
+.lwt-shadow {
+  &--none,
+  &--animate-out {
+    box-shadow: var(--shadow, var(--global-shadow));
+  }
+
+  &--animate-out {
+    @include hover-state {
+      box-shadow: none;
+    }
+  }
+
+  &--animate-in {
+    box-shadow: none;
+
+    @include hover-state {
+      box-shadow: var(--shadow, var(--global-shadow));
+    }
+  }
+}
+
+.in-editor-note {
+  text-align: center;
+  color: red;
+  background-color: rgba(255,0,0,0.1);
+  padding: 15px;
+  font-size: 14px;
+
+  @include bp(tablet) {
+    &--mobile {
+      display: none;
+    }
+
+    &--desktop {
+      display: block;
+    }
+  }
+
+  @include bp(tablet, true) {
+    &--mobile {
+      display: block;
+    }
+
+    &--desktop {
+      display: none;
+    }
+  }
+}

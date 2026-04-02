@@ -1,0 +1,22 @@
+@use "sass:map";
+
+@media print {
+  * {
+    box-shadow: none !important;
+  }
+
+  .site-header {
+    position: static !important;
+  }
+
+  .no-print,
+  .site-header__menu-wrapper,
+  .social-media,
+  .page-nav-wrapper,
+  .site-footer,
+  .filters,
+  .hs-error-msgs,
+  .hs-tools-menu {
+    display: none !important;
+  }
+}

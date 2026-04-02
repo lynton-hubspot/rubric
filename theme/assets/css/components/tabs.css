@@ -1,0 +1,30 @@
+{% include '../macros.css' %}
+{# Link Style #}
+.lwt-tabs--style-link {
+  {{ typography(theme.tabs.link_style.buttons.text, 'tabs', false) }}
+
+  --tabs-border-width: {{ theme.tabs.link_style.buttons.borders.border_style.bottom.width.value }}px;
+  --tabs-border-color: {{ color_field(theme.tabs.link_style.buttons.borders.border_style.bottom) }};
+  --tabs-border-hover: {{ theme.tabs.link_style.buttons.borders.border_color_hover.css }};
+  {{ padding(theme.tabs.link_style.buttons.spacing, 'tabs') }}
+
+  {{ borders_group(theme.tabs.link_style.borders, 'tab-navigation') }}
+  {{ backgrounds_group(theme.tabs.link_style.background, 'tab-navigation') }}
+  {{ padding(theme.tabs.link_style.spacing, 'tab-navigation') }}
+  {{ margin(theme.tabs.link_style.spacing, 'tab-navigation') }}
+}
+
+{# Button Style #}
+.lwt-tabs--style-button {
+  {{ typography(theme.tabs.button_style.buttons.text, 'tabs', false) }}
+  {{ typography(theme.tabs.button_style.buttons.text.description, 'tabs-description', false) }}
+
+  {{ borders_group(theme.tabs.button_style.buttons.borders, 'tabs') }}
+  {{ backgrounds_group(theme.tabs.button_style.buttons.background, 'tabs') }}
+  {{ padding(theme.tabs.button_style.buttons.spacing, 'tabs') }}
+
+  {{ borders_group(theme.tabs.button_style.borders, 'tab-navigation') }}
+  {{ backgrounds_group(theme.tabs.button_style.background, 'tab-navigation') }}
+  {{ padding(theme.tabs.button_style.spacing, 'tab-navigation') }}
+  {{ margin(theme.tabs.button_style.spacing, 'tab-navigation') }}
+}

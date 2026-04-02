@@ -1,0 +1,79 @@
+<!--
+  templateType: section
+  label: Text - Intro
+  description: "Large text section with two column list for a page introduction."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/text-intro.png'
+-->
+
+{% dnd_section
+  max_width={{ theme.global.max_width_narrow }}
+%}
+  {% dnd_column %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['heading'],
+        heading={{ context.heading || 'More Information Here'}},
+        semantic_heading_level=2,
+        style_heading_level=2,
+        styles={
+          "module": {
+            "spacing": {
+              "desktop": {
+                "padding": {
+                  "bottom": {
+                    "value": theme.global.spacing.rows * 2,
+                    "units": "px"
+                  },
+                }
+              }
+            }
+          },
+          "alignment": {
+            "desktop": {
+              "text_align": "CENTER"
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['body-text'],
+        text="<p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et.</p>",
+        styles={
+          "module": {
+            "spacing": {
+              "desktop": {
+                "padding": {
+                  "bottom": {
+                    "value": theme.global.spacing.rows * 2,
+                    "units": "px"
+                  },
+                }
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['heading','body-text'],
+        heading="Lorem Ipsum Dolor",
+        semantic_heading_level=3,
+        style_heading_level=5,
+        text="<ul><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li><li>Lorem ipsum dolor sit amet conse sadipscing</li><li>Lorem ipsum dolor sit consetetur</li><li>Lorem ipsum dolor sit amet, consetetur</li></ul>",
+        lists_columns=true
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}

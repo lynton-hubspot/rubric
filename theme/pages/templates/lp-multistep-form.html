@@ -1,0 +1,44 @@
+<!--
+  templateType: page
+  isAvailableForNewContent: true
+  enableDomainStylesheets: false
+  screenshotPath: "../../assets/screenshots/templates/multistep-form.png"
+  label: "Multi-Step Form"
+-->
+
+{% module
+  'page_settings'
+  path="../modules/Page Settings",
+  label="Page Settings",
+  export_to_template_context=True,
+  header="landing",
+  landing_header="header-landing-2",
+  header_transparent=false
+%}
+
+{% extends '../partials/base.html' %}
+
+{% block body %}
+  {% dnd_area "rubric_multistep_form_04" %}
+    {% dnd_section padding={'top': theme.global.spacing.sections / 2, 'bottom': theme.global.spacing.sections * 2} %}
+      {% dnd_module
+        path="../modules/Media",
+        media_type="form",
+        form_layout={
+          "multistep": true
+        },
+        styles={
+          "module": {
+            "max_width": 600,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "CENTER"
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_section %}
+  {% end_dnd_area %}
+{% endblock body %}

@@ -1,0 +1,15 @@
+<svg id="course-detail-hero-bkgrd" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="785" viewBox="0 0 1920 785">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_15" data-name="Rectangle 15" width="854" height="580" transform="translate(-0.868 -0.094)" fill="#fff" stroke="#707070" stroke-width="1"/>
+    </clipPath>
+    <linearGradient id="linear-gradient" x1="0.206" y1="0.098" x2="0.263" y2="0.193" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect id="Rectangle_1" data-name="Rectangle 1" width="1920" height="785" fill="#073b4c"/>
+  <g id="ellipse-bkgrd-element" transform="translate(1066.866 205.095)" clip-path="url(#clip-path)">
+    <ellipse id="Ellipse_5" data-name="Ellipse 5" cx="1148.5" cy="1147.5" rx="1148.5" ry="1147.5" transform="translate(-0.868 -17.094)" opacity="0.08" fill="url(#linear-gradient)"/>
+  </g>
+</svg>

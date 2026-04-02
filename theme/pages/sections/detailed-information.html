@@ -1,0 +1,233 @@
+<!--
+  templateType: section
+  label: Detailed Information
+  description: "A two column section to provide detailed information using text, tag list, single line icon, and collapsible content."
+  isAvailableForNewContent: true
+  screenshotPath: '../../assets/screenshots/sections/detailed-information.png'
+-->
+
+{% dnd_section %}
+  {% dnd_column width=4 %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['eyebrow','heading','body-text'],
+        eyebrow="/&nbsp; Your Learning Path",
+        heading="Course Schedule",
+        semantic_heading_level=2,
+        style_heading_level=2,
+        text="<p>Lorem Ipsum Dolor Sit Amet, Consetetur Sadipscing Elitr, Sed Diam Nonumy Eirmod</p>"
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['heading'],
+        heading="Skills You'll Gain",
+        semantic_heading_level=3,
+        style_heading_level=5,
+        styles={
+          "module": {
+            "spacing": {
+              "desktop": {
+                "padding": {
+                  "top": {
+                    "value": theme.global.spacing.sections / 2,
+                    "units": "px"
+                  },
+                  "bottom": {
+                    "value": 20,
+                    "units": "px"
+                  }
+                }
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Tags"
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Text",
+        visible_elements=['heading'],
+        heading="Instructor",
+        semantic_heading_level=3,
+        style_heading_level=5,
+        styles={
+          "module": {
+            "spacing": {
+              "desktop": {
+                "padding": {
+                  "top": {
+                    "value": theme.global.spacing.sections / 2,
+                    "units": "px"
+                  },
+                  "bottom": {
+                    "value": 20,
+                    "units": "px"
+                  }
+                }
+              }
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Icon Text",
+        items=[
+          {
+            "icon": {
+              "icon_type": "image",
+              "image_icon": {
+                "src": "https://via.placeholder.com/50x50"
+              }
+            },
+            "visible_elements": ['body-text'],
+            "text": "<p><strong>Marge Simpson</strong>, Professor of Lorem</p>",
+            "text_size": "medium"
+          }
+        ],
+        layout={
+          "icon_position": "left",
+          "icon_spacing": 14,
+          "desktop": {
+            "columns": 1,
+            "justify": "start"
+
+          },
+          "tablet": {
+            "columns": 1,
+            "justify": "start"
+          },
+          "mobile": {
+            "columns": 1,
+            "gap": 100,
+            "justify": "start"
+          }
+        },
+        styles={
+          "alignment": {
+            "desktop": "LEFT"
+          },
+          "icon": {
+            "borders": {
+              "radius": 100
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+
+  {% dnd_column width=8, offset=4 %}
+    {% dnd_row %}
+      {% dnd_module
+        path="../modules/Collapsible Content",
+        items=[
+          {
+            "item_title": "Introduction Lorem Ipsum",
+            "item_tags": [
+              "Lesson 1",
+              "3 hours",
+              "4.2 ⭐ (68 ratings)"
+            ],
+            "visible_elements": ['body-text'],
+            "text": "<p><strong>This lesson explains:</strong><br>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede. Lorem ipsum dolor sit amet, consectetuer adipiscing elit.</p>",
+            "text_size": "medium"
+          },
+          {
+            "item_title": "Part 1 - Lorem Ipsum Dolor Sit Amet Consetetur Sadipscing",
+            "item_tags": [
+              "Lesson 2",
+              "10 hours",
+              "4.2 ⭐ (68 ratings)"
+            ],
+            "visible_elements": ['body-text'],
+            "text": "<p><strong>This lesson explains:</strong><br>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede. Lorem ipsum dolor sit amet, consectetuer adipiscing elit.</p>",
+            "text_size": "medium"
+          },
+          {
+            "item_title": "Part 2 - Lorem Ipsum Dolor Sit Amet",
+            "item_tags": [
+              "Lesson 3",
+              "12 hours",
+              "4.2 ⭐ (68 ratings)"
+            ],
+            "visible_elements": ['body-text'],
+            "text": "<p><strong>This lesson explains:</strong><br>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede. Lorem ipsum dolor sit amet, consectetuer adipiscing elit.</p>",
+            "text_size": "medium"
+          },
+          {
+            "item_title": "Lorem Ipsum Dolor Sit Amet",
+            "item_tags": [
+              "Lesson 4",
+              "12 hours",
+              "4.2 ⭐ (68 ratings)"
+            ],
+            "visible_elements": ['body-text'],
+            "text": "<p><strong>This lesson explains:</strong><br>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat mattis eros. Nullam malesuada erat ut turpis. Suspendisse urna nibh, viverra non, semper suscipit, posuere a, pede. Lorem ipsum dolor sit amet, consectetuer adipiscing elit.</p>",
+            "text_size": "medium"
+          }
+        ],
+        styles={
+          "module": {
+            "max_width": 660,
+            "alignment": {
+              "desktop": {
+                "horizontal_align": "RIGHT"
+              }
+            },
+            "borders": {
+              "border_style": theme.global.borders.border_style,
+              "radius": theme.global.borders.radius
+            },
+            "spacing": {
+              "desktop": {
+                "padding": {
+                  "top": {
+                    "value": 15,
+                    "units": "px"
+                  },
+                  "right": {
+                    "value": 40,
+                    "units": "px"
+                  },
+                  "bottom": {
+                    "value": 15,
+                    "units": "px"
+                  },
+                  "left": {
+                    "value": 40,
+                    "units": "px"
+                  }
+                }
+              }
+            }
+          },
+          "summary": {
+            "borders": {
+              "remove_bottom_border": true
+            }
+          }
+        }
+      %}
+      {% end_dnd_module %}
+    {% end_dnd_row %}
+  {% end_dnd_column %}
+{% end_dnd_section %}
